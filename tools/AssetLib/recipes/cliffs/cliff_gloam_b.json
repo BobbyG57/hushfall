@@ -1,0 +1,16 @@
+{
+  "name": "cliff_gloam_b",
+  "kind": "CLIFF",
+  "preset": "Gloam Cliff",
+  "seed": 28,
+  "overrides": {
+    "layer_seed": 1
+  },
+  "category": "cliffs/gloam",
+  "tags": [
+    "cliff",
+    "gloamwood",
+    "wall",
+    "8m"
+  ]
+}

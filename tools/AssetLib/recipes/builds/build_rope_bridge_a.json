@@ -1,0 +1,14 @@
+{
+  "name": "build_rope_bridge_a",
+  "kind": "BUILD",
+  "preset": "Rope & Plank Bridge",
+  "seed": 8,
+  "overrides": {},
+  "category": "builds/ember",
+  "tags": [
+    "bridge",
+    "rope",
+    "lava",
+    "emberridge"
+  ]
+}

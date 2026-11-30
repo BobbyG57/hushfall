@@ -1,0 +1,15 @@
+{
+  "name": "mat_corner_a",
+  "kind": "RUG",
+  "preset": "Corner Mat",
+  "seed": 7,
+  "overrides": {},
+  "category": "ground/mats",
+  "tags": [
+    "ground",
+    "mat",
+    "border",
+    "corner",
+    "90deg"
+  ]
+}

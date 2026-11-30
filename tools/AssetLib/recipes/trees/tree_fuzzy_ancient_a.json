@@ -1,0 +1,14 @@
+{
+  "name": "tree_fuzzy_ancient_a",
+  "kind": "TREE",
+  "preset": "Fuzzy Ancient",
+  "seed": 3,
+  "overrides": {},
+  "category": "trees/ancient",
+  "tags": [
+    "tree",
+    "green",
+    "mustard",
+    "pom-pom"
+  ]
+}

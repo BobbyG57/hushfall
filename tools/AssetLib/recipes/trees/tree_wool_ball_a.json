@@ -1,0 +1,13 @@
+{
+  "name": "tree_wool_ball_a",
+  "kind": "TREE",
+  "preset": "Wool Ball Tree",
+  "seed": 47,
+  "overrides": {},
+  "category": "trees/wool",
+  "tags": [
+    "tree",
+    "wire",
+    "wool-balls"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "crystal_teal_a",
+  "kind": "CRYSTAL",
+  "preset": "Teal Crystals",
+  "seed": 14,
+  "overrides": {},
+  "category": "crystals/gloam",
+  "tags": [
+    "crystal",
+    "gloamwood",
+    "glow",
+    "moss"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "blossoms_meadow_a",
+  "kind": "FOLIAGE",
+  "preset": "Meadow Blossoms",
+  "seed": 65,
+  "overrides": {},
+  "category": "foliage/meadow",
+  "tags": [
+    "foliage",
+    "tulips",
+    "paper",
+    "lanternrest"
+  ]
+}

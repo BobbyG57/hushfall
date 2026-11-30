@@ -1,0 +1,14 @@
+{
+  "name": "mush_brackets_a",
+  "kind": "MUSHROOM",
+  "preset": "Bracket Shelves",
+  "seed": 10,
+  "overrides": {},
+  "category": "mushrooms/brackets",
+  "tags": [
+    "mushroom",
+    "attach",
+    "trunk",
+    "cliff"
+  ]
+}

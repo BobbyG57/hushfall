@@ -1,0 +1,14 @@
+{
+  "name": "fern_fiddlehead_a",
+  "kind": "FOLIAGE",
+  "preset": "Fiddlehead Fern",
+  "seed": 5,
+  "overrides": {},
+  "category": "foliage/ferns",
+  "tags": [
+    "foliage",
+    "fern",
+    "young",
+    "curl"
+  ]
+}

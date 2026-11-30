@@ -1,0 +1,14 @@
+{
+  "name": "build_watchtower_belfry_a",
+  "kind": "BUILD",
+  "preset": "Belfry Watchtower",
+  "seed": 11,
+  "overrides": {},
+  "category": "builds/village",
+  "tags": [
+    "cardboard",
+    "tower",
+    "lantern",
+    "lanternrest"
+  ]
+}

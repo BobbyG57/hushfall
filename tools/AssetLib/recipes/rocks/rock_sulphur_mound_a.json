@@ -1,0 +1,14 @@
+{
+  "name": "rock_sulphur_mound_a",
+  "kind": "ROCK",
+  "preset": "Sulphur Mound",
+  "seed": 4,
+  "overrides": {},
+  "category": "rocks/ember",
+  "tags": [
+    "rock",
+    "sulphur",
+    "felt",
+    "emberridge"
+  ]
+}

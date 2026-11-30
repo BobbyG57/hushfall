@@ -1,0 +1,16 @@
+{
+  "name": "tree_willow_lakeside_b",
+  "kind": "TREE",
+  "preset": "Lakeside Willow",
+  "seed": 31,
+  "overrides": {
+    "wind_dir": 90.0
+  },
+  "category": "trees/tide",
+  "tags": [
+    "tree",
+    "willow",
+    "yarn",
+    "mirrormere"
+  ]
+}

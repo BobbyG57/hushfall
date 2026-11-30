@@ -1,0 +1,15 @@
+{
+  "name": "harps_grass_a",
+  "kind": "FOLIAGE",
+  "preset": "Tuned Grass Harps",
+  "seed": 60,
+  "overrides": {},
+  "category": "foliage/meadow",
+  "tags": [
+    "foliage",
+    "grass",
+    "harp",
+    "singing",
+    "lanternrest"
+  ]
+}

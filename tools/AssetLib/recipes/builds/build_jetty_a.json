@@ -1,0 +1,18 @@
+{
+  "name": "build_jetty_a",
+  "kind": "BUILD",
+  "preset": "Jetty",
+  "seed": 2,
+  "overrides": {
+    "depth": 5.2,
+    "deck_height": 0.45
+  },
+  "category": "builds/docks",
+  "tags": [
+    "cardboard",
+    "jetty",
+    "boardwalk",
+    "water",
+    "mirrormere"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "tree_pine_small_a",
+  "kind": "TREE",
+  "preset": "Small Pine",
+  "seed": 4,
+  "overrides": {},
+  "category": "trees/storm",
+  "tags": [
+    "tree",
+    "pine",
+    "conifer",
+    "small",
+    "stormreach"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "rock_crater_rim_stones_a",
+  "kind": "ROCK",
+  "preset": "Crater Rim Stones",
+  "seed": 51,
+  "overrides": {},
+  "category": "rocks/ember",
+  "tags": [
+    "rock",
+    "stones",
+    "flat",
+    "emberridge"
+  ]
+}

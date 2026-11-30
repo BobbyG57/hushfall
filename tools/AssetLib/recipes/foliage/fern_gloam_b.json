@@ -1,0 +1,14 @@
+{
+  "name": "fern_gloam_b",
+  "kind": "FOLIAGE",
+  "preset": "Gloam Fern",
+  "seed": 23,
+  "overrides": {},
+  "category": "foliage/ferns",
+  "tags": [
+    "foliage",
+    "gloamwood",
+    "fern",
+    "violet"
+  ]
+}

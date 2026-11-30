@@ -1,0 +1,16 @@
+{
+  "name": "cliff_layered_b",
+  "kind": "CLIFF",
+  "preset": "Layered Cliff",
+  "seed": 23,
+  "overrides": {
+    "layer_seed": 1
+  },
+  "category": "cliffs/layered",
+  "tags": [
+    "cliff",
+    "wall",
+    "strata",
+    "6m"
+  ]
+}

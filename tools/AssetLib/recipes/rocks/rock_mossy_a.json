@@ -1,0 +1,13 @@
+{
+  "name": "rock_mossy_a",
+  "kind": "ROCK",
+  "preset": "Mossy Boulder",
+  "seed": 5,
+  "overrides": {},
+  "category": "rocks/boulders",
+  "tags": [
+    "rock",
+    "grey",
+    "moss"
+  ]
+}

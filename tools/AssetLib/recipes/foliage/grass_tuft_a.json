@@ -1,0 +1,13 @@
+{
+  "name": "grass_tuft_a",
+  "kind": "FOLIAGE",
+  "preset": "Grass Tuft",
+  "seed": 14,
+  "overrides": {},
+  "category": "foliage/grass",
+  "tags": [
+    "foliage",
+    "grass",
+    "small"
+  ]
+}

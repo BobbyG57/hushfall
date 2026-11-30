@@ -1,0 +1,14 @@
+{
+  "name": "tree_elder_giant_a",
+  "kind": "TREE",
+  "preset": "Elder Giant",
+  "seed": 4,
+  "overrides": {},
+  "category": "trees/ancient",
+  "tags": [
+    "tree",
+    "green",
+    "huge",
+    "hero"
+  ]
+}

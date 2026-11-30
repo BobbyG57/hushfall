@@ -1,0 +1,14 @@
+{
+  "name": "tree_aqua_scrub_a",
+  "kind": "TREE",
+  "preset": "Aqua Scrub",
+  "seed": 4,
+  "overrides": {},
+  "category": "trees/tide",
+  "tags": [
+    "tree",
+    "small",
+    "gnarled",
+    "mirrormere"
+  ]
+}

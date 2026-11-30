@@ -1,0 +1,14 @@
+{
+  "name": "mush_brown_cluster_a",
+  "kind": "MUSHROOM",
+  "preset": "Brown Cluster",
+  "seed": 3,
+  "overrides": {},
+  "category": "mushrooms/toadstools",
+  "tags": [
+    "mushroom",
+    "meadow",
+    "cluster",
+    "brown"
+  ]
+}

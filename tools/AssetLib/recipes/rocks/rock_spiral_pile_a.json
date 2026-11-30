@@ -1,0 +1,14 @@
+{
+  "name": "rock_spiral_pile_a",
+  "kind": "ROCK",
+  "preset": "Spiral Boulder Pile",
+  "seed": 26,
+  "overrides": {},
+  "category": "rocks/old",
+  "tags": [
+    "rock",
+    "boulders",
+    "spiral",
+    "lanternrest"
+  ]
+}

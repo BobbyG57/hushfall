@@ -1,0 +1,14 @@
+{
+  "name": "pipes_pan_a",
+  "kind": "FOLIAGE",
+  "preset": "Pan-Pipe Stalks",
+  "seed": 61,
+  "overrides": {},
+  "category": "foliage/meadow",
+  "tags": [
+    "foliage",
+    "pipes",
+    "singing",
+    "lanternrest"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "rock_pebbles_storm_a",
+  "kind": "ROCK",
+  "preset": "Storm Pebbles",
+  "seed": 7,
+  "overrides": {},
+  "category": "rocks/storm",
+  "tags": [
+    "rock",
+    "pebbles",
+    "small",
+    "stormreach"
+  ]
+}

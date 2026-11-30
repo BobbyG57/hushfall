@@ -1,0 +1,14 @@
+{
+  "name": "crystal_gloam_a",
+  "kind": "CRYSTAL",
+  "preset": "Gloam Crystals",
+  "seed": 12,
+  "overrides": {},
+  "category": "crystals/gloam",
+  "tags": [
+    "crystal",
+    "gloamwood",
+    "glow",
+    "felt"
+  ]
+}

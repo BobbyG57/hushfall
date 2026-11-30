@@ -1,0 +1,14 @@
+{
+  "name": "build_boardwalk_long_a",
+  "kind": "BUILD",
+  "preset": "Long Boardwalk",
+  "seed": 9,
+  "overrides": {},
+  "category": "builds/docks",
+  "tags": [
+    "cardboard",
+    "boardwalk",
+    "long",
+    "mirrormere"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "tree_charred_ash_a",
+  "kind": "TREE",
+  "preset": "Charred Ash Tree",
+  "seed": 41,
+  "overrides": {},
+  "category": "trees/ember",
+  "tags": [
+    "tree",
+    "charred",
+    "ember tips",
+    "glow",
+    "emberridge"
+  ]
+}

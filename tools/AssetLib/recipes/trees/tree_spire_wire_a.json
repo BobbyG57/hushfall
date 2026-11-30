@@ -1,0 +1,13 @@
+{
+  "name": "tree_spire_wire_a",
+  "kind": "TREE",
+  "preset": "Spire Wire Tree",
+  "seed": 49,
+  "overrides": {},
+  "category": "trees/wool",
+  "tags": [
+    "tree",
+    "wire",
+    "bare"
+  ]
+}

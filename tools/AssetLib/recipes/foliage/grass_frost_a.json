@@ -1,0 +1,14 @@
+{
+  "name": "grass_frost_a",
+  "kind": "FOLIAGE",
+  "preset": "Frost Grass",
+  "seed": 33,
+  "overrides": {},
+  "category": "foliage/grass",
+  "tags": [
+    "foliage",
+    "grass",
+    "frost",
+    "stormreach"
+  ]
+}

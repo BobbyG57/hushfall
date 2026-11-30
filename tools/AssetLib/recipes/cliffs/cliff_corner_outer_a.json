@@ -1,0 +1,16 @@
+{
+  "name": "cliff_corner_outer_a",
+  "kind": "CLIFF",
+  "preset": "Cliff Corner Outer",
+  "seed": 13,
+  "overrides": {
+    "layer_seed": 1
+  },
+  "category": "cliffs/corners",
+  "tags": [
+    "cliff",
+    "corner",
+    "outer",
+    "90deg"
+  ]
+}

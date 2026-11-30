@@ -1,0 +1,14 @@
+{
+  "name": "ground_border_tide_a",
+  "kind": "RUG",
+  "preset": "Tide Border",
+  "seed": 80,
+  "overrides": {},
+  "category": "ground/mats",
+  "tags": [
+    "ground",
+    "border",
+    "mat",
+    "mirrormere"
+  ]
+}

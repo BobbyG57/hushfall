@@ -1,0 +1,13 @@
+{
+  "name": "rock_jagged_ridge_a",
+  "kind": "ROCK",
+  "preset": "Jagged Ridge",
+  "seed": 5,
+  "overrides": {},
+  "category": "rocks/formations",
+  "tags": [
+    "rock",
+    "wedge",
+    "patches"
+  ]
+}

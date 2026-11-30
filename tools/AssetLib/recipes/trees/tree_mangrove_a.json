@@ -1,0 +1,15 @@
+{
+  "name": "tree_mangrove_a",
+  "kind": "TREE",
+  "preset": "Mangrove",
+  "seed": 2,
+  "overrides": {},
+  "category": "trees/tide",
+  "tags": [
+    "tree",
+    "mangrove",
+    "prop roots",
+    "water",
+    "mirrormere"
+  ]
+}

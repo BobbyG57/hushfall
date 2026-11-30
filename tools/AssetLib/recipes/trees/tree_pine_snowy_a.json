@@ -1,0 +1,15 @@
+{
+  "name": "tree_pine_snowy_a",
+  "kind": "TREE",
+  "preset": "Snowy Pine",
+  "seed": 3,
+  "overrides": {},
+  "category": "trees/storm",
+  "tags": [
+    "tree",
+    "pine",
+    "conifer",
+    "snow",
+    "stormreach"
+  ]
+}

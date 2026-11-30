@@ -1,0 +1,14 @@
+{
+  "name": "tree_pine_a",
+  "kind": "TREE",
+  "preset": "Pine",
+  "seed": 1,
+  "overrides": {},
+  "category": "trees/storm",
+  "tags": [
+    "tree",
+    "pine",
+    "conifer",
+    "stormreach"
+  ]
+}

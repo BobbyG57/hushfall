@@ -1,0 +1,16 @@
+{
+  "name": "cliff_ledge_low_a",
+  "kind": "CLIFF",
+  "preset": "Cliff Low Ledge",
+  "seed": 10,
+  "overrides": {
+    "layer_seed": 1
+  },
+  "category": "cliffs/ledges",
+  "tags": [
+    "cliff",
+    "low",
+    "step",
+    "moss"
+  ]
+}

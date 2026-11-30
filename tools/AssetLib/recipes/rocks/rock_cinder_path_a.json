@@ -1,0 +1,14 @@
+{
+  "name": "rock_cinder_path_a",
+  "kind": "ROCK",
+  "preset": "Cinder Path",
+  "seed": 39,
+  "overrides": {},
+  "category": "ground/paths",
+  "tags": [
+    "path",
+    "cinders",
+    "clay",
+    "emberridge"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "grass_marsh_blossoms_a",
+  "kind": "FOLIAGE",
+  "preset": "Marsh Blossoms",
+  "seed": 64,
+  "overrides": {},
+  "category": "foliage/grass",
+  "tags": [
+    "foliage",
+    "grass",
+    "flowers",
+    "paper",
+    "mirrormere"
+  ]
+}

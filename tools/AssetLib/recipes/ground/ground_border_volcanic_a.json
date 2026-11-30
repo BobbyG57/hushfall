@@ -1,0 +1,14 @@
+{
+  "name": "ground_border_volcanic_a",
+  "kind": "RUG",
+  "preset": "Volcanic Border",
+  "seed": 49,
+  "overrides": {},
+  "category": "ground/mats",
+  "tags": [
+    "ground",
+    "border",
+    "mat",
+    "emberridge"
+  ]
+}

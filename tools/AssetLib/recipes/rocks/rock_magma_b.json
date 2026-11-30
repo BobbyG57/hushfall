@@ -1,0 +1,14 @@
+{
+  "name": "rock_magma_b",
+  "kind": "ROCK",
+  "preset": "Magma Rock",
+  "seed": 13,
+  "overrides": {},
+  "category": "rocks/magma",
+  "tags": [
+    "rock",
+    "volcanic",
+    "glow",
+    "plates"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "pods_dew_a",
+  "kind": "FOLIAGE",
+  "preset": "Dew Pods",
+  "seed": 60,
+  "overrides": {},
+  "category": "foliage/pods",
+  "tags": [
+    "foliage",
+    "pods",
+    "felt",
+    "mirrormere"
+  ]
+}

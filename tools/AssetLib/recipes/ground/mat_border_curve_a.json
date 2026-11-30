@@ -1,0 +1,14 @@
+{
+  "name": "mat_border_curve_a",
+  "kind": "RUG",
+  "preset": "Border Curve",
+  "seed": 3,
+  "overrides": {},
+  "category": "ground/mats",
+  "tags": [
+    "ground",
+    "mat",
+    "border",
+    "curve"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "build_footbridge_a",
+  "kind": "BUILD",
+  "preset": "Little Footbridge",
+  "seed": 21,
+  "overrides": {},
+  "category": "builds/props",
+  "tags": [
+    "cardboard",
+    "bridge",
+    "stream",
+    "lanternrest"
+  ]
+}

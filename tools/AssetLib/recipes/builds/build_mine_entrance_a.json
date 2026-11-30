@@ -1,0 +1,14 @@
+{
+  "name": "build_mine_entrance_a",
+  "kind": "BUILD",
+  "preset": "Mine Entrance",
+  "seed": 31,
+  "overrides": {},
+  "category": "builds/ember",
+  "tags": [
+    "clay",
+    "mine",
+    "cart",
+    "emberridge"
+  ]
+}

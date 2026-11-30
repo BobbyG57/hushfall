@@ -1,0 +1,14 @@
+{
+  "name": "build_cart_hand_a",
+  "kind": "BUILD",
+  "preset": "Village Handcart",
+  "seed": 15,
+  "overrides": {},
+  "category": "builds/props",
+  "tags": [
+    "cardboard",
+    "cart",
+    "sacks",
+    "lanternrest"
+  ]
+}

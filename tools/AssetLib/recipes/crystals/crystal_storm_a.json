@@ -1,0 +1,13 @@
+{
+  "name": "crystal_storm_a",
+  "kind": "CRYSTAL",
+  "preset": "Storm Crystal",
+  "seed": 17,
+  "overrides": {},
+  "category": "crystals/storm",
+  "tags": [
+    "crystal",
+    "stormreach",
+    "glow"
+  ]
+}

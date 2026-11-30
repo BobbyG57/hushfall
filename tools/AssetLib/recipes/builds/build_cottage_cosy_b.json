@@ -1,0 +1,17 @@
+{
+  "name": "build_cottage_cosy_b",
+  "kind": "BUILD",
+  "preset": "Cosy Cottage",
+  "seed": 4,
+  "overrides": {
+    "felt_color": "#7cb860",
+    "roof_flowers": 10
+  },
+  "category": "builds/village",
+  "tags": [
+    "cardboard",
+    "cottage",
+    "felt roof",
+    "lanternrest"
+  ]
+}

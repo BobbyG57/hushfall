@@ -1,0 +1,17 @@
+{
+  "name": "rock_stair_landing_storm_a",
+  "kind": "ROCK",
+  "preset": "Storm Stair Step",
+  "seed": 5,
+  "overrides": {
+    "size": 2.6,
+    "width": 0.8
+  },
+  "category": "rocks/steps",
+  "tags": [
+    "rock",
+    "step",
+    "landing",
+    "stormreach"
+  ]
+}

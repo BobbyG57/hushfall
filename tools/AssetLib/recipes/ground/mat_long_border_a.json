@@ -1,0 +1,15 @@
+{
+  "name": "mat_long_border_a",
+  "kind": "RUG",
+  "preset": "Long Border",
+  "seed": 5,
+  "overrides": {},
+  "category": "ground/mats",
+  "tags": [
+    "ground",
+    "mat",
+    "border",
+    "strip",
+    "8m"
+  ]
+}

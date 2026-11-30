@@ -1,0 +1,19 @@
+{
+  "name": "rock_shrine_island_a",
+  "kind": "ROCK",
+  "preset": "Stepping Stone",
+  "seed": 6,
+  "overrides": {
+    "size": 4.2,
+    "height": 0.22,
+    "moss_cap": 0.3,
+    "pearls": 8
+  },
+  "category": "rocks/tide",
+  "tags": [
+    "rock",
+    "island",
+    "platform",
+    "mirrormere"
+  ]
+}

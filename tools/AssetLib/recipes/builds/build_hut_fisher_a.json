@@ -1,0 +1,15 @@
+{
+  "name": "build_hut_fisher_a",
+  "kind": "BUILD",
+  "preset": "Fisher Hut",
+  "seed": 1,
+  "overrides": {},
+  "category": "builds/huts",
+  "tags": [
+    "cardboard",
+    "hut",
+    "stilts",
+    "water",
+    "mirrormere"
+  ]
+}

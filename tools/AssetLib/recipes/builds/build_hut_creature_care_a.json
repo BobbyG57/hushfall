@@ -1,0 +1,14 @@
+{
+  "name": "build_hut_creature_care_a",
+  "kind": "BUILD",
+  "preset": "Creature-Care Hut",
+  "seed": 5,
+  "overrides": {},
+  "category": "builds/village",
+  "tags": [
+    "cardboard",
+    "hut",
+    "pen",
+    "lanternrest"
+  ]
+}

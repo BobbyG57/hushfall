@@ -1,0 +1,15 @@
+{
+  "name": "rock_dirt_path_a",
+  "kind": "ROCK",
+  "preset": "Earthy Dirt Path",
+  "seed": 27,
+  "overrides": {},
+  "category": "ground/paths",
+  "tags": [
+    "path",
+    "dirt",
+    "clay",
+    "moss",
+    "lanternrest"
+  ]
+}

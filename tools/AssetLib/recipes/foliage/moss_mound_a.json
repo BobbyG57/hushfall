@@ -1,0 +1,13 @@
+{
+  "name": "moss_mound_a",
+  "kind": "FOLIAGE",
+  "preset": "Moss Mound",
+  "seed": 13,
+  "overrides": {},
+  "category": "foliage/moss",
+  "tags": [
+    "foliage",
+    "moss",
+    "large"
+  ]
+}

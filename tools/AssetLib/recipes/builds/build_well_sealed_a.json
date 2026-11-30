@@ -1,0 +1,15 @@
+{
+  "name": "build_well_sealed_a",
+  "kind": "BUILD",
+  "preset": "Sealed Well",
+  "seed": 10,
+  "overrides": {},
+  "category": "builds/props",
+  "tags": [
+    "clay",
+    "well",
+    "rune",
+    "glow",
+    "lanternrest"
+  ]
+}

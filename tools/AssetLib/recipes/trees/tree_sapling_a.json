@@ -1,0 +1,14 @@
+{
+  "name": "tree_sapling_a",
+  "kind": "TREE",
+  "preset": "Young Sapling",
+  "seed": 32,
+  "overrides": {},
+  "category": "trees/meadow",
+  "tags": [
+    "tree",
+    "sapling",
+    "small",
+    "lanternrest"
+  ]
+}

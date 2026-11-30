@@ -1,0 +1,15 @@
+{
+  "name": "bells_tiered_a",
+  "kind": "FOLIAGE",
+  "preset": "Tiered Bell-Flowers",
+  "seed": 64,
+  "overrides": {},
+  "category": "foliage/meadow",
+  "tags": [
+    "foliage",
+    "bells",
+    "paper",
+    "singing",
+    "lanternrest"
+  ]
+}

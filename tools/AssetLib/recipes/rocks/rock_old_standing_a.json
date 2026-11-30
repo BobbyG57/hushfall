@@ -1,0 +1,15 @@
+{
+  "name": "rock_old_standing_a",
+  "kind": "ROCK",
+  "preset": "Old Standing Stone",
+  "seed": 4,
+  "overrides": {},
+  "category": "rocks/old",
+  "tags": [
+    "rock",
+    "standing stone",
+    "spiral",
+    "ivy",
+    "lanternrest"
+  ]
+}

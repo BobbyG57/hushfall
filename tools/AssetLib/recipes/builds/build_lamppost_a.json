@@ -1,0 +1,14 @@
+{
+  "name": "build_lamppost_a",
+  "kind": "BUILD",
+  "preset": "Lamppost",
+  "seed": 16,
+  "overrides": {},
+  "category": "builds/props",
+  "tags": [
+    "lamppost",
+    "lantern",
+    "glow",
+    "lanternrest"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "rock_lake_overgrown_a",
+  "kind": "ROCK",
+  "preset": "Lake Overgrown Stone",
+  "seed": 71,
+  "overrides": {},
+  "category": "rocks/tide",
+  "tags": [
+    "rock",
+    "moss",
+    "shells",
+    "pearls",
+    "mirrormere"
+  ]
+}

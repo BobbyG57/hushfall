@@ -1,0 +1,14 @@
+{
+  "name": "hanging_cords_a",
+  "kind": "FOLIAGE",
+  "preset": "Hanging Cords",
+  "seed": 17,
+  "overrides": {},
+  "category": "foliage/hanging",
+  "tags": [
+    "foliage",
+    "hanging",
+    "cords",
+    "ledge"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "tree_gloam_bare_a",
+  "kind": "TREE",
+  "preset": "Gloam Bare",
+  "seed": 21,
+  "overrides": {},
+  "category": "trees/gloam",
+  "tags": [
+    "tree",
+    "gloamwood",
+    "wire",
+    "bare"
+  ]
+}

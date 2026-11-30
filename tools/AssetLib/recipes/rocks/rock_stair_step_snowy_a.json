@@ -1,0 +1,15 @@
+{
+  "name": "rock_stair_step_snowy_a",
+  "kind": "ROCK",
+  "preset": "Snowy Stair Step",
+  "seed": 6,
+  "overrides": {},
+  "category": "rocks/steps",
+  "tags": [
+    "rock",
+    "step",
+    "stair",
+    "snow",
+    "stormreach"
+  ]
+}

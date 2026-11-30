@@ -1,0 +1,14 @@
+{
+  "name": "build_stone_lantern_a",
+  "kind": "BUILD",
+  "preset": "Stone Lantern",
+  "seed": 24,
+  "overrides": {},
+  "category": "builds/ruins",
+  "tags": [
+    "clay",
+    "lantern",
+    "ruin",
+    "lanternrest"
+  ]
+}

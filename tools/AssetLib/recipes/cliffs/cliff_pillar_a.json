@@ -1,0 +1,15 @@
+{
+  "name": "cliff_pillar_a",
+  "kind": "CLIFF",
+  "preset": "Cliff Pillar",
+  "seed": 14,
+  "overrides": {
+    "layer_seed": 1
+  },
+  "category": "cliffs/pillars",
+  "tags": [
+    "cliff",
+    "pillar",
+    "9m"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "vines_rope_storm_a",
+  "kind": "FOLIAGE",
+  "preset": "Storm Rope Vines",
+  "seed": 5,
+  "overrides": {},
+  "category": "foliage/hanging",
+  "tags": [
+    "foliage",
+    "vines",
+    "rope",
+    "hanging",
+    "stormreach"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "rock_patchwork_a",
+  "kind": "ROCK",
+  "preset": "Patchwork Boulder",
+  "seed": 3,
+  "overrides": {},
+  "category": "rocks/boulders",
+  "tags": [
+    "rock",
+    "grey",
+    "rust",
+    "patches",
+    "seams"
+  ]
+}

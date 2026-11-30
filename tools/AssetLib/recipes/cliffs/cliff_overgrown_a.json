@@ -1,0 +1,18 @@
+{
+  "name": "cliff_overgrown_a",
+  "kind": "CLIFF",
+  "preset": "Overgrown Cliff",
+  "seed": 17,
+  "overrides": {
+    "layer_seed": 1
+  },
+  "category": "cliffs/walls",
+  "tags": [
+    "cliff",
+    "wall",
+    "moss",
+    "cords",
+    "tufts",
+    "8m"
+  ]
+}

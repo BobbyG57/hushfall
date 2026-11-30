@@ -1,0 +1,16 @@
+{
+  "name": "build_ruin_wall_arch_a",
+  "kind": "BUILD",
+  "preset": "Ruined Wall & Arch",
+  "seed": 22,
+  "overrides": {},
+  "category": "builds/ruins",
+  "tags": [
+    "clay",
+    "ruin",
+    "wall",
+    "arch",
+    "ivy",
+    "lanternrest"
+  ]
+}

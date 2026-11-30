@@ -1,0 +1,14 @@
+{
+  "name": "rock_obsidian_a",
+  "kind": "ROCK",
+  "preset": "Obsidian Chunk",
+  "seed": 38,
+  "overrides": {},
+  "category": "rocks/ember",
+  "tags": [
+    "rock",
+    "obsidian",
+    "resin",
+    "emberridge"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "build_shrine_shoreline_a",
+  "kind": "BUILD",
+  "preset": "Shoreline Shrine",
+  "seed": 2,
+  "overrides": {},
+  "category": "builds/shrines",
+  "tags": [
+    "cardboard",
+    "shrine",
+    "bell",
+    "bunting",
+    "mirrormere"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "cliff_canyon_a",
+  "kind": "CLIFF",
+  "preset": "Canyon Wall",
+  "seed": 19,
+  "overrides": {
+    "layer_seed": 1
+  },
+  "category": "cliffs/tall",
+  "tags": [
+    "cliff",
+    "canyon",
+    "16m",
+    "hero"
+  ]
+}

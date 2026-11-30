@@ -1,0 +1,13 @@
+{
+  "name": "rock_standing_stone_a",
+  "kind": "ROCK",
+  "preset": "Standing Stone",
+  "seed": 5,
+  "overrides": {},
+  "category": "rocks/formations",
+  "tags": [
+    "rock",
+    "tall",
+    "lichen"
+  ]
+}

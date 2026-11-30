@@ -1,0 +1,13 @@
+{
+  "name": "tree_plump_wool_a",
+  "kind": "TREE",
+  "preset": "Plump Wool Tree",
+  "seed": 48,
+  "overrides": {},
+  "category": "trees/wool",
+  "tags": [
+    "tree",
+    "braided",
+    "wool-balls"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "build_cottage_lakeside_a",
+  "kind": "BUILD",
+  "preset": "Lakeside Cottage",
+  "seed": 4,
+  "overrides": {},
+  "category": "builds/huts",
+  "tags": [
+    "cardboard",
+    "hut",
+    "felt roof",
+    "mirrormere"
+  ]
+}

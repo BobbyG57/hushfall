@@ -1,0 +1,13 @@
+{
+  "name": "build_signpost_a",
+  "kind": "BUILD",
+  "preset": "Village Signpost",
+  "seed": 20,
+  "overrides": {},
+  "category": "builds/props",
+  "tags": [
+    "cardboard",
+    "signpost",
+    "lanternrest"
+  ]
+}

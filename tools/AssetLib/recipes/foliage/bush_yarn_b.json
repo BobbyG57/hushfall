@@ -1,0 +1,14 @@
+{
+  "name": "bush_yarn_b",
+  "kind": "FOLIAGE",
+  "preset": "Yarn Bush",
+  "seed": 8,
+  "overrides": {},
+  "category": "foliage/bushes",
+  "tags": [
+    "foliage",
+    "bush",
+    "green",
+    "mustard"
+  ]
+}

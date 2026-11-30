@@ -1,0 +1,18 @@
+{
+  "name": "cliff_storm_a",
+  "kind": "CLIFF",
+  "preset": "Storm Cliff",
+  "seed": 60,
+  "overrides": {
+    "width": 10.0,
+    "height": 11.0,
+    "layer_seed": 7
+  },
+  "category": "cliffs/storm",
+  "tags": [
+    "cliff",
+    "wall",
+    "snow",
+    "stormreach"
+  ]
+}

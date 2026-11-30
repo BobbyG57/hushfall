@@ -1,0 +1,15 @@
+{
+  "name": "driftwood_curled_a",
+  "kind": "FOLIAGE",
+  "preset": "Curled Driftwood",
+  "seed": 66,
+  "overrides": {},
+  "category": "props/shore",
+  "tags": [
+    "driftwood",
+    "wire",
+    "thread",
+    "shore",
+    "mirrormere"
+  ]
+}

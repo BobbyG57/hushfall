@@ -1,0 +1,13 @@
+{
+  "name": "fern_felt_a",
+  "kind": "FOLIAGE",
+  "preset": "Felt Fern",
+  "seed": 1,
+  "overrides": {},
+  "category": "foliage/ferns",
+  "tags": [
+    "foliage",
+    "fern",
+    "green"
+  ]
+}

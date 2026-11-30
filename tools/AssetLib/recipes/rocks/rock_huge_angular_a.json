@@ -1,0 +1,14 @@
+{
+  "name": "rock_huge_angular_a",
+  "kind": "ROCK",
+  "preset": "Huge Angular Boulder",
+  "seed": 4,
+  "overrides": {},
+  "category": "rocks/boulders",
+  "tags": [
+    "rock",
+    "dark",
+    "large",
+    "layered"
+  ]
+}

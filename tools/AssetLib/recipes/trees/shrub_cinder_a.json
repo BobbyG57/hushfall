@@ -1,0 +1,13 @@
+{
+  "name": "shrub_cinder_a",
+  "kind": "TREE",
+  "preset": "Cinder Shrub",
+  "seed": 43,
+  "overrides": {},
+  "category": "trees/ember",
+  "tags": [
+    "shrub",
+    "felt",
+    "emberridge"
+  ]
+}

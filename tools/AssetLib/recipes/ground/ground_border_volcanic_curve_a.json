@@ -1,0 +1,15 @@
+{
+  "name": "ground_border_volcanic_curve_a",
+  "kind": "RUG",
+  "preset": "Volcanic Border Curve",
+  "seed": 52,
+  "overrides": {},
+  "category": "ground/mats",
+  "tags": [
+    "ground",
+    "border",
+    "mat",
+    "curve",
+    "emberridge"
+  ]
+}

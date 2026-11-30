@@ -1,0 +1,13 @@
+{
+  "name": "moss_gloam_a",
+  "kind": "FOLIAGE",
+  "preset": "Gloam Moss",
+  "seed": 25,
+  "overrides": {},
+  "category": "foliage/moss",
+  "tags": [
+    "foliage",
+    "gloamwood",
+    "moss"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "ground_border_meadow_a",
+  "kind": "RUG",
+  "preset": "Meadow Border",
+  "seed": 45,
+  "overrides": {},
+  "category": "ground/mats",
+  "tags": [
+    "ground",
+    "border",
+    "mat",
+    "lanternrest"
+  ]
+}

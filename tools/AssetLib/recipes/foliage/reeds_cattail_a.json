@@ -1,0 +1,15 @@
+{
+  "name": "reeds_cattail_a",
+  "kind": "FOLIAGE",
+  "preset": "Cattail Reeds",
+  "seed": 40,
+  "overrides": {},
+  "category": "foliage/reeds",
+  "tags": [
+    "foliage",
+    "reeds",
+    "cattail",
+    "water",
+    "mirrormere"
+  ]
+}

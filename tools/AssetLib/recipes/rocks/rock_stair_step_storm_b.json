@@ -1,0 +1,18 @@
+{
+  "name": "rock_stair_step_storm_b",
+  "kind": "ROCK",
+  "preset": "Storm Stair Step",
+  "seed": 3,
+  "overrides": {
+    "size": 2.6,
+    "height": 0.4
+  },
+  "category": "rocks/steps",
+  "tags": [
+    "rock",
+    "step",
+    "stair",
+    "tall",
+    "stormreach"
+  ]
+}

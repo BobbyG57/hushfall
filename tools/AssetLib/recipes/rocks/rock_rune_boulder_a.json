@@ -1,0 +1,14 @@
+{
+  "name": "rock_rune_boulder_a",
+  "kind": "ROCK",
+  "preset": "Rune Boulder",
+  "seed": 5,
+  "overrides": {},
+  "category": "rocks/runes",
+  "tags": [
+    "rock",
+    "rune",
+    "boulder",
+    "glow"
+  ]
+}

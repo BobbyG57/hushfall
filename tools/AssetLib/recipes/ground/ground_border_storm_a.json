@@ -1,0 +1,14 @@
+{
+  "name": "ground_border_storm_a",
+  "kind": "RUG",
+  "preset": "Storm Border",
+  "seed": 31,
+  "overrides": {},
+  "category": "ground/mats",
+  "tags": [
+    "ground",
+    "border",
+    "mat",
+    "stormreach"
+  ]
+}

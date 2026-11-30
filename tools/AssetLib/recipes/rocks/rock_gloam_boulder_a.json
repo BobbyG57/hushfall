@@ -1,0 +1,14 @@
+{
+  "name": "rock_gloam_boulder_a",
+  "kind": "ROCK",
+  "preset": "Gloam Boulder",
+  "seed": 30,
+  "overrides": {},
+  "category": "rocks/boulders",
+  "tags": [
+    "rock",
+    "gloamwood",
+    "clay",
+    "moss"
+  ]
+}

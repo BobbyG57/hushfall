@@ -1,0 +1,13 @@
+{
+  "name": "rock_cluster_a",
+  "kind": "ROCK",
+  "preset": "Rock Cluster",
+  "seed": 11,
+  "overrides": {},
+  "category": "rocks/formations",
+  "tags": [
+    "rock",
+    "tan",
+    "multi-piece"
+  ]
+}

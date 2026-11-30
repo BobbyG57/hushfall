@@ -1,0 +1,13 @@
+{
+  "name": "build_fence_rustic_a",
+  "kind": "BUILD",
+  "preset": "Rustic Fence",
+  "seed": 12,
+  "overrides": {},
+  "category": "builds/props",
+  "tags": [
+    "twig",
+    "fence",
+    "lanternrest"
+  ]
+}

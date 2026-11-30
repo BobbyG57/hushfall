@@ -1,0 +1,14 @@
+{
+  "name": "fronds_spiral_a",
+  "kind": "FOLIAGE",
+  "preset": "Spiral Fronds",
+  "seed": 62,
+  "overrides": {},
+  "category": "foliage/ferns",
+  "tags": [
+    "foliage",
+    "spiral",
+    "yarn",
+    "mirrormere"
+  ]
+}

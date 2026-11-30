@@ -1,0 +1,15 @@
+{
+  "name": "build_stall_lantern_a",
+  "kind": "BUILD",
+  "preset": "Lantern-Maker's Stall",
+  "seed": 9,
+  "overrides": {},
+  "category": "builds/village",
+  "tags": [
+    "cardboard",
+    "stall",
+    "lanterns",
+    "glow",
+    "lanternrest"
+  ]
+}

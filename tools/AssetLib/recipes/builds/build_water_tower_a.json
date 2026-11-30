@@ -1,0 +1,14 @@
+{
+  "name": "build_water_tower_a",
+  "kind": "BUILD",
+  "preset": "Water Tower",
+  "seed": 1,
+  "overrides": {},
+  "category": "builds/props",
+  "tags": [
+    "cardboard",
+    "water tower",
+    "ladder",
+    "mirrormere"
+  ]
+}

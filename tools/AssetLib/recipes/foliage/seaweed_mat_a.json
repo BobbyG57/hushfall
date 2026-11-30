@@ -1,0 +1,15 @@
+{
+  "name": "seaweed_mat_a",
+  "kind": "FOLIAGE",
+  "preset": "Seaweed Mat",
+  "seed": 65,
+  "overrides": {},
+  "category": "props/shore",
+  "tags": [
+    "seaweed",
+    "yarn",
+    "pearls",
+    "shore",
+    "mirrormere"
+  ]
+}

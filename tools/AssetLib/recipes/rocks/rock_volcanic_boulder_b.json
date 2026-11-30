@@ -1,0 +1,16 @@
+{
+  "name": "rock_volcanic_boulder_b",
+  "kind": "ROCK",
+  "preset": "Volcanic Boulder",
+  "seed": 37,
+  "overrides": {
+    "size": 1.2
+  },
+  "category": "rocks/ember",
+  "tags": [
+    "rock",
+    "lava",
+    "glow",
+    "emberridge"
+  ]
+}

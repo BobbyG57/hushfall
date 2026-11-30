@@ -1,0 +1,14 @@
+{
+  "name": "tree_lantern_b",
+  "kind": "TREE",
+  "preset": "Lantern Tree",
+  "seed": 19,
+  "overrides": {},
+  "category": "trees/lantern",
+  "tags": [
+    "tree",
+    "autumn",
+    "hang-points",
+    "hero"
+  ]
+}

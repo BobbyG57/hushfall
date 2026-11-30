@@ -1,0 +1,14 @@
+{
+  "name": "rock_shard_pile_a",
+  "kind": "ROCK",
+  "preset": "Shard Pile",
+  "seed": 9,
+  "overrides": {},
+  "category": "rocks/formations",
+  "tags": [
+    "rock",
+    "shards",
+    "multi-piece",
+    "dark"
+  ]
+}

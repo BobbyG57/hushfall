@@ -1,0 +1,15 @@
+{
+  "name": "flowers_horn_a",
+  "kind": "FOLIAGE",
+  "preset": "Horn Flowers",
+  "seed": 63,
+  "overrides": {},
+  "category": "foliage/meadow",
+  "tags": [
+    "foliage",
+    "flower",
+    "paper",
+    "singing",
+    "lanternrest"
+  ]
+}

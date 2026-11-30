@@ -1,0 +1,15 @@
+{
+  "name": "build_pillar_broken_a",
+  "kind": "BUILD",
+  "preset": "Broken Pillar",
+  "seed": 23,
+  "overrides": {},
+  "category": "builds/ruins",
+  "tags": [
+    "clay",
+    "pillar",
+    "ruin",
+    "ivy",
+    "lanternrest"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "rock_rune_stone_a",
+  "kind": "ROCK",
+  "preset": "Rune Stone",
+  "seed": 1,
+  "overrides": {},
+  "category": "rocks/runes",
+  "tags": [
+    "rock",
+    "rune",
+    "standing",
+    "glow",
+    "landmark"
+  ]
+}

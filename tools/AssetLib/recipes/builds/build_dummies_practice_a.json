@@ -1,0 +1,14 @@
+{
+  "name": "build_dummies_practice_a",
+  "kind": "BUILD",
+  "preset": "Practice Dummies",
+  "seed": 7,
+  "overrides": {},
+  "category": "builds/props",
+  "tags": [
+    "felt",
+    "dummy",
+    "training",
+    "lanternrest"
+  ]
+}

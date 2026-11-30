@@ -1,0 +1,14 @@
+{
+  "name": "mush_toadstool_a",
+  "kind": "MUSHROOM",
+  "preset": "Toadstool",
+  "seed": 1,
+  "overrides": {},
+  "category": "mushrooms/toadstools",
+  "tags": [
+    "mushroom",
+    "meadow",
+    "red",
+    "spots"
+  ]
+}

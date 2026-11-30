@@ -1,0 +1,14 @@
+{
+  "name": "mush_glow_brackets_a",
+  "kind": "MUSHROOM",
+  "preset": "Glow Brackets",
+  "seed": 11,
+  "overrides": {},
+  "category": "mushrooms/brackets",
+  "tags": [
+    "mushroom",
+    "gloamwood",
+    "glow",
+    "attach"
+  ]
+}

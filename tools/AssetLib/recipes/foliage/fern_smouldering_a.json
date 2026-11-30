@@ -1,0 +1,14 @@
+{
+  "name": "fern_smouldering_a",
+  "kind": "FOLIAGE",
+  "preset": "Smouldering Fern",
+  "seed": 45,
+  "overrides": {},
+  "category": "foliage/ember",
+  "tags": [
+    "foliage",
+    "spiral",
+    "yarn",
+    "emberridge"
+  ]
+}

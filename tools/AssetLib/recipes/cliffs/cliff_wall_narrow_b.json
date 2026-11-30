@@ -1,0 +1,16 @@
+{
+  "name": "cliff_wall_narrow_b",
+  "kind": "CLIFF",
+  "preset": "Cliff Wall Narrow",
+  "seed": 7,
+  "overrides": {
+    "layer_seed": 1
+  },
+  "category": "cliffs/walls",
+  "tags": [
+    "cliff",
+    "wall",
+    "4m",
+    "filler"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "mush_giant_glow_a",
+  "kind": "MUSHROOM",
+  "preset": "Giant Glow Mushroom",
+  "seed": 8,
+  "overrides": {},
+  "category": "mushrooms/giant",
+  "tags": [
+    "mushroom",
+    "gloamwood",
+    "glow",
+    "hero",
+    "4m"
+  ]
+}

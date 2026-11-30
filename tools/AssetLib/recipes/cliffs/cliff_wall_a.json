@@ -1,0 +1,15 @@
+{
+  "name": "cliff_wall_a",
+  "kind": "CLIFF",
+  "preset": "Cliff Wall",
+  "seed": 1,
+  "overrides": {
+    "layer_seed": 1
+  },
+  "category": "cliffs/walls",
+  "tags": [
+    "cliff",
+    "wall",
+    "8m"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "cliff_bare_a",
+  "kind": "CLIFF",
+  "preset": "Bare Cliff",
+  "seed": 21,
+  "overrides": {
+    "layer_seed": 1
+  },
+  "category": "cliffs/walls",
+  "tags": [
+    "cliff",
+    "wall",
+    "bare",
+    "8m"
+  ]
+}

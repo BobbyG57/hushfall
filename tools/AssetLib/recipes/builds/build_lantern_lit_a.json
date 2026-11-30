@@ -1,0 +1,14 @@
+{
+  "name": "build_lantern_lit_a",
+  "kind": "BUILD",
+  "preset": "Lit Lantern",
+  "seed": 4,
+  "overrides": {},
+  "category": "builds/props",
+  "tags": [
+    "cardboard",
+    "lantern",
+    "glow",
+    "meadow"
+  ]
+}

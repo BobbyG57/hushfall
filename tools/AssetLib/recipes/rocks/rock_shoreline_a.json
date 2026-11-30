@@ -1,0 +1,15 @@
+{
+  "name": "rock_shoreline_a",
+  "kind": "ROCK",
+  "preset": "Shoreline Rocks",
+  "seed": 70,
+  "overrides": {},
+  "category": "rocks/tide",
+  "tags": [
+    "rock",
+    "cluster",
+    "shells",
+    "pearls",
+    "mirrormere"
+  ]
+}

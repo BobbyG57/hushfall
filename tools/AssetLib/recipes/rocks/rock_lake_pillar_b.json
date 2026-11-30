@@ -1,0 +1,17 @@
+{
+  "name": "rock_lake_pillar_b",
+  "kind": "ROCK",
+  "preset": "Lake Pillar Stone",
+  "seed": 23,
+  "overrides": {
+    "height": 1.4
+  },
+  "category": "rocks/tide",
+  "tags": [
+    "rock",
+    "pillar",
+    "stepping stone",
+    "tall",
+    "mirrormere"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "rock_stair_step_mossy_a",
+  "kind": "ROCK",
+  "preset": "Mossy Stair Step",
+  "seed": 4,
+  "overrides": {},
+  "category": "rocks/steps",
+  "tags": [
+    "rock",
+    "step",
+    "stair",
+    "moss"
+  ]
+}

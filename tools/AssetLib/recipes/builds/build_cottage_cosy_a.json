@@ -1,0 +1,14 @@
+{
+  "name": "build_cottage_cosy_a",
+  "kind": "BUILD",
+  "preset": "Cosy Cottage",
+  "seed": 2,
+  "overrides": {},
+  "category": "builds/village",
+  "tags": [
+    "cardboard",
+    "cottage",
+    "felt roof",
+    "lanternrest"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "rock_pebble_a",
+  "kind": "ROCK",
+  "preset": "Pebble",
+  "seed": 1,
+  "overrides": {},
+  "category": "rocks/small",
+  "tags": [
+    "rock",
+    "small",
+    "scatter"
+  ]
+}

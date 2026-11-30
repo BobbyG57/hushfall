@@ -1,0 +1,15 @@
+{
+  "name": "cliff_quilted_a",
+  "kind": "CLIFF",
+  "preset": "Quilted Cliff",
+  "seed": 45,
+  "overrides": {
+    "layer_seed": 1
+  },
+  "category": "cliffs/quilted",
+  "tags": [
+    "cliff",
+    "quilted",
+    "felt"
+  ]
+}

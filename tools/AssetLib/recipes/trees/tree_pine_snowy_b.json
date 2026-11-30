@@ -1,0 +1,20 @@
+{
+  "name": "tree_pine_snowy_b",
+  "kind": "TREE",
+  "preset": "Snowy Pine",
+  "seed": 24,
+  "overrides": {
+    "trunk_height": 6.5,
+    "crown_width": 2.2,
+    "tiers": 7
+  },
+  "category": "trees/storm",
+  "tags": [
+    "tree",
+    "pine",
+    "conifer",
+    "snow",
+    "large",
+    "stormreach"
+  ]
+}

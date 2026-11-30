@@ -1,0 +1,13 @@
+{
+  "name": "rock_boulder_a",
+  "kind": "ROCK",
+  "preset": "Boulder",
+  "seed": 1,
+  "overrides": {},
+  "category": "rocks/boulders",
+  "tags": [
+    "rock",
+    "grey",
+    "medium"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "build_basalt_columns_a",
+  "kind": "BUILD",
+  "preset": "Basalt Columns",
+  "seed": 33,
+  "overrides": {},
+  "category": "builds/ember",
+  "tags": [
+    "clay",
+    "basalt",
+    "lava",
+    "glow",
+    "emberridge"
+  ]
+}

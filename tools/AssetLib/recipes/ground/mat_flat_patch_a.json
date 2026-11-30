@@ -1,0 +1,15 @@
+{
+  "name": "mat_flat_patch_a",
+  "kind": "RUG",
+  "preset": "Flat Border Patch",
+  "seed": 10,
+  "overrides": {},
+  "category": "ground/mats",
+  "tags": [
+    "ground",
+    "mat",
+    "patch",
+    "flat",
+    "low"
+  ]
+}

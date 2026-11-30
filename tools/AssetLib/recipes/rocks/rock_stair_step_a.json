@@ -1,0 +1,14 @@
+{
+  "name": "rock_stair_step_a",
+  "kind": "ROCK",
+  "preset": "Stair Step",
+  "seed": 1,
+  "overrides": {},
+  "category": "rocks/steps",
+  "tags": [
+    "rock",
+    "step",
+    "stair",
+    "path"
+  ]
+}

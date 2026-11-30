@@ -1,0 +1,16 @@
+{
+  "name": "cliff_magma_b",
+  "kind": "CLIFF",
+  "preset": "Magma Cliff",
+  "seed": 16,
+  "overrides": {
+    "layer_seed": 1
+  },
+  "category": "cliffs/magma",
+  "tags": [
+    "cliff",
+    "volcanic",
+    "glow",
+    "8m"
+  ]
+}

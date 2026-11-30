@@ -1,0 +1,14 @@
+{
+  "name": "rock_snowy_boulder_a",
+  "kind": "ROCK",
+  "preset": "Snowy Boulder",
+  "seed": 25,
+  "overrides": {},
+  "category": "rocks/storm",
+  "tags": [
+    "rock",
+    "boulder",
+    "snow",
+    "stormreach"
+  ]
+}

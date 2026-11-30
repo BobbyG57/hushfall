@@ -1,0 +1,14 @@
+{
+  "name": "build_shrine_tide_a",
+  "kind": "BUILD",
+  "preset": "Tide Shrine",
+  "seed": 7,
+  "overrides": {},
+  "category": "builds/shrines",
+  "tags": [
+    "cardboard",
+    "shrine",
+    "landmark",
+    "mirrormere"
+  ]
+}

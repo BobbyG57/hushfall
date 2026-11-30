@@ -1,0 +1,14 @@
+{
+  "name": "ground_ash_patch_a",
+  "kind": "RUG",
+  "preset": "Felt Ash Patch",
+  "seed": 50,
+  "overrides": {},
+  "category": "ground/mats",
+  "tags": [
+    "ground",
+    "ash",
+    "felt",
+    "emberridge"
+  ]
+}

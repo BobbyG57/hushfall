@@ -1,0 +1,25 @@
+{
+  "name": "cliff_storm_ledge_a",
+  "kind": "CLIFF",
+  "preset": "Storm Cliff",
+  "seed": 70,
+  "overrides": {
+    "width": 9.0,
+    "height": 3.4,
+    "depth": 3.2,
+    "top_rise": 0.1,
+    "end_drop": 0.15,
+    "top_rough": 0.06,
+    "tufts": 1.0,
+    "drape_length": 0.6,
+    "layer_seed": 7
+  },
+  "category": "cliffs/storm",
+  "tags": [
+    "cliff",
+    "ledge",
+    "low",
+    "snow",
+    "stormreach"
+  ]
+}

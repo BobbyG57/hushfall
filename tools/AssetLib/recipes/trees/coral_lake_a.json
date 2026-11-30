@@ -1,0 +1,14 @@
+{
+  "name": "coral_lake_a",
+  "kind": "TREE",
+  "preset": "Lake Coral",
+  "seed": 35,
+  "overrides": {},
+  "category": "props/shore",
+  "tags": [
+    "coral",
+    "felt",
+    "shore",
+    "mirrormere"
+  ]
+}

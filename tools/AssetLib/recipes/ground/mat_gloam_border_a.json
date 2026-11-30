@@ -1,0 +1,13 @@
+{
+  "name": "mat_gloam_border_a",
+  "kind": "RUG",
+  "preset": "Gloam Border",
+  "seed": 29,
+  "overrides": {},
+  "category": "ground/mats",
+  "tags": [
+    "rug",
+    "gloamwood",
+    "border"
+  ]
+}

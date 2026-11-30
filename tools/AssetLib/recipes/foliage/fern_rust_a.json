@@ -1,0 +1,14 @@
+{
+  "name": "fern_rust_a",
+  "kind": "FOLIAGE",
+  "preset": "Rust Fern",
+  "seed": 3,
+  "overrides": {},
+  "category": "foliage/ferns",
+  "tags": [
+    "foliage",
+    "fern",
+    "rust",
+    "autumn"
+  ]
+}

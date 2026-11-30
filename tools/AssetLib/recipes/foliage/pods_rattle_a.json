@@ -1,0 +1,14 @@
+{
+  "name": "pods_rattle_a",
+  "kind": "FOLIAGE",
+  "preset": "Rattle Seed Pods",
+  "seed": 62,
+  "overrides": {},
+  "category": "foliage/meadow",
+  "tags": [
+    "foliage",
+    "pods",
+    "singing",
+    "lanternrest"
+  ]
+}

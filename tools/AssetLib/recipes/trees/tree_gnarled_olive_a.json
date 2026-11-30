@@ -1,0 +1,13 @@
+{
+  "name": "tree_gnarled_olive_a",
+  "kind": "TREE",
+  "preset": "Gnarled Olive",
+  "seed": 6,
+  "overrides": {},
+  "category": "trees/misc",
+  "tags": [
+    "tree",
+    "sage",
+    "small"
+  ]
+}

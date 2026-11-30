@@ -1,0 +1,14 @@
+{
+  "name": "hanging_gloam_a",
+  "kind": "FOLIAGE",
+  "preset": "Gloam Hanging",
+  "seed": 26,
+  "overrides": {},
+  "category": "foliage/hanging",
+  "tags": [
+    "foliage",
+    "gloamwood",
+    "hanging",
+    "cords"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "bush_storm_a",
+  "kind": "FOLIAGE",
+  "preset": "Storm Bush",
+  "seed": 37,
+  "overrides": {},
+  "category": "foliage/bushes",
+  "tags": [
+    "foliage",
+    "bush",
+    "berries",
+    "stormreach"
+  ]
+}

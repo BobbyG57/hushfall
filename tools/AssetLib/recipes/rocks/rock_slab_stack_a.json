@@ -1,0 +1,13 @@
+{
+  "name": "rock_slab_stack_a",
+  "kind": "ROCK",
+  "preset": "Slab Stack",
+  "seed": 7,
+  "overrides": {},
+  "category": "rocks/formations",
+  "tags": [
+    "rock",
+    "stacked",
+    "multi-piece"
+  ]
+}

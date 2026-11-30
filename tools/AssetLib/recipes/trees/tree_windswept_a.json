@@ -1,0 +1,13 @@
+{
+  "name": "tree_windswept_a",
+  "kind": "TREE",
+  "preset": "Windswept",
+  "seed": 12,
+  "overrides": {},
+  "category": "trees/misc",
+  "tags": [
+    "tree",
+    "green",
+    "leaning"
+  ]
+}

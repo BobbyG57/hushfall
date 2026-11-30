@@ -1,0 +1,14 @@
+{
+  "name": "build_lantern_washed_a",
+  "kind": "BUILD",
+  "preset": "Washed-up Lantern",
+  "seed": 3,
+  "overrides": {},
+  "category": "builds/props",
+  "tags": [
+    "cardboard",
+    "lantern",
+    "shore",
+    "mirrormere"
+  ]
+}

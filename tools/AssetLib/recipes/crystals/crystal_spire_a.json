@@ -1,0 +1,14 @@
+{
+  "name": "crystal_spire_a",
+  "kind": "CRYSTAL",
+  "preset": "Crystal Spire",
+  "seed": 16,
+  "overrides": {},
+  "category": "crystals/gloam",
+  "tags": [
+    "crystal",
+    "gloamwood",
+    "glow",
+    "hero"
+  ]
+}

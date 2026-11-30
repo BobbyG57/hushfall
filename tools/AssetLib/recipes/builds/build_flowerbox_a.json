@@ -1,0 +1,13 @@
+{
+  "name": "build_flowerbox_a",
+  "kind": "BUILD",
+  "preset": "Flower Box",
+  "seed": 19,
+  "overrides": {},
+  "category": "builds/props",
+  "tags": [
+    "flowers",
+    "box",
+    "lanternrest"
+  ]
+}

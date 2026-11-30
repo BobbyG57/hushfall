@@ -1,0 +1,14 @@
+{
+  "name": "tree_ash_a",
+  "kind": "TREE",
+  "preset": "Ash Tree",
+  "seed": 2,
+  "overrides": {},
+  "category": "trees/dead",
+  "tags": [
+    "tree",
+    "bare",
+    "dark",
+    "volcanic"
+  ]
+}

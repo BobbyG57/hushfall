@@ -1,0 +1,14 @@
+{
+  "name": "rock_stepping_stone_b",
+  "kind": "ROCK",
+  "preset": "Stepping Stone",
+  "seed": 21,
+  "overrides": {},
+  "category": "rocks/tide",
+  "tags": [
+    "rock",
+    "stepping stone",
+    "flat",
+    "mirrormere"
+  ]
+}

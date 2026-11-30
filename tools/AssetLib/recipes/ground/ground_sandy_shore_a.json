@@ -1,0 +1,15 @@
+{
+  "name": "ground_sandy_shore_a",
+  "kind": "RUG",
+  "preset": "Sandy Shore Mat",
+  "seed": 82,
+  "overrides": {},
+  "category": "ground/mats",
+  "tags": [
+    "ground",
+    "sand",
+    "shore",
+    "mat",
+    "mirrormere"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "bloom_heat_a",
+  "kind": "FOLIAGE",
+  "preset": "Heat-Loving Bloom",
+  "seed": 44,
+  "overrides": {},
+  "category": "foliage/ember",
+  "tags": [
+    "foliage",
+    "flower",
+    "paper",
+    "emberridge"
+  ]
+}

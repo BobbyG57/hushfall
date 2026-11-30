@@ -1,0 +1,17 @@
+{
+  "name": "lily_pads_b",
+  "kind": "FOLIAGE",
+  "preset": "Tide Lily Pads",
+  "seed": 51,
+  "overrides": {
+    "lotus": 0,
+    "pads": 2
+  },
+  "category": "foliage/water",
+  "tags": [
+    "foliage",
+    "lily pad",
+    "floating",
+    "mirrormere"
+  ]
+}

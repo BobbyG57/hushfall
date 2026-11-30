@@ -1,0 +1,13 @@
+{
+  "name": "bush_berry_a",
+  "kind": "FOLIAGE",
+  "preset": "Berry Bush",
+  "seed": 9,
+  "overrides": {},
+  "category": "foliage/bushes",
+  "tags": [
+    "foliage",
+    "bush",
+    "berries"
+  ]
+}

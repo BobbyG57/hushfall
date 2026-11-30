@@ -1,0 +1,13 @@
+{
+  "name": "rock_crag_a",
+  "kind": "ROCK",
+  "preset": "Crag",
+  "seed": 3,
+  "overrides": {},
+  "category": "rocks/formations",
+  "tags": [
+    "rock",
+    "tall",
+    "cracked"
+  ]
+}

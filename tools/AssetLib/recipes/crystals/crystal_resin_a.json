@@ -1,0 +1,14 @@
+{
+  "name": "crystal_resin_a",
+  "kind": "CRYSTAL",
+  "preset": "Resin Shards",
+  "seed": 15,
+  "overrides": {},
+  "category": "crystals/gloam",
+  "tags": [
+    "crystal",
+    "gloamwood",
+    "glow",
+    "resin"
+  ]
+}

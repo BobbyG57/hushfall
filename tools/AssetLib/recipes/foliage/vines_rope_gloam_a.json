@@ -1,0 +1,15 @@
+{
+  "name": "vines_rope_gloam_a",
+  "kind": "FOLIAGE",
+  "preset": "Gloam Rope Vines",
+  "seed": 44,
+  "overrides": {},
+  "category": "foliage/hanging",
+  "tags": [
+    "foliage",
+    "vines",
+    "rope",
+    "edge",
+    "gloamwood"
+  ]
+}

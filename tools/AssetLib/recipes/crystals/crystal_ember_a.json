@@ -1,0 +1,14 @@
+{
+  "name": "crystal_ember_a",
+  "kind": "CRYSTAL",
+  "preset": "Ember Crystals",
+  "seed": 18,
+  "overrides": {},
+  "category": "crystals/ember",
+  "tags": [
+    "crystal",
+    "emberridge",
+    "glow",
+    "resin"
+  ]
+}

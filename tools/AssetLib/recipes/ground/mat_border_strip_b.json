@@ -1,0 +1,15 @@
+{
+  "name": "mat_border_strip_b",
+  "kind": "RUG",
+  "preset": "Border Strip",
+  "seed": 2,
+  "overrides": {},
+  "category": "ground/mats",
+  "tags": [
+    "ground",
+    "mat",
+    "border",
+    "strip",
+    "4m"
+  ]
+}

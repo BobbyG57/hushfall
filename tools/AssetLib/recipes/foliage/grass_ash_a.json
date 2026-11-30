@@ -1,0 +1,14 @@
+{
+  "name": "grass_ash_a",
+  "kind": "FOLIAGE",
+  "preset": "Ash Grass",
+  "seed": 47,
+  "overrides": {},
+  "category": "foliage/ember",
+  "tags": [
+    "foliage",
+    "grass",
+    "reeds",
+    "emberridge"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "tree_gloam_twisted_b",
+  "kind": "TREE",
+  "preset": "Gloam Twisted",
+  "seed": 20,
+  "overrides": {},
+  "category": "trees/gloam",
+  "tags": [
+    "tree",
+    "gloamwood",
+    "wire",
+    "violet"
+  ]
+}

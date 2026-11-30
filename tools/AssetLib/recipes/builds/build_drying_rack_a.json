@@ -1,0 +1,15 @@
+{
+  "name": "build_drying_rack_a",
+  "kind": "BUILD",
+  "preset": "Drying Rack",
+  "seed": 2,
+  "overrides": {},
+  "category": "builds/props",
+  "tags": [
+    "cardboard",
+    "rack",
+    "net",
+    "yarn",
+    "mirrormere"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "tree_fruit_a",
+  "kind": "TREE",
+  "preset": "Fruit Tree",
+  "seed": 30,
+  "overrides": {},
+  "category": "trees/meadow",
+  "tags": [
+    "tree",
+    "fruit",
+    "flowers",
+    "lanternrest"
+  ]
+}

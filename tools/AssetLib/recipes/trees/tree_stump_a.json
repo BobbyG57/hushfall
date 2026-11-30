@@ -1,0 +1,13 @@
+{
+  "name": "tree_stump_a",
+  "kind": "TREE",
+  "preset": "Tree Stump",
+  "seed": 34,
+  "overrides": {},
+  "category": "trees/meadow",
+  "tags": [
+    "stump",
+    "moss",
+    "lanternrest"
+  ]
+}

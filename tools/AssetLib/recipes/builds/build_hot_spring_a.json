@@ -1,0 +1,14 @@
+{
+  "name": "build_hot_spring_a",
+  "kind": "BUILD",
+  "preset": "Hot Spring Terraces",
+  "seed": 32,
+  "overrides": {},
+  "category": "builds/ember",
+  "tags": [
+    "clay",
+    "hot spring",
+    "water",
+    "emberridge"
+  ]
+}

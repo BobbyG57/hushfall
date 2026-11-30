@@ -1,0 +1,14 @@
+{
+  "name": "build_haystack_a",
+  "kind": "BUILD",
+  "preset": "Plump Haystack",
+  "seed": 14,
+  "overrides": {},
+  "category": "builds/props",
+  "tags": [
+    "felt",
+    "yarn",
+    "haystack",
+    "lanternrest"
+  ]
+}

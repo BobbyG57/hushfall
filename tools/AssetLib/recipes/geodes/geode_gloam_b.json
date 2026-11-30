@@ -1,0 +1,15 @@
+{
+  "name": "geode_gloam_b",
+  "kind": "GEODE",
+  "preset": "Gloam Geode",
+  "seed": 5,
+  "overrides": {},
+  "category": "geodes",
+  "tags": [
+    "geode",
+    "felt",
+    "gloamwood",
+    "violet",
+    "glow"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "rock_rune_boulder_storm_a",
+  "kind": "ROCK",
+  "preset": "Storm Rune Boulder",
+  "seed": 4,
+  "overrides": {},
+  "category": "rocks/runes",
+  "tags": [
+    "rock",
+    "rune",
+    "boulder",
+    "glow",
+    "snow",
+    "stormreach"
+  ]
+}

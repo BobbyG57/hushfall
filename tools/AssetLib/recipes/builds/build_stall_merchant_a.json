@@ -1,0 +1,14 @@
+{
+  "name": "build_stall_merchant_a",
+  "kind": "BUILD",
+  "preset": "Merchant's Stall",
+  "seed": 8,
+  "overrides": {},
+  "category": "builds/village",
+  "tags": [
+    "cardboard",
+    "stall",
+    "awning",
+    "lanternrest"
+  ]
+}

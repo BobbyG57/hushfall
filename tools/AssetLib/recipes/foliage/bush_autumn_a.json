@@ -1,0 +1,14 @@
+{
+  "name": "bush_autumn_a",
+  "kind": "FOLIAGE",
+  "preset": "Autumn Bush",
+  "seed": 10,
+  "overrides": {},
+  "category": "foliage/bushes",
+  "tags": [
+    "foliage",
+    "bush",
+    "autumn",
+    "orange"
+  ]
+}

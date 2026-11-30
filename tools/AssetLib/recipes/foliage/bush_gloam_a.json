@@ -1,0 +1,14 @@
+{
+  "name": "bush_gloam_a",
+  "kind": "FOLIAGE",
+  "preset": "Gloam Bush",
+  "seed": 24,
+  "overrides": {},
+  "category": "foliage/bushes",
+  "tags": [
+    "foliage",
+    "gloamwood",
+    "bush",
+    "berries"
+  ]
+}

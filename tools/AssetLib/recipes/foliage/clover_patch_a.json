@@ -1,0 +1,14 @@
+{
+  "name": "clover_patch_a",
+  "kind": "FOLIAGE",
+  "preset": "Clover Patch",
+  "seed": 67,
+  "overrides": {},
+  "category": "foliage/meadow",
+  "tags": [
+    "foliage",
+    "clover",
+    "ground cover",
+    "lanternrest"
+  ]
+}

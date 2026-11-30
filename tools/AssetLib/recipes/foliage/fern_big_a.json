@@ -1,0 +1,13 @@
+{
+  "name": "fern_big_a",
+  "kind": "FOLIAGE",
+  "preset": "Big Fern",
+  "seed": 6,
+  "overrides": {},
+  "category": "foliage/ferns",
+  "tags": [
+    "foliage",
+    "fern",
+    "large"
+  ]
+}

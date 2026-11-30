@@ -1,0 +1,14 @@
+{
+  "name": "vines_rope_a",
+  "kind": "FOLIAGE",
+  "preset": "Rope Vines",
+  "seed": 41,
+  "overrides": {},
+  "category": "foliage/hanging",
+  "tags": [
+    "foliage",
+    "vines",
+    "rope",
+    "edge"
+  ]
+}

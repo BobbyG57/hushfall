@@ -1,0 +1,13 @@
+{
+  "name": "moss_cushion_b",
+  "kind": "FOLIAGE",
+  "preset": "Moss Cushion",
+  "seed": 12,
+  "overrides": {},
+  "category": "foliage/moss",
+  "tags": [
+    "foliage",
+    "moss",
+    "ground"
+  ]
+}

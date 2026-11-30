@@ -1,0 +1,13 @@
+{
+  "name": "mush_glow_a",
+  "kind": "MUSHROOM",
+  "preset": "Glow Mushroom",
+  "seed": 4,
+  "overrides": {},
+  "category": "mushrooms/glow",
+  "tags": [
+    "mushroom",
+    "gloamwood",
+    "glow"
+  ]
+}

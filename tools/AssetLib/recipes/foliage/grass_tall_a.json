@@ -1,0 +1,14 @@
+{
+  "name": "grass_tall_a",
+  "kind": "FOLIAGE",
+  "preset": "Tall Grass",
+  "seed": 16,
+  "overrides": {},
+  "category": "foliage/grass",
+  "tags": [
+    "foliage",
+    "grass",
+    "tall",
+    "dry"
+  ]
+}

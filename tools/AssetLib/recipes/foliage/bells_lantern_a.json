@@ -1,0 +1,15 @@
+{
+  "name": "bells_lantern_a",
+  "kind": "FOLIAGE",
+  "preset": "Bell Lanterns",
+  "seed": 61,
+  "overrides": {},
+  "category": "foliage/flowers",
+  "tags": [
+    "foliage",
+    "flower",
+    "paper",
+    "bell",
+    "mirrormere"
+  ]
+}

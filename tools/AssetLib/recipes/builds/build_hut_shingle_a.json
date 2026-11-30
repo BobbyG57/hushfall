@@ -1,0 +1,13 @@
+{
+  "name": "build_hut_shingle_a",
+  "kind": "BUILD",
+  "preset": "Shingle Hut",
+  "seed": 5,
+  "overrides": {},
+  "category": "builds/huts",
+  "tags": [
+    "cardboard",
+    "hut",
+    "shingles"
+  ]
+}

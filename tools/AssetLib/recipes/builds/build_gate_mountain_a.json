@@ -1,0 +1,14 @@
+{
+  "name": "build_gate_mountain_a",
+  "kind": "BUILD",
+  "preset": "Mountain Gate",
+  "seed": 30,
+  "overrides": {},
+  "category": "builds/ember",
+  "tags": [
+    "cardboard",
+    "gate",
+    "foil",
+    "emberridge"
+  ]
+}

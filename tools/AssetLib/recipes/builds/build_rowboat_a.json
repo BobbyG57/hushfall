@@ -1,0 +1,15 @@
+{
+  "name": "build_rowboat_a",
+  "kind": "BUILD",
+  "preset": "Rowboat",
+  "seed": 3,
+  "overrides": {},
+  "category": "builds/boats",
+  "tags": [
+    "cardboard",
+    "boat",
+    "rowboat",
+    "water",
+    "mirrormere"
+  ]
+}

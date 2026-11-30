@@ -1,0 +1,14 @@
+{
+  "name": "build_watchtower_ash_a",
+  "kind": "BUILD",
+  "preset": "Ash Watchtower",
+  "seed": 24,
+  "overrides": {},
+  "category": "builds/ember",
+  "tags": [
+    "cardboard",
+    "tower",
+    "lantern",
+    "emberridge"
+  ]
+}

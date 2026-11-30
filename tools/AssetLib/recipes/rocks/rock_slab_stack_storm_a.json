@@ -1,0 +1,15 @@
+{
+  "name": "rock_slab_stack_storm_a",
+  "kind": "ROCK",
+  "preset": "Storm Slab Stack",
+  "seed": 27,
+  "overrides": {},
+  "category": "rocks/storm",
+  "tags": [
+    "rock",
+    "slab",
+    "stack",
+    "snow",
+    "stormreach"
+  ]
+}

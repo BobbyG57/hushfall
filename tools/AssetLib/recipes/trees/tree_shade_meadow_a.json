@@ -1,0 +1,14 @@
+{
+  "name": "tree_shade_meadow_a",
+  "kind": "TREE",
+  "preset": "Meadow Shade Tree",
+  "seed": 28,
+  "overrides": {},
+  "category": "trees/meadow",
+  "tags": [
+    "tree",
+    "shade",
+    "flowers",
+    "lanternrest"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "cactus_felt_a",
+  "kind": "FOLIAGE",
+  "preset": "Volcanic Felt Cactus",
+  "seed": 46,
+  "overrides": {},
+  "category": "foliage/ember",
+  "tags": [
+    "foliage",
+    "cactus",
+    "felt",
+    "emberridge"
+  ]
+}

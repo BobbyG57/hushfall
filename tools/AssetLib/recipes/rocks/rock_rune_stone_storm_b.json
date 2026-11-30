@@ -1,0 +1,19 @@
+{
+  "name": "rock_rune_stone_storm_b",
+  "kind": "ROCK",
+  "preset": "Storm Rune Stone",
+  "seed": 4,
+  "overrides": {
+    "runes": 5,
+    "rune_size": 0.1
+  },
+  "category": "rocks/runes",
+  "tags": [
+    "rock",
+    "rune",
+    "standing",
+    "glow",
+    "snow",
+    "stormreach"
+  ]
+}

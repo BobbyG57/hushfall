@@ -1,0 +1,14 @@
+{
+  "name": "mush_glow_cluster_b",
+  "kind": "MUSHROOM",
+  "preset": "Glow Cluster",
+  "seed": 7,
+  "overrides": {},
+  "category": "mushrooms/glow",
+  "tags": [
+    "mushroom",
+    "gloamwood",
+    "glow",
+    "cluster"
+  ]
+}

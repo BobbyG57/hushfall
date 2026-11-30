@@ -1,0 +1,14 @@
+{
+  "name": "rosette_leaf_a",
+  "kind": "FOLIAGE",
+  "preset": "Leaf Rosette",
+  "seed": 63,
+  "overrides": {},
+  "category": "foliage/flowers",
+  "tags": [
+    "foliage",
+    "rosette",
+    "felt",
+    "mirrormere"
+  ]
+}

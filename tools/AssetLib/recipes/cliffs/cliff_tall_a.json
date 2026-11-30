@@ -1,0 +1,16 @@
+{
+  "name": "cliff_tall_a",
+  "kind": "CLIFF",
+  "preset": "Cliff Tall",
+  "seed": 8,
+  "overrides": {
+    "layer_seed": 1
+  },
+  "category": "cliffs/tall",
+  "tags": [
+    "cliff",
+    "wall",
+    "12m",
+    "hero"
+  ]
+}

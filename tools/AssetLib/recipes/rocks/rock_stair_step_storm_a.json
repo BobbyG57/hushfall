@@ -1,0 +1,14 @@
+{
+  "name": "rock_stair_step_storm_a",
+  "kind": "ROCK",
+  "preset": "Storm Stair Step",
+  "seed": 2,
+  "overrides": {},
+  "category": "rocks/steps",
+  "tags": [
+    "rock",
+    "step",
+    "stair",
+    "stormreach"
+  ]
+}

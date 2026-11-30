@@ -1,0 +1,15 @@
+{
+  "name": "build_forge_a",
+  "kind": "BUILD",
+  "preset": "Blacksmith's Forge",
+  "seed": 6,
+  "overrides": {},
+  "category": "builds/village",
+  "tags": [
+    "cardboard",
+    "forge",
+    "smithy",
+    "glow",
+    "lanternrest"
+  ]
+}

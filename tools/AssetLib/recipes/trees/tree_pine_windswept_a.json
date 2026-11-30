@@ -1,0 +1,16 @@
+{
+  "name": "tree_pine_windswept_a",
+  "kind": "TREE",
+  "preset": "Windswept Pine",
+  "seed": 2,
+  "overrides": {},
+  "category": "trees/storm",
+  "tags": [
+    "tree",
+    "pine",
+    "conifer",
+    "windswept",
+    "snow",
+    "stormreach"
+  ]
+}

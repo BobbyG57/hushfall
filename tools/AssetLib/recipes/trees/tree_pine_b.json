@@ -1,0 +1,19 @@
+{
+  "name": "tree_pine_b",
+  "kind": "TREE",
+  "preset": "Pine",
+  "seed": 7,
+  "overrides": {
+    "trunk_height": 4.4,
+    "crown_width": 1.45,
+    "tiers": 7
+  },
+  "category": "trees/storm",
+  "tags": [
+    "tree",
+    "pine",
+    "conifer",
+    "small",
+    "stormreach"
+  ]
+}

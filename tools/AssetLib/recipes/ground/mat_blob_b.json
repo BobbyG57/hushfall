@@ -1,0 +1,14 @@
+{
+  "name": "mat_blob_b",
+  "kind": "RUG",
+  "preset": "Blob Mat",
+  "seed": 9,
+  "overrides": {},
+  "category": "ground/mats",
+  "tags": [
+    "ground",
+    "mat",
+    "blob",
+    "small"
+  ]
+}

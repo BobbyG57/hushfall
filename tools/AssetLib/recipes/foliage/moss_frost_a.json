@@ -1,0 +1,14 @@
+{
+  "name": "moss_frost_a",
+  "kind": "FOLIAGE",
+  "preset": "Frost Moss",
+  "seed": 36,
+  "overrides": {},
+  "category": "foliage/moss",
+  "tags": [
+    "foliage",
+    "moss",
+    "frost",
+    "stormreach"
+  ]
+}

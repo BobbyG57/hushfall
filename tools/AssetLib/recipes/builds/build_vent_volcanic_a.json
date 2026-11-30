@@ -1,0 +1,15 @@
+{
+  "name": "build_vent_volcanic_a",
+  "kind": "BUILD",
+  "preset": "Volcanic Vent",
+  "seed": 34,
+  "overrides": {},
+  "category": "builds/ember",
+  "tags": [
+    "clay",
+    "vent",
+    "lava",
+    "glow",
+    "emberridge"
+  ]
+}

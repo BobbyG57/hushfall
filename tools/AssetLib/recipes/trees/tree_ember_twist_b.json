@@ -1,0 +1,14 @@
+{
+  "name": "tree_ember_twist_b",
+  "kind": "TREE",
+  "preset": "Ember Twist",
+  "seed": 14,
+  "overrides": {},
+  "category": "trees/autumn",
+  "tags": [
+    "tree",
+    "orange",
+    "rust",
+    "small"
+  ]
+}

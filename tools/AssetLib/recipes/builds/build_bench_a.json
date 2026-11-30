@@ -1,0 +1,13 @@
+{
+  "name": "build_bench_a",
+  "kind": "BUILD",
+  "preset": "Cosy Bench",
+  "seed": 18,
+  "overrides": {},
+  "category": "builds/props",
+  "tags": [
+    "bench",
+    "craft sticks",
+    "lanternrest"
+  ]
+}
