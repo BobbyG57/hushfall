@@ -18,6 +18,8 @@ import { BIOME, BOSS, BOONS, SHRINES, SHRINE_ORDER, WAYSTONES, TALK, CHAT, DOORS
 import { trials } from './trials.js';
 import { rival } from './rival.js';
 import { finale } from './finale.js';
+import { BLOCKOUT } from './blockout/flag.js';
+import { blockout } from './blockout/blockout.js';
 import { clamp, damp, lerp, smooth, angLerp, angDiff, rand, pick, weighted } from './util.js';
 
 // ---------------------------------------------------------------- renderer + scene
@@ -205,6 +207,9 @@ const LINE_COND = {
 const game = {
   returnPos: null,
   applyQuality,
+  enterArea,
+  // fade out, clear the fight, run fn (which enters an area), fade back in (the blockout's maps use it)
+  travelTo(fn) { transition(() => { clearEntities(); fn(); }); },
   save() { if (G.save) storeSave(G.save); },
   setMood(m) { mood = m; audio.setMood(m); },
   start(isNew) {
@@ -214,9 +219,10 @@ const game = {
     if (!G.player) G.player = new Player(); else G.player.reset();
     const p = G.player; p.model.root.visible = true; p.fullRestore(); p.gauge = 0;
     clearEntities(); G.world.respawnAll();
-    placeAtWaystone(G.save.respawn); K.summonActive(true);
+    if (BLOCKOUT) blockout.begin(BLOCKOUT); else placeAtWaystone(G.save.respawn);
+    K.summonActive(true);
     document.getElementById('title').classList.add('hidden'); ui.showHud(true); G.atTitle = false; G.mode = 'play'; lastBiome = null; input.clear();
-    if (G.save.quest === 0) ui.say(TALK.intro, () => game.tip('move'));
+    if (BLOCKOUT) blockout.intro(); else if (G.save.quest === 0) ui.say(TALK.intro, () => game.tip('move'));
     if (!audio.running) setTimeout(() => { if (!audio.running) ui.toast('Click the game once to switch the sound on.', 'tip', 6); }, 2500);
   },
   quit() {
@@ -466,6 +472,7 @@ G.save = loadSave(); const hadSave = !!G.save; if (!G.save) G.save = newSave();
 await loadArt();   // optional custom art from assets/art.json (see CUSTOMIZE.md)
 if (ART.title) { document.getElementById('tlogo').textContent = ART.title; document.title = ART.title; }
 if (ART.subtitle) document.getElementById('tsub').textContent = ART.subtitle;
+if (BLOCKOUT) document.getElementById('tsub').textContent = 'Map blockout: a greybox of the crafted Vael';
 await loadTerrain(); await loadPlaced(); buildMap();   // the shape of Vael (assets/world, made by tools/world/make_world.py) and what you set out on it in Blender
 G.world = getRegion('meadow'); scene.add(G.world.group); G.area = G.world;
 G.atTitle = true; ui.titleMenu(hadSave); audio.setMood('title');
@@ -484,5 +491,6 @@ window.dbg = {
   lvl: (n) => { G.save.level = n; G.player.recalc(); G.player.hp = G.player.maxHp; }, shrine: (id) => game.enterShrine(id),
   open: () => { for (const id of SHRINE_ORDER) { G.save.shrines[id] = true; G.save.relics[id] = true; } G.save.quest = 6; G.world.refresh(); G.player.recalc(); },
   kith: (sp, l = 5) => { K.addKith(sp, l); if (!G.comp) K.summonActive(); },
+  map: (id, spawn) => blockout.go(id, spawn),   // blockout only: jump to a map
 };
 requestAnimationFrame(frame);

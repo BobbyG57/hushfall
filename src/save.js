@@ -1,9 +1,10 @@
 // Save data lives in the browser's localStorage. It can also be packed into a transfer
 // link or code to carry a save from one device to another.
 import { KITH, SKILLS, SHRINES, WAYSTONES, MAX_LEVEL, MAX_KITH_LEVEL, MAX_BLADE, MAX_VIT, MAX_FLASK } from './data.js';
+import { BLOCKOUT_SLOT } from './blockout/flag.js';
 
-// add ?slot=name to the address for a separate save file
-const slot = new URLSearchParams(location.search).get('slot');
+// add ?slot=name to the address for a separate save file (the map blockout, ?blockout, keeps its own)
+const slot = new URLSearchParams(location.search).get('slot') || BLOCKOUT_SLOT;
 const KEY = 'hushfall_save_v1' + (slot ? '_' + slot.replace(/\W/g, '') : ''), OPT = 'hushfall_opts_v1';
 // where transfer links point when they are made from a copy running on this computer
 export const PUBLIC_URL = 'https://bobbyg57.github.io/hushfall/';
@@ -18,6 +19,8 @@ export function newSave() {
 }
 export function loadSave() {
   try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 1) return { ...newSave(), ...s }; } catch (e) { /* no save */ }
+  // the first time, the blockout borrows a copy of your real save (your hero and Kith); it only ever writes its own
+  if (BLOCKOUT_SLOT) { try { const s = JSON.parse(localStorage.getItem('hushfall_save_v1')); if (s && s.v === 1) return { ...newSave(), ...s }; } catch (e) { /* none */ } }
   return null;
 }
 export function storeSave(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); return true; } catch (e) { return false; } }

@@ -89,5 +89,9 @@ in Blender; add `?art=none` to the address to see the original blocky hero.
   `tools/world/make_world.py`, plus your sculpting and the pieces placed in
   Blender. `assets/models/kit/`: those pieces. `assets/textures/ground/`: the
   painted ground, made by `tools/textures/paint_ground.py`.
+- `WORLD_DESIGN.md`: the plan for a crafted Vael (a hub, transition maps, biomes in small maps,
+  walk-in buildings, exploring and puzzles). Its playable greybox is under **Map blockout
+  (preview)** on the title screen; the maps are in `src/blockout/`, checked by
+  `tools/blockout/check.mjs` and drawn into `docs/blockout/` by `tools/blockout/atlas.mjs`.
 - `vendor/`: the three.js renderer and its model loader (MIT licence).
 - `server.py`: a tiny local web server (localhost only).

@@ -7,6 +7,7 @@ import { MEMORIES, LULLABY, objectiveFor, EL, KITH, ARTS, SKILLS, RARITY, QUESTS
 import { partyList, activeKith, partyMax, artCooldown, kithPower, summonActive } from './kith.js';
 import { MAP, memoriesFound } from './world.js';
 import { storeOpts, loadSave, storeSave, exportCode, importCode, transferLink } from './save.js';
+import { BLOCKOUT } from './blockout/flag.js';
 import { FELT } from './felt.js';
 import { clamp } from './util.js';
 
@@ -103,6 +104,8 @@ export const ui = {
       { label: 'New Game', act: () => { if (hasSave) this.confirm('Start over? Your saved journey will be erased.', () => { this.closeMenu(true); G.game.start(true); }, 'Erase and begin'); else { this.closeMenu(true); G.game.start(true); } } },
       { label: 'Transfer save', act: () => { this.transferMenu(true); } },
       { label: 'Controls', act: () => this.openMenu({ title: 'Controls', items: () => [], side: () => this.controlsHtml() }) },
+      // the greybox of the crafted map (src/blockout, WORLD_DESIGN.md) plays from its own save
+      BLOCKOUT ? { label: 'Back to the real game', act: () => { location.search = ''; } } : { label: 'Map blockout (preview)', act: () => { location.search = '?blockout'; } },
     ] });
   },
   // ---------------------------------------------------------------- moving a save between devices
