@@ -12,6 +12,7 @@ import { audio } from '../audio.js';
 import { spawnEnemy, spawnWild } from '../enemies.js';
 import { makeNpcModel, animate } from '../models.js';
 import { CS, K, WALKABLE, build, cellAt, heightAt as gridHeight } from './grid.js';
+import { makePen, openPen, penLabel, restockMarket } from '../eggs.js';
 
 const INTERIOR = { g1: 0x6c6a7c, g2: 0x78768a, rock: 0x4c495e, fog: 0x0e0c16, sun: 0xfff0dc, amb: 0.8, grass: 0x5a5a6a, el: 'none', mood: 'shrine' };
 const ROAD = { meadow: 0xcaa874, ember: 0x6e5046, tide: 0xe2d8b6, storm: 0xa6acb6, gloam: 0x5e5278, interior: 0x8e887c };
@@ -72,6 +73,8 @@ export function makeArea(m, st, ctl) {
     slope: true, rects: [], interactables: [], circles: [], strikes: [], labels: [], occ: [], zones: [], anims: [], blocks: [], plates: [], needers: [], sig: {},
     objAt: new Map(), exitAt: new Map(), cellObjs: [], checkpoint: null, safe: null, exitArmed: false, swing: 0, lastAtk: null, lastAtkT: 0, hintT: 0, pushT: 0, mood: null,
     heightAt: (x, z) => gridHeight(g, x, z),
+    // the region a spot belongs to, for Kith eggs (eggs.js): a transition map turns into its biome past halfway
+    biomeAt: (x, z) => (m.interior ? { verdant: 'meadow', ember: 'ember', tide: 'tide', storm: 'storm', gloam: 'gloam' }[m.el] || 'meadow' : m.blend && blendAt(m, x, z) >= 0.5 ? m.blend.to : m.palette),
     gradAt(x, z) {
       const o = cellAt(g, x, z); if (o < 0 || !g.rampAxis[o] || !g.rampOn[o]) return { x: 0, z: 0 };
       const s = (g.rampH1[o] - g.rampH0[o]) / g.rampLen[o]; return g.rampAxis[o] === 1 ? { x: s, z: 0 } : { x: 0, z: s };
@@ -261,7 +264,8 @@ export function makeArea(m, st, ctl) {
       md.root.position.set(o.x, o.h, o.z); group.add(md.root); A.circles.push({ x: o.x, z: o.z, r: 0.6 });
       const tt = { t: rand(10) }; A.anims.push((dt) => { tt.t += dt; if (Math.hypot(G.player.pos.x - o.x, G.player.pos.z - o.z) < 40) animate(md, { t: tt.t, run: 0 }, dt); });
       label(o.name, o.x, o.h + 3, o.z, { color: '#ffe6a8', near: 12, far: 18 });
-      interact(o.x, o.h, o.z, 2.9, 'Talk to ' + o.name.split(',')[0], () => say(o.name.split(',')[0], o.lines));
+      const menu = { market: () => G.ui.merchantMenu(), keeper: () => G.ui.keeperMenu() }[o.menu], who = o.name.split(',')[0];
+      interact(o.x, o.h, o.z, 2.9, 'Talk to ' + who, () => { if (menu && st['talk_' + who]) menu(); else { st['talk_' + who] = 1; say(who, o.lines, menu); } });
     },
     note(o) {
       const c = at(o.x, o.h, o.z); mk(GEO.box, lit(0x6b4a2b), 0.22, 1.5, 0.22, 0, 0, 0, c); mk(GEO.box, lit(YELLOW), 1.3, 0.9, 0.16, 0, 1.3, 0, c);
@@ -276,7 +280,7 @@ export function makeArea(m, st, ctl) {
       label('Waystone' + (o.name ? ': ' + o.name : ''), o.x, o.h + 6, o.z, { near: 14, far: 20 });
       interact(o.x, o.h, o.z, 3.3, 'Rest at Waystone', () => {
         const p = G.player; st['rest_' + o.id] = 1; A.checkpoint = { x: o.x + 2.6, z: o.z + 2.6 }; p.fullRestore(); G.artCd = {};
-        audio.sfx('heal'); fx.column(p.pos, 0x6ff0c8, 5, 40); G.ui.toast('Rested. You will wake here if you fall.', 'gold');
+        restockMarket(); audio.sfx('heal'); fx.column(p.pos, 0x6ff0c8, 5, 40); G.ui.toast('Rested. You will wake here if you fall.', 'gold');
       });
     },
     camp(o) {
@@ -472,6 +476,13 @@ export function makeArea(m, st, ctl) {
       const c = at(o.x, o.h, o.z), col = elColor(o.el); mk(GEO.cyl, lit(0x8a6a3a), 1.2, 1.2, 1.2, 0, 0, 0, c); mk(GEO.sph, glow(col), 0.9, 0.9, 0.9, 0, 1.8, 0, c, false);
       A.circles.push({ x: o.x, z: o.z, r: 0.7 }); label(ELNAME(o.el), o.x, o.h + 3, o.z, { color: EL[o.el].css, near: 10, far: 14 });
       interact(o.x, o.h, o.z, 1.9, `Borrow ${/^[AEIOU]/.test(ELNAME(o.el)) ? 'an' : 'a'} ${ELNAME(o.el)} Kith (blockout tool)`, () => ctl.borrow(o.el));
+    },
+    pen(o) {
+      const c = at(o.x, o.h, o.z), wood = lit(0x8a6a3a);
+      for (let i = 0; i < 10; i++) { const a = i / 10 * 6.28; mk(GEO.box, wood, 0.16, 0.9, 0.16, Math.cos(a) * 3, 0, Math.sin(a) * 3, c); const b = mk(GEO.box, wood, 1.9, 0.12, 0.1, Math.cos(a + 0.314) * 2.9, 0.6, Math.sin(a + 0.314) * 2.9, c, false); b.rotation.y = -(a + 0.314) + Math.PI / 2; }
+      makePen('blockout', c, o.x, o.z, () => 0);
+      label('Kith pen', o.x, o.h + 2.4, o.z, { color: '#ffe6a8', near: 12, far: 18 });
+      interact(o.x, o.h, o.z, 3.6, penLabel, () => openPen());
     },
     label(o) { label(o.text, o.x, o.h + (o.y || 2.5), o.z, { color: o.color }); },
   };

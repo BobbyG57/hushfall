@@ -19,7 +19,7 @@ const OBJ = {
 };
 const POINT = {
   note: 0xffd24a, npc: 0xffffff, way: 0x6ff0ff, camp: 0xe0404a, wild: 0x8af0a0, dummy: 0xc0a070, chest: 0xffb020, shard: 0xbff4ff, lever: 0xffd24a, plate: 0xffd24a, block: 0xb08850,
-  conduit: EL.storm, seed: EL.verdant, brazier: EL.ember, lantern: 0xffe6a8, pedestal: 0xffffff, roost: 0xffffff, bigtree: 0x3f9a3c, well: 0x5a3f78, shrine: 0xff60ff, door: 0x6ff0ff, post: 0x8a8f9a,
+  conduit: EL.storm, seed: EL.verdant, brazier: EL.ember, lantern: 0xffe6a8, pedestal: 0xffffff, roost: 0xffffff, bigtree: 0x3f9a3c, well: 0x5a3f78, pen: 0xd8b860, shrine: 0xff60ff, door: 0x6ff0ff, post: 0x8a8f9a,
 };
 
 function png(w, h, rgb) {
@@ -50,7 +50,7 @@ for (const id of Object.keys(MAPS)) {
   // single-spot objects as dots; notes as bigger yellow dots
   for (const o of g.objs) {
     if (!o.point || !POINT[o.type]) continue;
-    const cx = Math.round(o.x / CS * PX), cy = Math.round(o.z / CS * PX), r = o.type === 'note' || o.type === 'bigtree' ? 4 : o.type === 'shard' || o.type === 'way' ? 4 : 3, col = hex(o.type === 'pedestal' || o.type === 'roost' ? EL[o.el] : POINT[o.type]);
+    const cx = Math.round(o.x / CS * PX), cy = Math.round(o.z / CS * PX), r = o.type === 'note' || o.type === 'bigtree' || o.type === 'pen' ? 4 : o.type === 'shard' || o.type === 'way' ? 4 : 3, col = hex(o.type === 'pedestal' || o.type === 'roost' ? EL[o.el] : POINT[o.type]);
     for (let y = -r - 1; y <= r + 1; y++) for (let x = -r - 1; x <= r + 1; x++) { const d = Math.hypot(x, y); if (d <= r) put(cx + x, cy + y, col); else if (d <= r + 1.2) put(cx + x, cy + y, [20, 16, 28]); }
   }
   writeFileSync(new URL(id + '.png', OUT), png(W, H, img));

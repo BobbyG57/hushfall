@@ -1,6 +1,6 @@
 // Save data lives in the browser's localStorage. It can also be packed into a transfer
 // link or code to carry a save from one device to another.
-import { KITH, SKILLS, SHRINES, WAYSTONES, MAX_LEVEL, MAX_KITH_LEVEL, MAX_BLADE, MAX_VIT, MAX_FLASK } from './data.js';
+import { KITH, SKILLS, SHRINES, WAYSTONES, BIOME, MAX_LEVEL, MAX_KITH_LEVEL, MAX_BLADE, MAX_VIT, MAX_FLASK } from './data.js';
 import { BLOCKOUT_SLOT } from './blockout/flag.js';
 
 // add ?slot=name to the address for a separate save file (the map blockout, ?blockout, keeps its own)
@@ -15,6 +15,7 @@ export function newSave() {
     skills: {}, relics: {}, kith: [], party: [], active: 0, nextId: 1, dex: {},
     shrines: {}, waystones: { village: true }, chests: {}, shards: {}, rifts: {}, tips: {}, quest: 0,
     abyssBest: 0, playtime: 0, kills: 0, respawn: 'village',
+    eggs: { bag: [], pen: [], next: 1, pity: 0, stock: null },   // Kith eggs (eggs.js): carried, in the pen, Pip's crates
   };
 }
 export function loadSave() {
@@ -84,5 +85,11 @@ function sanitize(o) {
   if (!s.party.length && s.kith.length) s.party.push(s.kith[0].id);
   s.active = i(o.active, 0, Math.max(0, s.party.length - 1), 0); s.nextId = Math.max(0, ...ids) + 1;
   s.respawn = typeof o.respawn === 'string' && s.waystones[o.respawn] === true && wayIds.has(o.respawn) ? o.respawn : 'village';
+  // Kith eggs: only real species and regions, at most EGG.carry carried and EGG.nests in the pen (eggs.js); Pip's crates simply restock
+  const eo = o.eggs && typeof o.eggs === 'object' ? o.eggs : {}; let eid = 1;
+  const egg = (e) => (e && own(KITH, e.sp) && own(BIOME, e.from) ? { id: eid++, sp: e.sp, from: e.from, tier: KITH[e.sp].rar, how: e.how === 'bought' ? 'bought' : 'found', at: n(e.at, 0, 1e9, 0), ...(e.penAt != null ? { penAt: n(e.penAt, 0, 1e9, 0) } : {}) } : null);
+  s.eggs.bag = (Array.isArray(eo.bag) ? eo.bag.slice(0, 6) : []).map(egg).filter(Boolean);
+  s.eggs.pen = (Array.isArray(eo.pen) ? eo.pen.slice(0, 12) : []).map(egg).filter(Boolean);
+  s.eggs.next = eid; s.eggs.pity = i(eo.pity, 0, 999, 0);
   return s;
 }

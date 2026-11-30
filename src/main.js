@@ -20,6 +20,7 @@ import { rival } from './rival.js';
 import { finale } from './finale.js';
 import { BLOCKOUT } from './blockout/flag.js';
 import { blockout } from './blockout/blockout.js';
+import { eggOnKill, restockMarket, refreshPens, rollEgg, EGG } from './eggs.js';
 import { clamp, damp, lerp, smooth, angLerp, angDiff, rand, pick, weighted } from './util.js';
 
 // ---------------------------------------------------------------- renderer + scene
@@ -215,6 +216,7 @@ const game = {
   start(isNew) {
     audio.resume();
     if (isNew) { wipeSave(); G.save = newSave(); } else G.save = loadSave() || newSave();
+    refreshPens();   // the Kith pen shows this save's eggs
     G.run = null; G.artCd = {}; ui.stack.length = 0; ui.el.tmenu.innerHTML = ''; ui.el.menu.classList.add('hidden'); ui.el.menu._chidden = true;
     if (!G.player) G.player = new Player(); else G.player.reset();
     const p = G.player; p.model.root.visible = true; p.fullRestore(); p.gauge = 0;
@@ -247,6 +249,7 @@ const game = {
       brute: `Brutes hit too hard to trade blows with. Tap ${g('guard')} just before a blow lands to parry, then strike back.`,
       warder: `Warders block anything from the front. Hold ${g('heavy')} for a guard-breaking thrust, or get behind them.`,
       wraith: `Wraiths blink around you. Stay locked on with ${g('lock')}, and dodge at the very last instant.`,
+      egg: `A Kith egg! It rides in your satchel (up to ${EGG.carry}). Bring eggs to Keeper Oona's pen in Lanternrest, where they are kept until they hatch.`,
     };
     if (!T[id]) return;
     s.tips[id] = 1; ui.toast(T[id], 'tip', 7.5);
@@ -265,6 +268,7 @@ const game = {
     if (e.wild) { ui.toast(`${e.name} fled into the wild.`); game.gainXp(Math.round(e.xp * 0.5)); return; }
     if (e.minion) return;
     game.gainXp(e.xp); dropMotes(e.pos, e.boss ? 60 + e.level * 12 : e.motes, e.boss ? 0 : 0.1); s.kills++;
+    eggOnKill(e);   // sometimes a Kith egg (eggs.js)
     if (s.skills.vamp) p.heal(p.maxHp * 0.04, true);
     if (e.boss) { G.slowT = 1.5; fx.shake(0.9); audio.sfx('boom'); input.rumble(1, 1, 600); fx.column(e.pos, EL[e.el].color, 12, 80); }
     game.tip('lock');
@@ -308,7 +312,7 @@ const game = {
     ui.waystoneMenu(id);
   },
   rest(id) {
-    const p = G.player; G.save.respawn = id; clearEntities(); G.world.respawnAll(); p.fullRestore(); G.artCd = {}; game.save();
+    const p = G.player; G.save.respawn = id; clearEntities(); G.world.respawnAll(); p.fullRestore(); G.artCd = {}; restockMarket(); game.save();
     audio.sfx('heal'); fx.column(p.pos, 0x6ff0c8, 5, 40); ui.toast('Rested. Your journey is saved.', 'gold');
   },
   // walking far enough into a pass loads the region on the other side (world.js)
@@ -435,7 +439,7 @@ function frame(now) {
     if (G.mode === 'play') {
       const p = G.player, s = G.save;
       if (input.pressed('pause')) { ui.pauseMenu(0); }
-      else if (input.pressed('map')) { ui.pauseMenu(4); }
+      else if (input.pressed('map')) { ui.pauseMenu(5); }
       else {
         let pdt = raw;
         if (G.hitstop > 0) { G.hitstop -= raw; pdt = 0; } else if (G.slowT > 0) { G.slowT -= raw; dt = raw * 0.28; pdt = raw * 0.9; } else dt = raw;
@@ -492,5 +496,6 @@ window.dbg = {
   open: () => { for (const id of SHRINE_ORDER) { G.save.shrines[id] = true; G.save.relics[id] = true; } G.save.quest = 6; G.world.refresh(); G.player.recalc(); },
   kith: (sp, l = 5) => { K.addKith(sp, l); if (!G.comp) K.summonActive(); },
   map: (id, spawn) => blockout.go(id, spawn),   // blockout only: jump to a map
+  egg: (n = 1, from = 'meadow') => { const b = G.save.eggs.bag; for (let i = 0; i < n && b.length < EGG.carry; i++) b.push({ id: G.save.eggs.next++, ...rollEgg(from, 1), how: 'found', at: 0 }); },   // put eggs in the satchel
 };
 requestAnimationFrame(frame);

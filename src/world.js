@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { G } from './state.js';
 import { clamp, lerp, smooth, noise, rng, rand, weighted } from './util.js';
 import { BIOME, PASS, WAYSTONES, SHRINES, CAMPS, KZONES, KTABLE, RIFTS, NPCS, EL, VEIL_REQ, EXTRA_ZONES, SPRINGS, VOLCANO } from './data.js';
+import { makePen, openPen, penLabel } from './eggs.js';
 import { makeNpcModel, animate } from './models.js';
 import { spawnEnemy, spawnWild } from './enemies.js';
 import { fx } from './fx.js';
@@ -407,6 +408,9 @@ class Region {
     const forge = at(-18, -7); mesh(PG.box, lit(0x4a4458), 2.2, 1.1, 1.6, 0, 0, 0, forge); mesh(PG.box, glow(0xff7a3c), 1.4, 0.2, 1, 0, 1.1, 0, forge, false); mesh(PG.cyl, lit(0x3a3340), 0.7, 3, 0.7, -0.7, 1.1, 0, forge); addCircle(-18, -7, 1.4);
     const stall = at(16, 11); for (const [x, z] of [[-1.3, -1], [1.3, -1], [-1.3, 1], [1.3, 1]]) mesh(PG.cyl, lit(0x6b4a2b), 0.18, 2.4, 0.18, x, 0, z, stall); mesh(PG.box, lit(0xd0562e), 3.2, 0.2, 2.6, 0, 2.4, 0, stall); mesh(PG.box, lit(0x8a6a3a), 2.8, 1, 0.8, 0, 0, -0.8, stall); addCircle(16, 11, 1.6);
     const pen = at(-9, 19); for (let i = 0; i < 10; i++) { const a = i / 10 * 6.28; mesh(PG.box, lit(0x8a6a3a), 0.16, 0.9, 0.16, Math.cos(a) * 3, 0, Math.sin(a) * 3, pen); const b = mesh(PG.box, lit(0x8a6a3a), 1.9, 0.12, 0.1, Math.cos(a + 0.314) * 2.9, 0.6, Math.sin(a + 0.314) * 2.9, pen, false); b.rotation.y = -(a + 0.314) + Math.PI / 2; }
+    // the pen keeps Kith eggs until they hatch (eggs.js): nests in the straw, and the eggs you settled
+    makePen('village', pen, -9, 19, (x, z) => heightAt(x, z) - pen.position.y);
+    this.interactables.push({ pos: new THREE.Vector3(-9, pen.position.y, 19), r: 3.6, label: penLabel, use: () => openPen() });
     const well = at(-16, 12); mesh(PG.cyl, lit(0x8b9088), 2.6, 1, 2.6, 0, 0, 0, well); mesh(PG.cyl, new THREE.MeshBasicMaterial({ color: 0x08060f }), 1.9, 0.1, 1.9, 0, 0.98, 0, well, false);
     for (const sx of [-1, 1]) mesh(PG.cyl, lit(0x6b4a2b), 0.2, 2.6, 0.2, sx * 1.1, 0.9, 0, well); mesh(PG.cone, lit(0x5a3f78), 3.2, 1.2, 3.2, 0, 3.4, 0, well); addCircle(-16, 12, 1.5);
     this.interactables.push({ pos: new THREE.Vector3(-16, well.position.y, 12), r: 3.4, label: () => (G.save.relics.cinders ? 'Descend into the Abyss' : 'Examine the well'), use: () => G.game.useWell() });

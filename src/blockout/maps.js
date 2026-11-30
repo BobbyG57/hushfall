@@ -55,8 +55,9 @@ export const MAPS = {
       p.obj('bigtree', 23.5, 19.5);
       p.obj('npc', 26, 22, { name: 'Elder Maren', look: 'elder', lines: ['Every road out of Lanternrest is short now, Wren, and every one has a gate you can see from here.', 'Walk one. Come back. The Tree will still be here.'] });
       p.obj('npc', 7, 15, { name: 'Brannoc', look: 'smith', lines: ['Dummies are for swinging at. Try one with a Kith beside you: the blade takes its colour, and so does whatever you hit.'] });
-      p.obj('npc', 38, 17, { name: 'Pip', look: 'merchant', lines: ['Rumour says the east road is on fire, the south road is under water, and the north road goes straight up. Lovely.'] });
-      p.obj('npc', 8, 30, { name: 'Keeper Oona', look: 'keeper', lines: ['A Kith is a friend first, child. But out there it is also a key. The roost will lend you one of each, while you learn the roads.'] });
+      p.obj('npc', 38, 17, { name: 'Pip', look: 'merchant', menu: 'market', lines: ['Rumour says the east road is on fire, the south road is under water, and the north road goes straight up. Lovely.', 'Eggs! Fresh Kith eggs, from every road I can still walk. I restock whenever you rest.'] });
+      p.obj('npc', 8, 30, { name: 'Keeper Oona', look: 'keeper', menu: 'keeper', lines: ['A Kith is a friend first, child. But out there it is also a key. The roost will lend you one of each, while you learn the roads.', 'Bring me any eggs you find. The pen keeps them warm.'] });
+      p.obj('pen', 5, 30);
       p.obj('dummy', 9, 12); p.obj('dummy', 11, 15); p.obj('dummy', 9, 17); p.obj('dummy', 13, 16, { shield: true });
       p.obj('way', 33, 16); p.obj('well', 15, 23);
       p.obj('roost', 5, 34, { el: 'ember' }); p.obj('roost', 7, 34, { el: 'tide' }); p.obj('roost', 9, 34, { el: 'storm' }); p.obj('roost', 11, 34, { el: 'verdant' });
@@ -74,6 +75,10 @@ export const MAPS = {
       p.obj(NOTE, 14, 7, { title: 'Walk-in houses', lines: [
         'Small buildings open in place. Walk through the door and the roof lifts away, so the camera never cuts and nothing loads.',
         'Bigger places (the kiln in Cinderwalk, every shrine, caves) are their own small interior maps behind a door.'] });
+      p.obj(NOTE, 10, 32, { title: 'Kith eggs', lines: [
+        'Beaten monsters sometimes leave a Kith egg. The egg holds a Kith of the region it came from, with a little chance on top: elites and bosses lean toward rarer Kith, and bosses always leave one.',
+        'The shell tells you the region (its colours) and how rare the Kith is (plain, speckled or shimmering), but not which Kith it is.',
+        'Eggs ride in your satchel (six at most) until you bring them to this pen, which has twelve nests. Pip sells a few eggs too, and restocks when you rest. Hatching comes later.'] });
       p.obj(NOTE, 12, 29, { title: 'Kith roost (blockout tool)', lines: [
         'Element puzzles need the right Kith beside you. These four pedestals lend you one of each element, so every map can be tried from the start.',
         'In the real game this would be your party: chosen at a Waystone before you set out, which makes picking a party part of the puzzle.'] });

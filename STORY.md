@@ -294,6 +294,7 @@ appearing at the edge of the screen.
 | Skill Sigils | first level up: Maren points to the menu | | |
 | Smith upgrades | Brannoc after the first camp | | |
 | Evolution | Oona, when a Kith nears its level | | |
+| Kith eggs | the first egg a foe leaves; Pip's crates | Oona's pen | hatching not built yet |
 
 ---
 

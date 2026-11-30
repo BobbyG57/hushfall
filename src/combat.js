@@ -109,11 +109,18 @@ function spawnPickup(pos, kind, v) {
   mesh.position.set(pos.x, pos.y + 1, pos.z); G.scene.add(mesh);
   G.pickups.push({ mesh, pos: mesh.position, vel: new THREE.Vector3(rand(-4, 4), rand(5, 9), rand(-4, 4)), kind, v, t: 0 });
 }
+// any object as a pickup (a Kith egg, see eggs.js): it hops out, then flies to you; get(quiet) runs when it
+// reaches you, or quietly if the area is cleared first. t starts below 0 so it hops a little longer.
+export function spawnPickupObj(pos, mesh, get) {
+  mesh.position.set(pos.x, pos.y + 1, pos.z); G.scene.add(mesh);
+  G.pickups.push({ mesh, pos: mesh.position, vel: new THREE.Vector3(rand(-2, 2), rand(7, 9), rand(-2, 2)), kind: 'obj', get, t: -0.5 });
+}
+const dropPickup = (p) => { G.scene.remove(p.mesh); p.mesh.traverse((o) => o.material && o.material.dispose()); };
 
 export function clearCombat() {
   for (const p of G.projectiles) { G.scene.remove(p.mesh); p.mesh.material.dispose(); }
   for (const h of G.hazards) { G.scene.remove(h.mesh); h.mesh.material.dispose(); }
-  for (const p of G.pickups) { if (p.kind === 'mote') G.game.addMotes(p.v, true); G.scene.remove(p.mesh); p.mesh.material.dispose(); }
+  for (const p of G.pickups) { if (p.get) p.get(true); else if (p.kind === 'mote') G.game.addMotes(p.v, true); dropPickup(p); }
   G.projectiles.length = 0; G.hazards.length = 0; G.pickups.length = 0; G.timers.length = 0; G.attackers = 0;
 }
 
@@ -194,6 +201,6 @@ export function updateCombat(dt) {
     const tx = pl.pos.x, ty = pl.pos.y + 1, tz = pl.pos.z;
     if (p.t < 0.5) { p.vel.y -= 22 * dt; p.pos.addScaledVector(p.vel, dt); const gy = area.heightAt(p.pos.x, p.pos.z) + 0.3; if (p.pos.y < gy) { p.pos.y = gy; p.vel.y *= -0.4; p.vel.x *= 0.6; p.vel.z *= 0.6; } }
     else { const dx = tx - p.pos.x, dy = ty - p.pos.y, dz = tz - p.pos.z, d = Math.hypot(dx, dy, dz) || 1, sp = 10 + p.t * 22; p.pos.x += dx / d * sp * dt; p.pos.y += dy / d * sp * dt; p.pos.z += dz / d * sp * dt;
-      if (d < 0.8) { if (p.kind === 'mote') { G.game.addMotes(p.v); audio.sfx('mote'); } else { pl.heal(pl.maxHp * p.v); audio.sfx('pickup'); } G.scene.remove(p.mesh); p.mesh.material.dispose(); G.pickups.splice(i, 1); } }
+      if (d < 0.8) { if (p.get) p.get(false); else if (p.kind === 'mote') { G.game.addMotes(p.v); audio.sfx('mote'); } else { pl.heal(pl.maxHp * p.v); audio.sfx('pickup'); } dropPickup(p); G.pickups.splice(i, 1); } }
   }
 }

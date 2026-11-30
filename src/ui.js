@@ -8,6 +8,7 @@ import { partyList, activeKith, partyMax, artCooldown, kithPower, summonActive }
 import { MAP, memoriesFound } from './world.js';
 import { storeOpts, loadSave, storeSave, exportCode, importCode, transferLink } from './save.js';
 import { BLOCKOUT } from './blockout/flag.js';
+import { EGG, HINT, eggName, regionName, regionGlyph, marketStock, buyEgg, releaseEgg } from './eggs.js';
 import { FELT } from './felt.js';
 import { clamp } from './util.js';
 
@@ -17,6 +18,8 @@ const cls = (el, name, on) => { const k = '_c' + name; if (el[k] === undefined) 
 const pill = (el) => `<span class="pill" style="background:${EL[el].css}">${EL[el].glyph} ${EL[el].name}</span>`;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const fmtTime = (s) => `${Math.floor(s / 3600)}h ${String(Math.floor(s / 60) % 60).padStart(2, '0')}m`;
+// how long since a moment of play time, for eggs in the pen
+const since = (t) => { const d = Math.max(0, (G.save.playtime || 0) - (t || 0)); return d < 60 ? 'just now' : d < 3600 ? `${Math.floor(d / 60)} min` : fmtTime(d); };
 
 export const ui = {
   stack: [], returnMode: 'play', dlg: null, bind: null, bannerT: 0, toasts: [], ebars: [], frame: 0, prompt: null, chipSig: '', tipSig: '',
@@ -158,6 +161,43 @@ export const ui = {
         : { label: 'Join the party', disabled: s.party.length >= partyMax() || busy, desc: `Party size ${s.party.length} / ${partyMax()}`, act: () => { s.party.push(k.id); if (!G.comp) summonActive(); this.closeMenu(); } },
     ] });
   },
+  // ---------------------------------------------------------------- Kith eggs (eggs.js)
+  eggSide(e, extra = '') {
+    if (!e) return ''; const r = BIOME[e.from];
+    const t = e.penAt != null && since(e.penAt), how = t ? (t === 'just now' ? 'Settled in the pen just now.' : `In the pen for ${t}.`) : e.how === 'bought' ? 'Bought from Pip.' : e.how === 'found' ? 'Left behind by a defeated foe.' : '';
+    return `<h3>${eggName(e)}</h3><p>${pill(r.el)} &nbsp;From ${r.name}</p><p>${HINT[e.tier]}</p>${how ? `<p>${how}</p>` : ''}${extra}`;
+  },
+  eggEmpty: '<p style="color:var(--dim)">Defeated monsters sometimes leave a Kith egg, and Pip sells them from his crates. An egg holds a Kith of the region it came from. Carry eggs to Keeper Oona\'s pen in Lanternrest, where they are kept until they hatch.</p>',
+  hatchNote: '<p style="color:var(--dim)">It has not stirred yet. (Hatching is not built yet: for now, eggs wait in the pen.)</p>',
+  // every egg you have, in the pause menu
+  eggTab() {
+    const ev = G.save.eggs;
+    return { name: 'Eggs', get title() { return `Kith eggs: satchel ${ev.bag.length} / ${EGG.carry}, pen ${ev.pen.length} / ${EGG.nests}`; },
+      items: () => [...ev.bag.map((e) => ({ e, label: eggName(e), right: `${regionGlyph(e.from)} satchel` })), ...ev.pen.map((e) => ({ e, label: eggName(e), right: `${regionGlyph(e.from)} pen` }))],
+      side: (it) => (it ? this.eggSide(it.e, it.e.penAt != null ? this.hatchNote : '<p style="color:var(--dim)">Bring it to the Kith pen in Lanternrest.</p>') : '<p>No eggs yet.</p>' + this.eggEmpty) };
+  },
+  // the Kith pen in Lanternrest (and in Oona's menu)
+  penTab() {
+    const ev = G.save.eggs;
+    return { name: 'Pen', get title() { return `The Kith pen (${ev.pen.length} / ${EGG.nests} nests)`; },
+      items: () => ev.pen.map((e) => ({ e, label: eggName(e), right: `${regionGlyph(e.from)} ${since(e.penAt)}`, act: () => this.eggActions(e) })),
+      side: (it) => (it ? this.eggSide(it.e, this.hatchNote) : '<p>The straw is empty.</p>' + this.eggEmpty) };
+  },
+  penMenu() { this.openMenu(this.penTab()); },
+  eggActions(e) {
+    this.openMenu({ title: eggName(e), side: () => this.eggSide(e, this.hatchNote), items: () => [
+      { label: 'Leave it in the straw', act: () => this.closeMenu() },
+      { label: 'Return it to the wild', desc: 'Frees its nest. The egg goes back to where it came from.', act: () => this.confirm('Return this egg to the wild? It will not come back.', () => { releaseEgg(e.id); this.closeMenu(); }, 'Return it') },
+    ] });
+  },
+  // Pip's egg crates: a few eggs from the regions you have reached, restocked whenever you rest
+  marketTab() {
+    const s = G.save;
+    return { name: 'Eggs', title: 'Pip\'s egg crates', items: () => { const full = s.eggs.bag.length >= EGG.carry; return marketStock().map((o, i) => ({ o, full,
+      label: o.sold ? `<s>${eggName(o)}</s>` : eggName(o), right: o.sold ? 'Sold' : `${regionGlyph(o.from)} ${o.price} motes`, disabled: o.sold || full || s.motes < o.price,
+      act: () => { if (buyEgg(i)) { audio.sfx('pickup'); this.toast(`Bought a ${eggName(o).toLowerCase()} from ${regionName(o.from)}. It rides in your satchel.`, 'gold', 3.5); } } })); },
+      side: (it) => (it ? this.eggSide(it.o, `<p>${it.o.sold ? 'Sold.' : `Price: <b>${it.o.price}</b> motes`}</p>${it.full && !it.o.sold ? '<p style="color:#ff9a8a">Your satchel is full. Settle your eggs in the Kith pen first.</p>' : ''}<p style="color:var(--dim)">Pip restocks his crates whenever you rest at a Waystone. Eggs from further regions cost more.</p>`) : '') };
+  },
   // Echo Shard memories found so far, to read again (see MEMORIES in data.js)
   memoryTab() {
     const regions = ['meadow', 'ember', 'tide', 'storm', 'gloam'];
@@ -179,7 +219,7 @@ export const ui = {
   },
   pauseMenu(tab = 0) {
     const s = G.save, p = G.player;
-    this.openMenu({ pause: true, tab, foot: () => `Motes ${s.motes} &nbsp; Skill Sigils ${s.sigils}`, tabs: [
+    this.openMenu({ pause: true, tab, foot: () => `Motes ${s.motes} &nbsp; Skill Sigils ${s.sigils} &nbsp; Eggs ${s.eggs.bag.length} / ${EGG.carry}`, tabs: [
       { name: 'Status', title: 'Wren, Blade of the Kith', items: () => [
         { label: 'Resume', act: () => this.closeMenu(true) },
         { label: 'Save game', act: () => { G.game.save(); this.toast('Game saved.'); } },
@@ -195,6 +235,7 @@ export const ui = {
       { name: 'Skills', title: 'Blade Skills', items: () => SKILLS.map((k) => ({ label: k.name, right: s.skills[k.id] ? 'Learned' : `${k.cost} sigil${k.cost > 1 ? 's' : ''}`, disabled: !!s.skills[k.id] || s.sigils < k.cost, desc: k.desc, act: () => { s.sigils -= k.cost; s.skills[k.id] = 1; p.recalc(); audio.sfx('level'); this.toast(`Learned ${k.name}`, 'gold'); } })),
         side: (it) => `<h3>${it ? it.label : ''}</h3><p>${it ? it.desc : ''}</p><p>Skill Sigils: <b>${s.sigils}</b></p><p style="color:var(--dim)">Earn sigils by levelling up, finding Echo Shards, and sealing Hush Rifts.</p>` },
       { name: 'Kith', title: `Your Kith (party ${s.party.length} / ${partyMax()})`, items: () => this.kithItems(), side: (it) => this.kithSide(it && it.k) },
+      this.eggTab(),
       this.dexTab(),
       { name: 'Map', title: 'Vael', items: () => [], side: () => '<div style="display:flex;gap:16px"><canvas id="mapc" width="460" height="460"></canvas><div style="font-size:13px;line-height:1.9"><span style="color:#6ff0ff">◆</span> Waystone<br><span style="color:#fff">▲</span> Shrine<br><span style="color:#b06cff">✦</span> Hush Rift<br><span style="color:#8af0a0">●</span> Kith grove<br><span style="color:#ffd98a">◎</span> Objective<br><span style="color:#ff5a6a">▼</span> You</div></div>', after: () => this.drawMap() },
       this.memoryTab(),
@@ -223,14 +264,14 @@ export const ui = {
   },
   merchantMenu() {
     const s = G.save; const buy = (cost, fn) => () => { s.motes -= cost; fn(); audio.sfx('pickup'); G.game.save(); };
-    this.openMenu({ title: 'Pip\'s Wares', foot: () => `Motes ${s.motes} &nbsp; Threads ${s.threads}`, items: () => {
+    this.openMenu({ foot: () => `Motes ${s.motes} &nbsp; Threads ${s.threads} &nbsp; Eggs ${s.eggs.bag.length} / ${EGG.carry}`, tabs: [{ name: 'Wares', title: 'Pip\'s Wares', items: () => {
       const sc = 600 + 400 * (s.sigilBuys || 0);
       return [
         { label: 'Bond Thread', right: '25 motes', disabled: s.motes < 25, desc: 'Needed to begin a Bond Rite with a weakened wild Kith.', act: buy(25, () => s.threads++) },
         { label: 'Bundle of 5 Threads', right: '110 motes', disabled: s.motes < 110, desc: 'Five threads at a friendly price.', act: buy(110, () => { s.threads += 5; }) },
         { label: 'Skill Sigil', right: sc + ' motes', disabled: s.motes < sc, desc: 'A sigil for learning Blade Skills. The price climbs each time.', act: buy(sc, () => { s.sigils++; s.sigilBuys = (s.sigilBuys || 0) + 1; }) },
       ];
-    } });
+    } }, this.marketTab()] });
   },
   // Brannoc's or Oona's training, offered before their usual menu (see trials.js)
   trialMenu(id, shop) {
@@ -245,7 +286,7 @@ export const ui = {
       { label: 'I already know how', desc: 'Skip this training. It will not be offered again.', act: () => { G.save.tips['trial' + id] = 1; this.closeMenu(true); G.game.save(); shop(); } },
     ] });
   },
-  keeperMenu() { this.openMenu({ tabs: [{ name: 'Kith', title: `Keeper Oona's Grove (party ${G.save.party.length} / ${partyMax()})`, items: () => this.kithItems(), side: (it) => this.kithSide(it && it.k) }, this.dexTab()] }); },
+  keeperMenu() { this.openMenu({ tabs: [{ name: 'Kith', title: `Keeper Oona's Grove (party ${G.save.party.length} / ${partyMax()})`, items: () => this.kithItems(), side: (it) => this.kithSide(it && it.k) }, this.penTab(), this.dexTab()] }); },
   starterMenu(cb) {
     this.openMenu({ title: 'Choose your first Kith', noCancel: true, items: () => STARTERS.map((id) => ({ id, label: KITH[id].name, right: EL[KITH[id].el].glyph + ' ' + EL[KITH[id].el].name, act: () => { this.closeMenu(true); cb(id); } })),
       side: (it) => { const sp = KITH[it.id], A = ARTS[sp.art]; return `<h3>${sp.name}</h3><p>${pill(sp.el)}</p><p>${sp.desc}</p><p><b>${A.name}:</b> ${A.desc}</p><p style="color:var(--dim)">Ember burns Verdant. Verdant grounds Storm. Storm shocks Tide. Tide douses Ember. You can bond with the others in the wild later.</p>`; } });

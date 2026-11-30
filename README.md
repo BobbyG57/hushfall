@@ -67,6 +67,10 @@ in Blender; add `?art=none` to the address to see the original blocky hero.
   is cut by, everything.
 - To tame a wild Kith: get it below half health, then press RT and land the
   ring timing. The weaker it is, the bigger the target. It costs a Bond Thread.
+- Beaten monsters sometimes leave a Kith egg (bosses always do), and Pip sells
+  a few. An egg holds a Kith of the region it came from. Carry eggs (six at
+  most) to Keeper Oona's pen in Lanternrest, where they wait to hatch. Hatching
+  is not built yet. The odds and prices are at the top of `src/eggs.js`.
 - Dodging through an attack at the last instant, or tapping guard just before
   it lands, opens enemies up. Shielded Warders need a heavy attack or a flank.
 - Spend Skill Sigils (from levels, Echo Shards and Hush Rifts) in the menu to
