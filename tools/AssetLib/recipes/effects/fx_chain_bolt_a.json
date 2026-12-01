@@ -1,0 +1,13 @@
+{
+  "name": "fx_chain_bolt_a",
+  "kind": "FX",
+  "preset": "Chain Bolt",
+  "seed": 3,
+  "overrides": {},
+  "category": "effects",
+  "tags": [
+    "effect",
+    "chainbolt",
+    "storm"
+  ]
+}

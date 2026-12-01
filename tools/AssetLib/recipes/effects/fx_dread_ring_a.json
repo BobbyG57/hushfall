@@ -1,0 +1,13 @@
+{
+  "name": "fx_dread_ring_a",
+  "kind": "FX",
+  "preset": "Dread Ring",
+  "seed": 3,
+  "overrides": {},
+  "category": "effects",
+  "tags": [
+    "effect",
+    "dread",
+    "gloam"
+  ]
+}

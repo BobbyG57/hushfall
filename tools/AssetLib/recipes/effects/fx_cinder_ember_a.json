@@ -1,0 +1,14 @@
+{
+  "name": "fx_cinder_ember_a",
+  "kind": "FX",
+  "preset": "Cinder Ember",
+  "seed": 3,
+  "overrides": {},
+  "category": "effects",
+  "tags": [
+    "effect",
+    "meteor",
+    "projectile",
+    "ember"
+  ]
+}

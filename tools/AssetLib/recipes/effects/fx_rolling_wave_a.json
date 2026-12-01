@@ -1,0 +1,13 @@
+{
+  "name": "fx_rolling_wave_a",
+  "kind": "FX",
+  "preset": "Rolling Wave",
+  "seed": 4,
+  "overrides": {},
+  "category": "effects",
+  "tags": [
+    "effect",
+    "tidalwave",
+    "tide"
+  ]
+}

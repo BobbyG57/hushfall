@@ -1,0 +1,14 @@
+{
+  "name": "fx_pearl_aegis_a",
+  "kind": "FX",
+  "preset": "Pearl Aegis",
+  "seed": 3,
+  "overrides": {},
+  "category": "effects",
+  "tags": [
+    "effect",
+    "aegis",
+    "shield",
+    "tide"
+  ]
+}

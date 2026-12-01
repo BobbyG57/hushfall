@@ -4,14 +4,14 @@ import bpy
 from bpy.props import (BoolProperty, EnumProperty, FloatProperty, FloatVectorProperty,
                        IntProperty, PointerProperty, StringProperty)
 
-from . import cliff, crystal, foliage, geode, mushroom, rock, rug, structure, tree
+from . import cliff, crystal, foliage, fx, geode, mushroom, rock, rug, structure, tree
 from .core import Params, defaults, to_rgb
 
 GENERATORS = {rock.KIND: rock, tree.KIND: tree, cliff.KIND: cliff, foliage.KIND: foliage, rug.KIND: rug,
-              mushroom.KIND: mushroom, crystal.KIND: crystal, geode.KIND: geode, structure.KIND: structure}
+              mushroom.KIND: mushroom, crystal.KIND: crystal, geode.KIND: geode, structure.KIND: structure, fx.KIND: fx}
 PROP_NAME = {rock.KIND: "pg_rock", tree.KIND: "pg_tree", cliff.KIND: "pg_cliff", foliage.KIND: "pg_foliage", rug.KIND: "pg_rug",
              mushroom.KIND: "pg_mushroom", crystal.KIND: "pg_crystal", geode.KIND: "pg_geode",
-             structure.KIND: "pg_build"}
+             structure.KIND: "pg_build", fx.KIND: "pg_fx"}
 
 _suspend = [0]
 
@@ -75,6 +75,7 @@ MushroomParams = _build_group(mushroom)
 CrystalParams = _build_group(crystal)
 GeodeParams = _build_group(geode)
 BuildParams = _build_group(structure)
+FxParams = _build_group(fx)
 
 
 def param_keys(gen):
@@ -121,7 +122,7 @@ def _preset_enum(gen):
 
 
 classes = (RockParams, TreeParams, CliffParams, FoliageParams, RugParams, MushroomParams, CrystalParams,
-           GeodeParams, BuildParams)
+           GeodeParams, BuildParams, FxParams)
 
 
 def register():
@@ -132,7 +133,8 @@ def register():
                                                       (tree.KIND, "Tree", ""), (cliff.KIND, "Cliff", ""),
                                                       (foliage.KIND, "Foliage", ""), (rug.KIND, "Ground Mat", ""),
                                                       (mushroom.KIND, "Mushroom", ""), (crystal.KIND, "Crystal", ""),
-                                                      (geode.KIND, "Geode", ""), (structure.KIND, "Cardboard", "")],
+                                                      (geode.KIND, "Geode", ""), (structure.KIND, "Cardboard", ""),
+                                                      (fx.KIND, "Effect", "")],
                             default="NONE")
     O.pg_rock = PointerProperty(type=RockParams)
     O.pg_tree = PointerProperty(type=TreeParams)
@@ -143,6 +145,7 @@ def register():
     O.pg_crystal = PointerProperty(type=CrystalParams)
     O.pg_geode = PointerProperty(type=GeodeParams)
     O.pg_build = PointerProperty(type=BuildParams)
+    O.pg_fx = PointerProperty(type=FxParams)
     O.pg_preset = StringProperty(name="Preset")
     S.pg_live = BoolProperty(name="Live Update", default=True,
                              description="Regenerate while you drag sliders")
@@ -155,6 +158,7 @@ def register():
     S.pg_add_crystal_preset = EnumProperty(name="Crystal Preset", items=_preset_enum(crystal))
     S.pg_add_geode_preset = EnumProperty(name="Geode Preset", items=_preset_enum(geode))
     S.pg_add_build_preset = EnumProperty(name="Cardboard Preset", items=_preset_enum(structure))
+    S.pg_add_fx_preset = EnumProperty(name="Effect Preset", items=_preset_enum(fx))
     S.pg_variant_count = IntProperty(name="Variants", default=6, min=1, max=200)
     S.pg_variant_gap = FloatProperty(name="Gap", default=0.5, min=0.0, max=50.0,
                                      description="Space between variants (m)")
@@ -163,11 +167,11 @@ def register():
 
 def unregister():
     O, S = bpy.types.Object, bpy.types.Scene
-    for attr in ("pg_kind", "pg_rock", "pg_tree", "pg_cliff", "pg_foliage", "pg_rug", "pg_mushroom", "pg_crystal", "pg_geode", "pg_build", "pg_preset"):
+    for attr in ("pg_kind", "pg_rock", "pg_tree", "pg_cliff", "pg_foliage", "pg_rug", "pg_mushroom", "pg_crystal", "pg_geode", "pg_build", "pg_fx", "pg_preset"):
         if hasattr(O, attr):
             delattr(O, attr)
     for attr in ("pg_live", "pg_add_rock_preset", "pg_add_tree_preset", "pg_add_cliff_preset", "pg_add_foliage_preset", "pg_add_rug_preset",
-                 "pg_add_mushroom_preset", "pg_add_crystal_preset", "pg_add_geode_preset", "pg_add_build_preset",
+                 "pg_add_mushroom_preset", "pg_add_crystal_preset", "pg_add_geode_preset", "pg_add_build_preset", "pg_add_fx_preset",
                  "pg_variant_count",
                  "pg_variant_gap", "pg_export_dir"):
         if hasattr(S, attr):

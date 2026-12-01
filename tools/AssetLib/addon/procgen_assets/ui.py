@@ -57,6 +57,10 @@ class PROCGEN_PT_main(bpy.types.Panel):
         row.prop(sc, "pg_add_build_preset", text="")
         op = row.operator("procgen.add", text="Add Cardboard", icon="HOME")
         op.kind, op.preset = "BUILD", sc.pg_add_build_preset
+        row = col.row(align=True)
+        row.prop(sc, "pg_add_fx_preset", text="")
+        op = row.operator("procgen.add", text="Add Effect", icon="FORCE_LENNARDJONES")
+        op.kind, op.preset = "FX", sc.pg_add_fx_preset
 
         obj = context.active_object
         if obj is not None and obj.type == "CURVE":
@@ -145,6 +149,8 @@ def _add_menu(self, context):
     op.kind = "GEODE"
     op = self.layout.operator("procgen.add", text="Generated Cardboard Build", icon="HOME")
     op.kind = "BUILD"
+    op = self.layout.operator("procgen.add", text="Generated Effect", icon="FORCE_LENNARDJONES")
+    op.kind = "FX"
 
 
 classes = (PROCGEN_PT_main,)

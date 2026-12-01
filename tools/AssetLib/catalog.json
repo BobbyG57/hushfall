@@ -45,7 +45,13 @@
       "PG_Clay": "cardboard builds: clay chimneys, hearths, wells, bricks, basalt, mounds",
       "PG_Foil": "cardboard builds: crumpled foil (gates, chimney caps, rails, cart lining), flat shaded",
       "PG_Lava": "glowing resin lava (glow in COLOR_1): pools, crusts, under bridges and basalt",
-      "PG_Water": "glossy resin water (hot springs)"
+      "PG_Water": "glossy resin water (hot springs)",
+      "PG_FXFelt": "effects: teased wool and felt bodies (flames, vines, clouds, spikes)",
+      "PG_FXThread": "effects: yarn and thread (bolts, wave strands, dome web)",
+      "PG_FXGlow": "effects: hot cores and glowing eyes",
+      "PG_FXBead": "effects: clear resin beads and bubbles",
+      "PG_FXDebris": "effects: loose paper and felt confetti (flat shaded)",
+      "PG_FXGround": "effects: soil mounds and scorch marks"
     },
     "cliffs": "origin at the centre of the flat back plane at ground level; the face looks toward +Z in the GLB (-Y in Blender). Stand pieces at multiples of their layer_height and keep one layer_seed per zone so strata line up; overlap neighbours by ~15-20% of their width",
     "vertex_colors": {
@@ -55,6 +61,7 @@
     "sockets": "named child nodes, e.g. <name>_hang_01 for lanterns",
     "ground_mats": "felt border rugs that separate paths from ground; centre at ground level, lying on z = 0, about 0.25 m tall with layers and lumps",
     "builds": "cardboard huts and shrines stand on z = 0 at their centre with the door toward -Y in Blender (+Z in the GLB); stilts reach below 0 into water. Jetties start at the origin (shore end) and run toward +Y with the deck at deck_height. Boats float with the waterline at z = 0, bow toward +X",
+    "effects": "one mesh per Bond Art effect. Streams and projectiles start at the origin and travel toward +X; ground effects are centred on the origin. COLOR_1 = glow mask; COLOR_2 (FX) = R 1 on loose bits (confetti, clods, sparks, beads, bats), G 0..1 along the effect or up from the ground (grow, scroll, dissolve), B random per piece",
     "foliage": "ground plants sit on z = 0 at their centre; lily pads float on z = 0; hanging clusters hang from their origin (the attachment point) downward. Bushes and tufts use PG_Leaves, moss PG_Moss, cords PG_Vine, like the trees and cliffs"
   },
   "assets": [
@@ -3207,6 +3214,338 @@
       "sockets": []
     },
     {
+      "name": "fx_bubble_spit_a",
+      "kind": "FX",
+      "category": "effects",
+      "tags": [
+        "effect",
+        "projectile",
+        "tide"
+      ],
+      "preset": "Bubble Spit",
+      "seed": 3,
+      "overrides": {},
+      "recipe": "recipes/effects/fx_bubble_spit_a.json",
+      "glb": "glb/effects/fx_bubble_spit_a.glb",
+      "preview": "previews/effects/fx_bubble_spit_a.png",
+      "blend": "library.blend",
+      "tris": 10568,
+      "verts": 5604,
+      "size_m": {
+        "width_x": 3.841,
+        "depth_y": 0.922,
+        "height_z": 1.174
+      },
+      "materials": [
+        "PG_FXFelt",
+        "PG_FXThread",
+        "PG_FXGlow",
+        "PG_FXBead",
+        "PG_FXDebris",
+        "PG_FXGround"
+      ],
+      "sockets": []
+    },
+    {
+      "name": "fx_chain_bolt_a",
+      "kind": "FX",
+      "category": "effects",
+      "tags": [
+        "effect",
+        "chainbolt",
+        "storm"
+      ],
+      "preset": "Chain Bolt",
+      "seed": 3,
+      "overrides": {},
+      "recipe": "recipes/effects/fx_chain_bolt_a.json",
+      "glb": "glb/effects/fx_chain_bolt_a.glb",
+      "preview": "previews/effects/fx_chain_bolt_a.png",
+      "blend": "library.blend",
+      "tris": 6404,
+      "verts": 3440,
+      "size_m": {
+        "width_x": 5.622,
+        "depth_y": 1.987,
+        "height_z": 1.562
+      },
+      "materials": [
+        "PG_FXFelt",
+        "PG_FXThread",
+        "PG_FXGlow",
+        "PG_FXBead",
+        "PG_FXDebris",
+        "PG_FXGround"
+      ],
+      "sockets": []
+    },
+    {
+      "name": "fx_cinder_ember_a",
+      "kind": "FX",
+      "category": "effects",
+      "tags": [
+        "effect",
+        "meteor",
+        "projectile",
+        "ember"
+      ],
+      "preset": "Cinder Ember",
+      "seed": 3,
+      "overrides": {},
+      "recipe": "recipes/effects/fx_cinder_ember_a.json",
+      "glb": "glb/effects/fx_cinder_ember_a.glb",
+      "preview": "previews/effects/fx_cinder_ember_a.png",
+      "blend": "library.blend",
+      "tris": 4112,
+      "verts": 2412,
+      "size_m": {
+        "width_x": 3.965,
+        "depth_y": 1.414,
+        "height_z": 1.266
+      },
+      "materials": [
+        "PG_FXFelt",
+        "PG_FXThread",
+        "PG_FXGlow",
+        "PG_FXBead",
+        "PG_FXDebris",
+        "PG_FXGround"
+      ],
+      "sockets": []
+    },
+    {
+      "name": "fx_dread_ring_a",
+      "kind": "FX",
+      "category": "effects",
+      "tags": [
+        "effect",
+        "dread",
+        "gloam"
+      ],
+      "preset": "Dread Ring",
+      "seed": 3,
+      "overrides": {},
+      "recipe": "recipes/effects/fx_dread_ring_a.json",
+      "glb": "glb/effects/fx_dread_ring_a.glb",
+      "preview": "previews/effects/fx_dread_ring_a.png",
+      "blend": "library.blend",
+      "tris": 8948,
+      "verts": 4910,
+      "size_m": {
+        "width_x": 4.228,
+        "depth_y": 4.365,
+        "height_z": 1.321
+      },
+      "materials": [
+        "PG_FXFelt",
+        "PG_FXThread",
+        "PG_FXGlow",
+        "PG_FXBead",
+        "PG_FXDebris",
+        "PG_FXGround"
+      ],
+      "sockets": []
+    },
+    {
+      "name": "fx_fire_breath_a",
+      "kind": "FX",
+      "category": "effects",
+      "tags": [
+        "effect",
+        "firebreath",
+        "ember"
+      ],
+      "preset": "Fire Breath",
+      "seed": 3,
+      "overrides": {},
+      "recipe": "recipes/effects/fx_fire_breath_a.json",
+      "glb": "glb/effects/fx_fire_breath_a.glb",
+      "preview": "previews/effects/fx_fire_breath_a.png",
+      "blend": "library.blend",
+      "tris": 7480,
+      "verts": 4060,
+      "size_m": {
+        "width_x": 4.404,
+        "depth_y": 3.168,
+        "height_z": 2.147
+      },
+      "materials": [
+        "PG_FXFelt",
+        "PG_FXThread",
+        "PG_FXGlow",
+        "PG_FXBead",
+        "PG_FXDebris",
+        "PG_FXGround"
+      ],
+      "sockets": []
+    },
+    {
+      "name": "fx_pearl_aegis_a",
+      "kind": "FX",
+      "category": "effects",
+      "tags": [
+        "effect",
+        "aegis",
+        "shield",
+        "tide"
+      ],
+      "preset": "Pearl Aegis",
+      "seed": 3,
+      "overrides": {},
+      "recipe": "recipes/effects/fx_pearl_aegis_a.json",
+      "glb": "glb/effects/fx_pearl_aegis_a.glb",
+      "preview": "previews/effects/fx_pearl_aegis_a.png",
+      "blend": "library.blend",
+      "tris": 12200,
+      "verts": 6555,
+      "size_m": {
+        "width_x": 3.751,
+        "depth_y": 3.699,
+        "height_z": 1.647
+      },
+      "materials": [
+        "PG_FXFelt",
+        "PG_FXThread",
+        "PG_FXGlow",
+        "PG_FXBead",
+        "PG_FXDebris",
+        "PG_FXGround"
+      ],
+      "sockets": []
+    },
+    {
+      "name": "fx_rolling_wave_a",
+      "kind": "FX",
+      "category": "effects",
+      "tags": [
+        "effect",
+        "tidalwave",
+        "tide"
+      ],
+      "preset": "Rolling Wave",
+      "seed": 4,
+      "overrides": {},
+      "recipe": "recipes/effects/fx_rolling_wave_a.json",
+      "glb": "glb/effects/fx_rolling_wave_a.glb",
+      "preview": "previews/effects/fx_rolling_wave_a.png",
+      "blend": "library.blend",
+      "tris": 13600,
+      "verts": 7136,
+      "size_m": {
+        "width_x": 5.056,
+        "depth_y": 1.66,
+        "height_z": 1.532
+      },
+      "materials": [
+        "PG_FXFelt",
+        "PG_FXThread",
+        "PG_FXGlow",
+        "PG_FXBead",
+        "PG_FXDebris",
+        "PG_FXGround"
+      ],
+      "sockets": []
+    },
+    {
+      "name": "fx_shadow_swarm_a",
+      "kind": "FX",
+      "category": "effects",
+      "tags": [
+        "effect",
+        "shadowstrike",
+        "gloam"
+      ],
+      "preset": "Shadow Swarm",
+      "seed": 3,
+      "overrides": {},
+      "recipe": "recipes/effects/fx_shadow_swarm_a.json",
+      "glb": "glb/effects/fx_shadow_swarm_a.glb",
+      "preview": "previews/effects/fx_shadow_swarm_a.png",
+      "blend": "library.blend",
+      "tris": 5192,
+      "verts": 2860,
+      "size_m": {
+        "width_x": 4.672,
+        "depth_y": 1.457,
+        "height_z": 1.267
+      },
+      "materials": [
+        "PG_FXFelt",
+        "PG_FXThread",
+        "PG_FXGlow",
+        "PG_FXBead",
+        "PG_FXDebris",
+        "PG_FXGround"
+      ],
+      "sockets": []
+    },
+    {
+      "name": "fx_tidal_wave_a",
+      "kind": "FX",
+      "category": "effects",
+      "tags": [
+        "effect",
+        "tidalwave",
+        "tide"
+      ],
+      "preset": "Tidal Wave",
+      "seed": 3,
+      "overrides": {},
+      "recipe": "recipes/effects/fx_tidal_wave_a.json",
+      "glb": "glb/effects/fx_tidal_wave_a.glb",
+      "preview": "previews/effects/fx_tidal_wave_a.png",
+      "blend": "library.blend",
+      "tris": 15604,
+      "verts": 8210,
+      "size_m": {
+        "width_x": 3.646,
+        "depth_y": 2.041,
+        "height_z": 2.011
+      },
+      "materials": [
+        "PG_FXFelt",
+        "PG_FXThread",
+        "PG_FXGlow",
+        "PG_FXBead",
+        "PG_FXDebris",
+        "PG_FXGround"
+      ],
+      "sockets": []
+    },
+    {
+      "name": "fx_vine_snare_a",
+      "kind": "FX",
+      "category": "effects",
+      "tags": [
+        "effect",
+        "vinesnare",
+        "verdant"
+      ],
+      "preset": "Vine Snare",
+      "seed": 3,
+      "overrides": {},
+      "recipe": "recipes/effects/fx_vine_snare_a.json",
+      "glb": "glb/effects/fx_vine_snare_a.glb",
+      "preview": "previews/effects/fx_vine_snare_a.png",
+      "blend": "library.blend",
+      "tris": 8800,
+      "verts": 4642,
+      "size_m": {
+        "width_x": 2.654,
+        "depth_y": 2.676,
+        "height_z": 2.234
+      },
+      "materials": [
+        "PG_FXFelt",
+        "PG_FXThread",
+        "PG_FXGlow",
+        "PG_FXBead",
+        "PG_FXDebris",
+        "PG_FXGround"
+      ],
+      "sockets": []
+    },
+    {
       "name": "bush_autumn_a",
       "kind": "FOLIAGE",
       "category": "foliage/bushes",
@@ -6161,12 +6500,12 @@
       "glb": "glb/ground/paths/rock_cinder_path_a.glb",
       "preview": "previews/ground/paths/rock_cinder_path_a.png",
       "blend": "library.blend",
-      "tris": 8165,
+      "tris": 8162,
       "verts": 4538,
       "size_m": {
-        "width_x": 1.274,
-        "depth_y": 2.245,
-        "height_z": 0.211
+        "width_x": 1.291,
+        "depth_y": 2.24,
+        "height_z": 0.225
       },
       "materials": [
         "PG_Rock",
@@ -6197,11 +6536,11 @@
       "glb": "glb/ground/paths/rock_dirt_path_a.glb",
       "preview": "previews/ground/paths/rock_dirt_path_a.png",
       "blend": "library.blend",
-      "tris": 6495,
-      "verts": 3790,
+      "tris": 6491,
+      "verts": 3788,
       "size_m": {
-        "width_x": 1.253,
-        "depth_y": 2.024,
+        "width_x": 1.254,
+        "depth_y": 2.025,
         "height_z": 0.213
       },
       "materials": [
@@ -6608,9 +6947,9 @@
       "tris": 4636,
       "verts": 2370,
       "size_m": {
-        "width_x": 0.375,
-        "depth_y": 0.348,
-        "height_z": 0.8
+        "width_x": 0.424,
+        "depth_y": 0.34,
+        "height_z": 0.829
       },
       "materials": [
         "PG_Bark",
@@ -6719,9 +7058,9 @@
       "tris": 5120,
       "verts": 2562,
       "size_m": {
-        "width_x": 1.921,
-        "depth_y": 1.532,
-        "height_z": 1.037
+        "width_x": 1.915,
+        "depth_y": 1.488,
+        "height_z": 1.058
       },
       "materials": [
         "PG_Rock",
@@ -6753,9 +7092,9 @@
       "tris": 5120,
       "verts": 2562,
       "size_m": {
-        "width_x": 1.855,
-        "depth_y": 1.506,
-        "height_z": 1.065
+        "width_x": 1.854,
+        "depth_y": 1.521,
+        "height_z": 1.073
       },
       "materials": [
         "PG_Rock",
@@ -6785,12 +7124,12 @@
       "glb": "glb/rocks/boulders/rock_gloam_boulder_a.glb",
       "preview": "previews/rocks/boulders/rock_gloam_boulder_a.png",
       "blend": "library.blend",
-      "tris": 7009,
-      "verts": 4342,
+      "tris": 7015,
+      "verts": 4346,
       "size_m": {
-        "width_x": 1.92,
-        "depth_y": 1.599,
-        "height_z": 1.074
+        "width_x": 1.904,
+        "depth_y": 1.602,
+        "height_z": 1.076
       },
       "materials": [
         "PG_Rock",
@@ -6823,9 +7162,9 @@
       "tris": 5120,
       "verts": 2562,
       "size_m": {
-        "width_x": 3.574,
-        "depth_y": 2.554,
-        "height_z": 2.38
+        "width_x": 3.607,
+        "depth_y": 2.572,
+        "height_z": 2.399
       },
       "materials": [
         "PG_Rock",
@@ -6858,9 +7197,9 @@
       "tris": 5120,
       "verts": 2562,
       "size_m": {
-        "width_x": 2.446,
-        "depth_y": 2.09,
-        "height_z": 1.439
+        "width_x": 2.482,
+        "depth_y": 2.021,
+        "height_z": 1.491
       },
       "materials": [
         "PG_Rock",
@@ -6893,9 +7232,9 @@
       "tris": 5120,
       "verts": 2562,
       "size_m": {
-        "width_x": 2.584,
-        "depth_y": 2.082,
-        "height_z": 1.406
+        "width_x": 2.593,
+        "depth_y": 2.062,
+        "height_z": 1.466
       },
       "materials": [
         "PG_Rock",
@@ -6924,12 +7263,12 @@
       "glb": "glb/rocks/boulders/rock_mossy_a.glb",
       "preview": "previews/rocks/boulders/rock_mossy_a.png",
       "blend": "library.blend",
-      "tris": 7180,
-      "verts": 4512,
+      "tris": 7222,
+      "verts": 4550,
       "size_m": {
-        "width_x": 1.711,
-        "depth_y": 1.532,
-        "height_z": 1.024
+        "width_x": 1.739,
+        "depth_y": 1.521,
+        "height_z": 1.048
       },
       "materials": [
         "PG_Rock",
@@ -6963,9 +7302,9 @@
       "tris": 5120,
       "verts": 2562,
       "size_m": {
-        "width_x": 2.085,
-        "depth_y": 1.721,
-        "height_z": 1.225
+        "width_x": 2.05,
+        "depth_y": 1.712,
+        "height_z": 1.237
       },
       "materials": [
         "PG_Rock",
@@ -6998,9 +7337,9 @@
       "tris": 2880,
       "verts": 1452,
       "size_m": {
-        "width_x": 1.676,
-        "depth_y": 1.841,
-        "height_z": 0.153
+        "width_x": 1.675,
+        "depth_y": 1.829,
+        "height_z": 0.154
       },
       "materials": [
         "PG_Rock",
@@ -7033,9 +7372,9 @@
       "tris": 5120,
       "verts": 2562,
       "size_m": {
-        "width_x": 1.127,
-        "depth_y": 0.847,
-        "height_z": 0.603
+        "width_x": 1.129,
+        "depth_y": 0.841,
+        "height_z": 0.605
       },
       "materials": [
         "PG_Rock",
@@ -7065,12 +7404,12 @@
       "glb": "glb/rocks/ember/rock_sulphur_mound_a.glb",
       "preview": "previews/rocks/ember/rock_sulphur_mound_a.png",
       "blend": "library.blend",
-      "tris": 8056,
-      "verts": 4998,
+      "tris": 8102,
+      "verts": 5046,
       "size_m": {
-        "width_x": 2.091,
-        "depth_y": 1.69,
-        "height_z": 1.132
+        "width_x": 2.077,
+        "depth_y": 1.699,
+        "height_z": 1.139
       },
       "materials": [
         "PG_Rock",
@@ -7104,9 +7443,9 @@
       "tris": 5600,
       "verts": 2850,
       "size_m": {
-        "width_x": 2.278,
-        "depth_y": 1.779,
-        "height_z": 1.393
+        "width_x": 2.281,
+        "depth_y": 1.789,
+        "height_z": 1.385
       },
       "materials": [
         "PG_Rock",
@@ -7141,9 +7480,9 @@
       "tris": 5600,
       "verts": 2850,
       "size_m": {
-        "width_x": 1.637,
-        "depth_y": 1.353,
-        "height_z": 1.089
+        "width_x": 1.587,
+        "depth_y": 1.369,
+        "height_z": 1.095
       },
       "materials": [
         "PG_Rock",
@@ -7175,9 +7514,9 @@
       "tris": 10240,
       "verts": 5130,
       "size_m": {
-        "width_x": 2.579,
-        "depth_y": 3.032,
-        "height_z": 1.057
+        "width_x": 2.592,
+        "depth_y": 3.072,
+        "height_z": 1.047
       },
       "materials": [
         "PG_Rock",
@@ -7209,9 +7548,9 @@
       "tris": 20480,
       "verts": 10242,
       "size_m": {
-        "width_x": 2.193,
-        "depth_y": 1.958,
-        "height_z": 2.715
+        "width_x": 2.178,
+        "depth_y": 1.978,
+        "height_z": 2.723
       },
       "materials": [
         "PG_Rock",
@@ -7243,9 +7582,9 @@
       "tris": 5120,
       "verts": 2562,
       "size_m": {
-        "width_x": 2.442,
-        "depth_y": 1.268,
-        "height_z": 1.978
+        "width_x": 2.452,
+        "depth_y": 1.266,
+        "height_z": 2.021
       },
       "materials": [
         "PG_Rock",
@@ -7278,9 +7617,9 @@
       "tris": 3520,
       "verts": 1776,
       "size_m": {
-        "width_x": 1.509,
-        "depth_y": 1.69,
-        "height_z": 1.2
+        "width_x": 1.505,
+        "depth_y": 1.686,
+        "height_z": 1.202
       },
       "materials": [
         "PG_Rock",
@@ -7312,8 +7651,8 @@
       "tris": 8960,
       "verts": 4488,
       "size_m": {
-        "width_x": 2.303,
-        "depth_y": 1.796,
+        "width_x": 2.298,
+        "depth_y": 1.784,
         "height_z": 1.279
       },
       "materials": [
@@ -7346,9 +7685,9 @@
       "tris": 5120,
       "verts": 2562,
       "size_m": {
-        "width_x": 0.861,
-        "depth_y": 0.618,
-        "height_z": 2.669
+        "width_x": 0.87,
+        "depth_y": 0.617,
+        "height_z": 2.707
       },
       "materials": [
         "PG_Rock",
@@ -7381,9 +7720,9 @@
       "tris": 5120,
       "verts": 2562,
       "size_m": {
-        "width_x": 1.639,
-        "depth_y": 1.475,
-        "height_z": 1.358
+        "width_x": 1.641,
+        "depth_y": 1.485,
+        "height_z": 1.348
       },
       "materials": [
         "PG_Rock",
@@ -7416,9 +7755,9 @@
       "tris": 5120,
       "verts": 2562,
       "size_m": {
-        "width_x": 1.617,
+        "width_x": 1.628,
         "depth_y": 1.489,
-        "height_z": 1.287
+        "height_z": 1.29
       },
       "materials": [
         "PG_Rock",
@@ -7452,9 +7791,9 @@
       "tris": 7668,
       "verts": 4242,
       "size_m": {
-        "width_x": 0.968,
-        "depth_y": 0.881,
-        "height_z": 1.838
+        "width_x": 0.965,
+        "depth_y": 0.875,
+        "height_z": 1.828
       },
       "materials": [
         "PG_Rock",
@@ -7484,12 +7823,12 @@
       "glb": "glb/rocks/old/rock_spiral_pile_a.glb",
       "preview": "previews/rocks/old/rock_spiral_pile_a.png",
       "blend": "library.blend",
-      "tris": 12156,
-      "verts": 6450,
+      "tris": 12224,
+      "verts": 6524,
       "size_m": {
-        "width_x": 3.138,
-        "depth_y": 2.832,
-        "height_z": 1.021
+        "width_x": 3.085,
+        "depth_y": 2.787,
+        "height_z": 1.005
       },
       "materials": [
         "PG_Rock",
@@ -7520,12 +7859,12 @@
       "glb": "glb/rocks/old/rock_stone_ring_a.glb",
       "preview": "previews/rocks/old/rock_stone_ring_a.png",
       "blend": "library.blend",
-      "tris": 11634,
-      "verts": 6159,
+      "tris": 11382,
+      "verts": 5963,
       "size_m": {
-        "width_x": 4.253,
-        "depth_y": 4.443,
-        "height_z": 1.622
+        "width_x": 4.257,
+        "depth_y": 4.442,
+        "height_z": 1.628
       },
       "materials": [
         "PG_Rock",
@@ -7558,9 +7897,9 @@
       "tris": 16856,
       "verts": 8430,
       "size_m": {
-        "width_x": 2.275,
-        "depth_y": 1.822,
-        "height_z": 1.283
+        "width_x": 2.274,
+        "depth_y": 1.826,
+        "height_z": 1.304
       },
       "materials": [
         "PG_Rock",
@@ -7592,12 +7931,12 @@
       "glb": "glb/rocks/runes/rock_rune_boulder_storm_a.glb",
       "preview": "previews/rocks/runes/rock_rune_boulder_storm_a.png",
       "blend": "library.blend",
-      "tris": 18571,
-      "verts": 9934,
+      "tris": 18627,
+      "verts": 9982,
       "size_m": {
-        "width_x": 2.287,
-        "depth_y": 1.863,
-        "height_z": 1.514
+        "width_x": 2.281,
+        "depth_y": 1.846,
+        "height_z": 1.508
       },
       "materials": [
         "PG_Rock",
@@ -7631,9 +7970,9 @@
       "tris": 10162,
       "verts": 5083,
       "size_m": {
-        "width_x": 0.995,
+        "width_x": 0.993,
         "depth_y": 0.686,
-        "height_z": 2.563
+        "height_z": 2.586
       },
       "materials": [
         "PG_Rock",
@@ -7666,12 +8005,12 @@
       "glb": "glb/rocks/runes/rock_rune_stone_storm_a.glb",
       "preview": "previews/rocks/runes/rock_rune_stone_storm_a.png",
       "blend": "library.blend",
-      "tris": 12590,
-      "verts": 7210,
+      "tris": 12580,
+      "verts": 7206,
       "size_m": {
         "width_x": 1.076,
-        "depth_y": 0.741,
-        "height_z": 2.693
+        "depth_y": 0.74,
+        "height_z": 2.695
       },
       "materials": [
         "PG_Rock",
@@ -7706,12 +8045,12 @@
       "glb": "glb/rocks/runes/rock_rune_stone_storm_b.glb",
       "preview": "previews/rocks/runes/rock_rune_stone_storm_b.png",
       "blend": "library.blend",
-      "tris": 12921,
-      "verts": 7294,
+      "tris": 12915,
+      "verts": 7296,
       "size_m": {
-        "width_x": 1.082,
-        "depth_y": 0.714,
-        "height_z": 2.691
+        "width_x": 1.085,
+        "depth_y": 0.722,
+        "height_z": 2.69
       },
       "materials": [
         "PG_Rock",
@@ -7743,12 +8082,12 @@
       "glb": "glb/rocks/runes/rock_rune_tablet_storm_a.glb",
       "preview": "previews/rocks/runes/rock_rune_tablet_storm_a.png",
       "blend": "library.blend",
-      "tris": 11077,
-      "verts": 6427,
+      "tris": 11115,
+      "verts": 6457,
       "size_m": {
-        "width_x": 1.094,
-        "depth_y": 0.752,
-        "height_z": 1.079
+        "width_x": 1.093,
+        "depth_y": 0.75,
+        "height_z": 1.081
       },
       "materials": [
         "PG_Rock",
@@ -7781,7 +8120,7 @@
       "verts": 642,
       "size_m": {
         "width_x": 0.311,
-        "depth_y": 0.247,
+        "depth_y": 0.248,
         "height_z": 0.118
       },
       "materials": [
@@ -7815,8 +8154,8 @@
       "verts": 642,
       "size_m": {
         "width_x": 0.307,
-        "depth_y": 0.235,
-        "height_z": 0.12
+        "depth_y": 0.232,
+        "height_z": 0.121
       },
       "materials": [
         "PG_Rock",
@@ -7852,9 +8191,9 @@
       "tris": 1280,
       "verts": 642,
       "size_m": {
-        "width_x": 2.624,
-        "depth_y": 2.114,
-        "height_z": 0.546
+        "width_x": 2.627,
+        "depth_y": 2.111,
+        "height_z": 0.547
       },
       "materials": [
         "PG_Rock",
@@ -7887,9 +8226,9 @@
       "tris": 1280,
       "verts": 642,
       "size_m": {
-        "width_x": 2.23,
-        "depth_y": 1.225,
-        "height_z": 0.462
+        "width_x": 2.225,
+        "depth_y": 1.224,
+        "height_z": 0.463
       },
       "materials": [
         "PG_Rock",
@@ -7922,8 +8261,8 @@
       "tris": 1280,
       "verts": 642,
       "size_m": {
-        "width_x": 2.234,
-        "depth_y": 1.227,
+        "width_x": 2.236,
+        "depth_y": 1.229,
         "height_z": 0.467
       },
       "materials": [
@@ -7955,12 +8294,12 @@
       "glb": "glb/rocks/steps/rock_stair_step_snowy_a.glb",
       "preview": "previews/rocks/steps/rock_stair_step_snowy_a.png",
       "blend": "library.blend",
-      "tris": 5954,
-      "verts": 3244,
+      "tris": 5946,
+      "verts": 3238,
       "size_m": {
-        "width_x": 2.339,
-        "depth_y": 1.228,
-        "height_z": 0.488
+        "width_x": 2.332,
+        "depth_y": 1.229,
+        "height_z": 0.487
       },
       "materials": [
         "PG_Rock",
@@ -7993,9 +8332,9 @@
       "tris": 1280,
       "verts": 642,
       "size_m": {
-        "width_x": 2.222,
+        "width_x": 2.218,
         "depth_y": 1.229,
-        "height_z": 0.467
+        "height_z": 0.468
       },
       "materials": [
         "PG_Rock",
@@ -8032,9 +8371,9 @@
       "tris": 1280,
       "verts": 642,
       "size_m": {
-        "width_x": 2.617,
-        "depth_y": 1.45,
-        "height_z": 0.788
+        "width_x": 2.621,
+        "depth_y": 1.449,
+        "height_z": 0.787
       },
       "materials": [
         "PG_Rock",
@@ -8067,9 +8406,9 @@
       "tris": 1920,
       "verts": 966,
       "size_m": {
-        "width_x": 0.715,
-        "depth_y": 1.115,
-        "height_z": 0.356
+        "width_x": 0.714,
+        "depth_y": 1.119,
+        "height_z": 0.355
       },
       "materials": [
         "PG_Rock",
@@ -8100,11 +8439,11 @@
       "glb": "glb/rocks/storm/rock_slab_stack_storm_a.glb",
       "preview": "previews/rocks/storm/rock_slab_stack_storm_a.png",
       "blend": "library.blend",
-      "tris": 10250,
-      "verts": 5602,
+      "tris": 10236,
+      "verts": 5592,
       "size_m": {
-        "width_x": 2.27,
-        "depth_y": 1.686,
+        "width_x": 2.286,
+        "depth_y": 1.697,
         "height_z": 1.138
       },
       "materials": [
@@ -8135,12 +8474,12 @@
       "glb": "glb/rocks/storm/rock_snowy_boulder_a.glb",
       "preview": "previews/rocks/storm/rock_snowy_boulder_a.png",
       "blend": "library.blend",
-      "tris": 7282,
-      "verts": 4530,
+      "tris": 7176,
+      "verts": 4444,
       "size_m": {
-        "width_x": 2.571,
-        "depth_y": 2.088,
-        "height_z": 1.623
+        "width_x": 2.565,
+        "depth_y": 2.039,
+        "height_z": 1.63
       },
       "materials": [
         "PG_Rock",
@@ -8173,12 +8512,12 @@
       "glb": "glb/rocks/storm/rock_snowy_boulder_b.glb",
       "preview": "previews/rocks/storm/rock_snowy_boulder_b.png",
       "blend": "library.blend",
-      "tris": 7106,
-      "verts": 4370,
+      "tris": 7124,
+      "verts": 4386,
       "size_m": {
-        "width_x": 1.714,
-        "depth_y": 1.371,
-        "height_z": 1.104
+        "width_x": 1.654,
+        "depth_y": 1.388,
+        "height_z": 1.101
       },
       "materials": [
         "PG_Rock",
@@ -8209,12 +8548,12 @@
       "glb": "glb/rocks/tide/rock_lake_overgrown_a.glb",
       "preview": "previews/rocks/tide/rock_lake_overgrown_a.png",
       "blend": "library.blend",
-      "tris": 9487,
-      "verts": 5982,
+      "tris": 9552,
+      "verts": 6036,
       "size_m": {
-        "width_x": 1.961,
-        "depth_y": 1.788,
-        "height_z": 1.357
+        "width_x": 1.993,
+        "depth_y": 1.971,
+        "height_z": 1.364
       },
       "materials": [
         "PG_Rock",
@@ -8246,12 +8585,12 @@
       "glb": "glb/rocks/tide/rock_lake_pillar_a.glb",
       "preview": "previews/rocks/tide/rock_lake_pillar_a.png",
       "blend": "library.blend",
-      "tris": 6203,
-      "verts": 3404,
+      "tris": 6153,
+      "verts": 3376,
       "size_m": {
-        "width_x": 1.04,
-        "depth_y": 0.938,
-        "height_z": 0.809
+        "width_x": 1.029,
+        "depth_y": 0.941,
+        "height_z": 0.838
       },
       "materials": [
         "PG_Rock",
@@ -8284,12 +8623,12 @@
       "glb": "glb/rocks/tide/rock_lake_pillar_b.glb",
       "preview": "previews/rocks/tide/rock_lake_pillar_b.png",
       "blend": "library.blend",
-      "tris": 6264,
-      "verts": 3494,
+      "tris": 6282,
+      "verts": 3510,
       "size_m": {
-        "width_x": 1.022,
-        "depth_y": 1.062,
-        "height_z": 1.252
+        "width_x": 1.02,
+        "depth_y": 1.061,
+        "height_z": 1.264
       },
       "materials": [
         "PG_Rock",
@@ -8320,12 +8659,12 @@
       "glb": "glb/rocks/tide/rock_shoreline_a.glb",
       "preview": "previews/rocks/tide/rock_shoreline_a.png",
       "blend": "library.blend",
-      "tris": 10527,
-      "verts": 5573,
+      "tris": 10557,
+      "verts": 5593,
       "size_m": {
-        "width_x": 2.624,
-        "depth_y": 3.083,
-        "height_z": 0.988
+        "width_x": 2.642,
+        "depth_y": 3.101,
+        "height_z": 0.981
       },
       "materials": [
         "PG_Rock",
@@ -8356,12 +8695,12 @@
       "glb": "glb/rocks/tide/rock_shoreline_b.glb",
       "preview": "previews/rocks/tide/rock_shoreline_b.png",
       "blend": "library.blend",
-      "tris": 11471,
-      "verts": 5946,
+      "tris": 11589,
+      "verts": 6050,
       "size_m": {
-        "width_x": 2.19,
-        "depth_y": 2.817,
-        "height_z": 0.993
+        "width_x": 2.23,
+        "depth_y": 2.829,
+        "height_z": 0.975
       },
       "materials": [
         "PG_Rock",
@@ -8396,12 +8735,12 @@
       "glb": "glb/rocks/tide/rock_shrine_island_a.glb",
       "preview": "previews/rocks/tide/rock_shrine_island_a.png",
       "blend": "library.blend",
-      "tris": 1991,
-      "verts": 1030,
+      "tris": 1999,
+      "verts": 1036,
       "size_m": {
-        "width_x": 4.905,
-        "depth_y": 4.662,
-        "height_z": 0.731
+        "width_x": 4.936,
+        "depth_y": 5.061,
+        "height_z": 0.727
       },
       "materials": [
         "PG_Rock",
@@ -8431,10 +8770,10 @@
       "glb": "glb/rocks/tide/rock_stepping_stone_a.glb",
       "preview": "previews/rocks/tide/rock_stepping_stone_a.png",
       "blend": "library.blend",
-      "tris": 1389,
-      "verts": 728,
+      "tris": 1387,
+      "verts": 726,
       "size_m": {
-        "width_x": 1.294,
+        "width_x": 1.302,
         "depth_y": 1.072,
         "height_z": 0.254
       },
@@ -8466,12 +8805,12 @@
       "glb": "glb/rocks/tide/rock_stepping_stone_b.glb",
       "preview": "previews/rocks/tide/rock_stepping_stone_b.png",
       "blend": "library.blend",
-      "tris": 1382,
-      "verts": 720,
+      "tris": 1380,
+      "verts": 718,
       "size_m": {
-        "width_x": 1.29,
-        "depth_y": 1.061,
-        "height_z": 0.26
+        "width_x": 1.281,
+        "depth_y": 1.063,
+        "height_z": 0.246
       },
       "materials": [
         "PG_Rock",
@@ -8504,9 +8843,9 @@
       "tris": 44436,
       "verts": 22900,
       "size_m": {
-        "width_x": 13.623,
-        "depth_y": 13.542,
-        "height_z": 12.473
+        "width_x": 14.069,
+        "depth_y": 12.982,
+        "height_z": 12.02
       },
       "materials": [
         "PG_Bark",
@@ -8542,9 +8881,9 @@
       "tris": 29348,
       "verts": 15092,
       "size_m": {
-        "width_x": 8.75,
-        "depth_y": 7.281,
-        "height_z": 8.068
+        "width_x": 7.631,
+        "depth_y": 7.22,
+        "height_z": 9.05
       },
       "materials": [
         "PG_Bark",
@@ -8580,9 +8919,9 @@
       "tris": 29348,
       "verts": 15092,
       "size_m": {
-        "width_x": 8.214,
-        "depth_y": 8.658,
-        "height_z": 8.304
+        "width_x": 8.357,
+        "depth_y": 8.467,
+        "height_z": 8.616
       },
       "materials": [
         "PG_Bark",
@@ -8620,9 +8959,9 @@
       "tris": 30788,
       "verts": 15844,
       "size_m": {
-        "width_x": 9.376,
-        "depth_y": 10.632,
-        "height_z": 9.513
+        "width_x": 7.992,
+        "depth_y": 11.345,
+        "height_z": 7.344
       },
       "materials": [
         "PG_Bark",
@@ -8658,9 +8997,9 @@
       "tris": 16780,
       "verts": 8582,
       "size_m": {
-        "width_x": 5.584,
-        "depth_y": 3.87,
-        "height_z": 5.366
+        "width_x": 5.057,
+        "depth_y": 3.523,
+        "height_z": 5.691
       },
       "materials": [
         "PG_Bark",
@@ -8696,9 +9035,9 @@
       "tris": 18460,
       "verts": 9458,
       "size_m": {
-        "width_x": 4.525,
-        "depth_y": 4.408,
-        "height_z": 5.963
+        "width_x": 4.142,
+        "depth_y": 5.494,
+        "height_z": 5.371
       },
       "materials": [
         "PG_Bark",
@@ -8734,9 +9073,9 @@
       "tris": 15724,
       "verts": 8018,
       "size_m": {
-        "width_x": 4.055,
-        "depth_y": 4.453,
-        "height_z": 6.11
+        "width_x": 3.103,
+        "depth_y": 4.856,
+        "height_z": 6.071
       },
       "materials": [
         "PG_Bark",
@@ -8772,9 +9111,9 @@
       "tris": 16540,
       "verts": 8438,
       "size_m": {
-        "width_x": 4.045,
-        "depth_y": 4.236,
-        "height_z": 5.029
+        "width_x": 4.412,
+        "depth_y": 3.934,
+        "height_z": 5.646
       },
       "materials": [
         "PG_Bark",
@@ -8806,12 +9145,12 @@
       "glb": "glb/trees/ember/shrub_cinder_a.glb",
       "preview": "previews/trees/ember/shrub_cinder_a.png",
       "blend": "library.blend",
-      "tris": 8796,
-      "verts": 4506,
+      "tris": 8636,
+      "verts": 4422,
       "size_m": {
-        "width_x": 1.062,
-        "depth_y": 1.245,
-        "height_z": 1.436
+        "width_x": 0.92,
+        "depth_y": 1.391,
+        "height_z": 1.486
       },
       "materials": [
         "PG_Bark",
@@ -8848,9 +9187,9 @@
       "tris": 13624,
       "verts": 6912,
       "size_m": {
-        "width_x": 2.11,
-        "depth_y": 2.043,
-        "height_z": 3.081
+        "width_x": 2.136,
+        "depth_y": 2.055,
+        "height_z": 3.013
       },
       "materials": [
         "PG_Bark",
@@ -8887,9 +9226,9 @@
       "tris": 13624,
       "verts": 6912,
       "size_m": {
-        "width_x": 2.555,
-        "depth_y": 2.536,
-        "height_z": 3.042
+        "width_x": 2.977,
+        "depth_y": 2.922,
+        "height_z": 3.037
       },
       "materials": [
         "PG_Bark",
@@ -8925,9 +9264,9 @@
       "tris": 23212,
       "verts": 11840,
       "size_m": {
-        "width_x": 7.348,
-        "depth_y": 8.82,
-        "height_z": 5.441
+        "width_x": 7.682,
+        "depth_y": 8.822,
+        "height_z": 4.966
       },
       "materials": [
         "PG_Bark",
@@ -8963,9 +9302,9 @@
       "tris": 19204,
       "verts": 9824,
       "size_m": {
-        "width_x": 4.939,
-        "depth_y": 6.275,
-        "height_z": 6.154
+        "width_x": 6.705,
+        "depth_y": 6.125,
+        "height_z": 5.912
       },
       "materials": [
         "PG_Bark",
@@ -9001,9 +9340,9 @@
       "tris": 19764,
       "verts": 10116,
       "size_m": {
-        "width_x": 6.484,
-        "depth_y": 6.426,
-        "height_z": 6.486
+        "width_x": 5.744,
+        "depth_y": 6.387,
+        "height_z": 6.544
       },
       "materials": [
         "PG_Bark",
@@ -9036,12 +9375,12 @@
       "glb": "glb/trees/lantern/tree_lantern_a.glb",
       "preview": "previews/trees/lantern/tree_lantern_a.png",
       "blend": "library.blend",
-      "tris": 52520,
-      "verts": 27554,
+      "tris": 52088,
+      "verts": 27322,
       "size_m": {
-        "width_x": 14.388,
-        "depth_y": 10.804,
-        "height_z": 9.968
+        "width_x": 14.133,
+        "depth_y": 10.259,
+        "height_z": 10.212
       },
       "materials": [
         "PG_Bark",
@@ -9091,12 +9430,12 @@
       "glb": "glb/trees/lantern/tree_lantern_b.glb",
       "preview": "previews/trees/lantern/tree_lantern_b.png",
       "blend": "library.blend",
-      "tris": 52312,
-      "verts": 27440,
+      "tris": 51028,
+      "verts": 26749,
       "size_m": {
-        "width_x": 11.438,
-        "depth_y": 12.498,
-        "height_z": 10.16
+        "width_x": 11.932,
+        "depth_y": 12.02,
+        "height_z": 11.335
       },
       "materials": [
         "PG_Bark",
@@ -9146,12 +9485,12 @@
       "glb": "glb/trees/meadow/tree_fruit_a.glb",
       "preview": "previews/trees/meadow/tree_fruit_a.png",
       "blend": "library.blend",
-      "tris": 23880,
-      "verts": 12344,
+      "tris": 24480,
+      "verts": 12704,
       "size_m": {
-        "width_x": 3.761,
-        "depth_y": 3.956,
-        "height_z": 3.669
+        "width_x": 4.061,
+        "depth_y": 3.799,
+        "height_z": 4.143
       },
       "materials": [
         "PG_Bark",
@@ -9184,12 +9523,12 @@
       "glb": "glb/trees/meadow/tree_fruit_b.glb",
       "preview": "previews/trees/meadow/tree_fruit_b.png",
       "blend": "library.blend",
-      "tris": 29620,
-      "verts": 15404,
+      "tris": 30180,
+      "verts": 15716,
       "size_m": {
-        "width_x": 4.443,
-        "depth_y": 3.921,
-        "height_z": 3.601
+        "width_x": 3.611,
+        "depth_y": 4.281,
+        "height_z": 3.597
       },
       "materials": [
         "PG_Bark",
@@ -9225,9 +9564,9 @@
       "tris": 9952,
       "verts": 5078,
       "size_m": {
-        "width_x": 0.872,
-        "depth_y": 1.303,
-        "height_z": 1.667
+        "width_x": 0.746,
+        "depth_y": 1.318,
+        "height_z": 1.668
       },
       "materials": [
         "PG_Bark",
@@ -9260,12 +9599,12 @@
       "glb": "glb/trees/meadow/tree_shade_meadow_a.glb",
       "preview": "previews/trees/meadow/tree_shade_meadow_a.png",
       "blend": "library.blend",
-      "tris": 22028,
-      "verts": 11370,
+      "tris": 21788,
+      "verts": 11226,
       "size_m": {
-        "width_x": 6.4,
-        "depth_y": 7.433,
-        "height_z": 6.147
+        "width_x": 6.958,
+        "depth_y": 6.75,
+        "height_z": 6.157
       },
       "materials": [
         "PG_Bark",
@@ -9301,9 +9640,9 @@
       "tris": 21788,
       "verts": 11226,
       "size_m": {
-        "width_x": 7.028,
-        "depth_y": 6.795,
-        "height_z": 5.795
+        "width_x": 7.542,
+        "depth_y": 7.124,
+        "height_z": 6.005
       },
       "materials": [
         "PG_Bark",
@@ -9338,8 +9677,8 @@
       "tris": 11372,
       "verts": 5752,
       "size_m": {
-        "width_x": 2.657,
-        "depth_y": 2.58,
+        "width_x": 2.642,
+        "depth_y": 2.745,
         "height_z": 1.201
       },
       "materials": [
@@ -9375,9 +9714,9 @@
       "tris": 18296,
       "verts": 9404,
       "size_m": {
-        "width_x": 4.215,
-        "depth_y": 4.949,
-        "height_z": 4.411
+        "width_x": 3.922,
+        "depth_y": 5.239,
+        "height_z": 4.492
       },
       "materials": [
         "PG_Bark",
@@ -9412,9 +9751,9 @@
       "tris": 26516,
       "verts": 13644,
       "size_m": {
-        "width_x": 7.97,
-        "depth_y": 7.327,
-        "height_z": 6.812
+        "width_x": 8.085,
+        "depth_y": 8.346,
+        "height_z": 6.599
       },
       "materials": [
         "PG_Bark",
@@ -9450,9 +9789,9 @@
       "tris": 14140,
       "verts": 7448,
       "size_m": {
-        "width_x": 3.482,
+        "width_x": 3.464,
         "depth_y": 3.437,
-        "height_z": 5.537
+        "height_z": 5.584
       },
       "materials": [
         "PG_Bark",
@@ -9493,9 +9832,9 @@
       "tris": 13372,
       "verts": 7016,
       "size_m": {
-        "width_x": 2.982,
+        "width_x": 2.922,
         "depth_y": 2.873,
-        "height_z": 4.539
+        "height_z": 4.551
       },
       "materials": [
         "PG_Bark",
@@ -9534,7 +9873,7 @@
       "size_m": {
         "width_x": 2.041,
         "depth_y": 2.073,
-        "height_z": 3.006
+        "height_z": 3.044
       },
       "materials": [
         "PG_Bark",
@@ -9573,7 +9912,7 @@
       "size_m": {
         "width_x": 3.875,
         "depth_y": 3.752,
-        "height_z": 5.506
+        "height_z": 5.519
       },
       "materials": [
         "PG_Bark",
@@ -9616,8 +9955,8 @@
       "verts": 11264,
       "size_m": {
         "width_x": 4.739,
-        "depth_y": 4.773,
-        "height_z": 6.679
+        "depth_y": 4.778,
+        "height_z": 6.628
       },
       "materials": [
         "PG_Bark",
@@ -9655,9 +9994,9 @@
       "tris": 13444,
       "verts": 7010,
       "size_m": {
-        "width_x": 3.534,
+        "width_x": 4.047,
         "depth_y": 3.28,
-        "height_z": 4.829
+        "height_z": 4.51
       },
       "materials": [
         "PG_Bark",
@@ -9690,12 +10029,12 @@
       "glb": "glb/trees/tide/tree_aqua_scrub_a.glb",
       "preview": "previews/trees/tide/tree_aqua_scrub_a.png",
       "blend": "library.blend",
-      "tris": 13536,
-      "verts": 6910,
+      "tris": 13456,
+      "verts": 6868,
       "size_m": {
-        "width_x": 2.333,
-        "depth_y": 2.852,
-        "height_z": 2.363
+        "width_x": 1.882,
+        "depth_y": 2.682,
+        "height_z": 2.563
       },
       "materials": [
         "PG_Bark",
@@ -9729,12 +10068,12 @@
       "glb": "glb/trees/tide/tree_mangrove_a.glb",
       "preview": "previews/trees/tide/tree_mangrove_a.png",
       "blend": "library.blend",
-      "tris": 35280,
-      "verts": 17860,
+      "tris": 35200,
+      "verts": 17818,
       "size_m": {
-        "width_x": 3.914,
-        "depth_y": 3.861,
-        "height_z": 4.418
+        "width_x": 3.744,
+        "depth_y": 3.988,
+        "height_z": 4.408
       },
       "materials": [
         "PG_Bark",
@@ -9770,9 +10109,9 @@
       "tris": 13852,
       "verts": 7220,
       "size_m": {
-        "width_x": 2.704,
-        "depth_y": 2.077,
-        "height_z": 3.16
+        "width_x": 2.95,
+        "depth_y": 2.149,
+        "height_z": 2.943
       },
       "materials": [
         "PG_Bark",
@@ -9808,9 +10147,9 @@
       "tris": 29980,
       "verts": 15751,
       "size_m": {
-        "width_x": 4.031,
-        "depth_y": 3.885,
-        "height_z": 5.193
+        "width_x": 3.962,
+        "depth_y": 3.707,
+        "height_z": 5.114
       },
       "materials": [
         "PG_Bark",
@@ -9848,9 +10187,9 @@
       "tris": 31436,
       "verts": 16529,
       "size_m": {
-        "width_x": 4.333,
-        "depth_y": 3.535,
-        "height_z": 4.421
+        "width_x": 3.831,
+        "depth_y": 4.772,
+        "height_z": 4.133
       },
       "materials": [
         "PG_Bark",
@@ -9885,9 +10224,9 @@
       "tris": 14576,
       "verts": 7378,
       "size_m": {
-        "width_x": 4.393,
-        "depth_y": 5.021,
-        "height_z": 4.951
+        "width_x": 3.071,
+        "depth_y": 5.351,
+        "height_z": 4.852
       },
       "materials": [
         "PG_Bark",
@@ -9922,9 +10261,9 @@
       "tris": 18712,
       "verts": 9530,
       "size_m": {
-        "width_x": 2.724,
-        "depth_y": 4.191,
-        "height_z": 5.958
+        "width_x": 3.026,
+        "depth_y": 3.994,
+        "height_z": 5.873
       },
       "materials": [
         "PG_Bark",
@@ -9959,9 +10298,9 @@
       "tris": 14664,
       "verts": 7416,
       "size_m": {
-        "width_x": 2.541,
-        "depth_y": 5.332,
-        "height_z": 5.51
+        "width_x": 3.01,
+        "depth_y": 3.797,
+        "height_z": 6.184
       },
       "materials": [
         "PG_Bark",

@@ -27,6 +27,7 @@ b466f5af-e6d7-5a8c-a08c-7526c08b8412:cliffs/walls:cliffs-walls
 9282a484-4476-5ce2-bfab-b18504541150:crystals/ember:crystals-ember
 bcbef83f-1c40-5d42-9352-fcd3b04fc0dc:crystals/gloam:crystals-gloam
 455589fb-807b-532b-8475-8705aaabffb4:crystals/storm:crystals-storm
+013d192b-2d37-56a0-99fd-c5401c982dcd:effects:effects
 64239787-8539-5c65-bbc4-fabd16168471:foliage:foliage
 a6a82746-69b2-5668-9dc0-cd3877076db6:foliage/bushes:foliage-bushes
 6e56a3d1-0851-5c98-a51f-ac855dea21f6:foliage/ember:foliage-ember

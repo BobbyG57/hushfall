@@ -1,0 +1,13 @@
+{
+  "name": "fx_tidal_wave_a",
+  "kind": "FX",
+  "preset": "Tidal Wave",
+  "seed": 3,
+  "overrides": {},
+  "category": "effects",
+  "tags": [
+    "effect",
+    "tidalwave",
+    "tide"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "fx_fire_breath_a",
+  "kind": "FX",
+  "preset": "Fire Breath",
+  "seed": 3,
+  "overrides": {},
+  "category": "effects",
+  "tags": [
+    "effect",
+    "firebreath",
+    "ember"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "fx_vine_snare_a",
+  "kind": "FX",
+  "preset": "Vine Snare",
+  "seed": 3,
+  "overrides": {},
+  "category": "effects",
+  "tags": [
+    "effect",
+    "vinesnare",
+    "verdant"
+  ]
+}

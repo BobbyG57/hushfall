@@ -1,0 +1,13 @@
+{
+  "name": "fx_shadow_swarm_a",
+  "kind": "FX",
+  "preset": "Shadow Swarm",
+  "seed": 3,
+  "overrides": {},
+  "category": "effects",
+  "tags": [
+    "effect",
+    "shadowstrike",
+    "gloam"
+  ]
+}

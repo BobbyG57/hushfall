@@ -1,0 +1,13 @@
+{
+  "name": "fx_bubble_spit_a",
+  "kind": "FX",
+  "preset": "Bubble Spit",
+  "seed": 3,
+  "overrides": {},
+  "category": "effects",
+  "tags": [
+    "effect",
+    "projectile",
+    "tide"
+  ]
+}

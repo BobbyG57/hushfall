@@ -399,6 +399,12 @@ def main():
                 "PG_Foil": "cardboard builds: crumpled foil (gates, chimney caps, rails, cart lining), flat shaded",
                 "PG_Lava": "glowing resin lava (glow in COLOR_1): pools, crusts, under bridges and basalt",
                 "PG_Water": "glossy resin water (hot springs)",
+                "PG_FXFelt": "effects: teased wool and felt bodies (flames, vines, clouds, spikes)",
+                "PG_FXThread": "effects: yarn and thread (bolts, wave strands, dome web)",
+                "PG_FXGlow": "effects: hot cores and glowing eyes",
+                "PG_FXBead": "effects: clear resin beads and bubbles",
+                "PG_FXDebris": "effects: loose paper and felt confetti (flat shaded)",
+                "PG_FXGround": "effects: soil mounds and scorch marks",
             },
             "cliffs": "origin at the centre of the flat back plane at ground level; the face looks "
                       "toward +Z in the GLB (-Y in Blender). Stand pieces at multiples of their "
@@ -414,6 +420,10 @@ def main():
                       "-Y in Blender (+Z in the GLB); stilts reach below 0 into water. Jetties start at the "
                       "origin (shore end) and run toward +Y with the deck at deck_height. Boats float with "
                       "the waterline at z = 0, bow toward +X",
+            "effects": "one mesh per Bond Art effect. Streams and projectiles start at the origin and travel toward "
+                       "+X; ground effects are centred on the origin. COLOR_1 = glow mask; COLOR_2 (FX) = R 1 on loose "
+                       "bits (confetti, clods, sparks, beads, bats), G 0..1 along the effect or up from the ground "
+                       "(grow, scroll, dissolve), B random per piece",
             "foliage": "ground plants sit on z = 0 at their centre; lily pads float on z = 0; hanging clusters hang from their "
                        "origin (the attachment point) downward. Bushes and tufts use PG_Leaves, moss "
                        "PG_Moss, cords PG_Vine, like the trees and cliffs",

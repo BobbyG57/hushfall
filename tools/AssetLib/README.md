@@ -241,6 +241,39 @@ Pieces land in a `StairRun_<curve>` collection.
 - Foliage: Frost Grass, Frost Moss, Storm Bush and Storm Rope Vines.
 - Crystals: Storm Crystal.
 
+## Effects (Bond Arts)
+
+Effect meshes for the Kith Bond Arts and projectiles, made like stop-motion effects: teased wool, felt,
+twisted yarn, cut-paper confetti and clear resin beads (generator kind `FX`, recipes in
+`recipes/effects/`). Each effect is one mesh for the engine to animate.
+
+| Preset | Art | What |
+|---|---|---|
+| Vine Snare | vinesnare | thick felt vines curling into spirals out of a soil mound, glowing tips, clods and leaves thrown up |
+| Fire Breath | firebreath | cone of teased-wool flame tongues, yellow to red to smoke, curling tips, scorch mark, sparks |
+| Cinder Ember | meteor | spiky wool fireball with swept flame tufts, smoke wisps and a paper confetti trail |
+| Chain Bolt | chainbolt | jagged bolt of two twisted yarn plies with branches, a fuzz burst and confetti |
+| Tidal Wave, Rolling Wave | tidalwave | a curling (or rolling) wave of yarn strands, foam, resin spray |
+| Pearl Aegis | aegis | a dome of wandering threads with resin beads and a sand ring |
+| Bubble Spit | tide projectiles | resin bubbles and felt puffs along a stream |
+| Dread Ring | dread | ring of felt spikes raking outward with glowing red eyes inside |
+| Shadow Swarm | shadowstrike | wool cloud with felt bats flying out, sparkles |
+
+What the engine gets:
+- **Glow:** `COLOR_1` is the glow mask.
+- **FX data:** `COLOR_2` carries three channels.
+  - R is 1 on loose bits (confetti, clods, sparks, beads, bats), for scattering them as particles.
+  - G runs 0 to 1 along the effect, or up from the ground. Use it for growing in, scrolling and
+    dissolving.
+  - B is a random value per piece, for flicker.
+- **Directions:** streams and projectiles start at the origin and travel toward +X. Ground effects are
+  centred on the origin.
+
+Slots: `PG_FXFelt`, `PG_FXThread`, `PG_FXGlow`, `PG_FXBead`, `PG_FXDebris` (flat shaded) and
+`PG_FXGround`. 4k to 16k tris each.
+
+Not built yet from the refs: the skeleton army (characters, not effect geometry).
+
 ## Emberridge set (the volcano)
 
 ![Emberridge test](docs/emberridge_test.png)
