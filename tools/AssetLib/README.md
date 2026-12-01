@@ -9,6 +9,13 @@ overrides), so the library can be rebuilt exactly at any time.
 
 Browse everything: open `gallery.html`.
 
+`glb/`, `previews/` and `library.blend` are build outputs and are not in git (they are large and change
+on every rebuild). After a fresh clone, run the build once to make them:
+
+```bash
+/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --python build_library.py
+```
+
 ## Form rules (what each material looks like as geometry)
 
 Everything in Vael is a handmade miniature, so the shape has to say what it is made of. Textures

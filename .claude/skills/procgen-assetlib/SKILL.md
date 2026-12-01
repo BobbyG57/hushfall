@@ -26,6 +26,9 @@ Vael is a handmade miniature; geometry must show the material (textures are a se
 
 ## Find an asset
 
+`glb/`, `previews/` and `library.blend` are local build outputs, not tracked in git. If they are missing
+(a fresh clone), run the headless build below with no `--only` before using them.
+
 Read `catalog.json`. Each entry in `assets` has:
 `name, kind (TREE|ROCK|CLIFF|FOLIAGE|RUG|MUSHROOM|CRYSTAL|GEODE|BUILD|FX), category, tags, preset, seed, overrides, recipe, glb, preview, blend,
 tris, verts, size_m {width_x, depth_y, height_z} (Blender Z-up metres), materials, sockets`.
