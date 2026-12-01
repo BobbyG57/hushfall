@@ -44,6 +44,7 @@ export const rival = {
       if (r.motes) { s.motes += r.motes; got.push(`+${r.motes} Motes`); }
       if (r.sigils) { s.sigils += r.sigils; got.push(`+${r.sigils} Skill Sigil`); }
       if (r.threads) { s.threads += r.threads; got.push(`+${r.threads} Bond Threads`); }
+      if (r.hearth) { s.eggs.items.hearth = (s.eggs.items.hearth || 0) + r.hearth; got.push(`+${r.hearth} Hearth Stones`); }
       if (got.length) G.ui.toast(got.join('  '), 'gold', 4);
       if (!e.gone) { fx.burst(e.top(), EL.gloam.color, 24, { speed: 5 }); audio.sfx('dark', 0.6); e.remove(); }
       audio.sfx('level'); this.cur = null; G.game.save();

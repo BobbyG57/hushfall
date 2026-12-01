@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { G } from './state.js';
 import { fx } from './fx.js';
 import { audio } from './audio.js';
-import { KITH, ARTS, EL, isEvolved, kithName, kithXpNext, MAX_KITH_LEVEL } from './data.js';
+import { KITH, ARTS, EL, isEvolved, kithName, kithXpNext, MAX_KITH_LEVEL, WILD_KITH } from './data.js';
 import { makeKithModel, animate } from './models.js';
 import { rand, damp, angLerp, dist2, TAU } from './util.js';
 import { after, shoot, aoeEnemies, nearestEnemy } from './combat.js';
@@ -32,18 +32,20 @@ export function swapKith(dir) {
   G.save.active = (G.save.active + dir + p.length) % p.length; G.player.swapCd = 0.4; summonActive();
 }
 export function gainKithXp(n) {
-  const list = partyList(), act = activeKith();
-  for (const k of list) {
-    if (k.level >= MAX_KITH_LEVEL) continue;
-    k.xp += n * (k === act ? 1 : 0.6);
-    while (k.level < MAX_KITH_LEVEL && k.xp >= kithXpNext(k.level)) {
-      k.xp -= kithXpNext(k.level); const before = kithName(k); k.level++;
-      const sp = KITH[k.species];
-      if (sp.evo && k.level === sp.evo) {
-        G.ui.toast(`${before} evolved into ${sp.evoName}!`, 'gold', 4); audio.sfx('bound');
-        if (k === act) { summonActive(true); fx.column(G.comp.pos, EL[sp.el].color, 6, 50); }
-      } else G.ui.toast(`${kithName(k)} grew to Lv ${k.level}`, '', 1.6);
-    }
+  const act = activeKith();
+  for (const k of partyList()) giveKithXp(k, n * (k === act ? 1 : 0.6));
+}
+// experience for one Kith, in or out of the party (also used when an egg hatches a Kith you already have)
+export function giveKithXp(k, n) {
+  if (k.level >= MAX_KITH_LEVEL) return;
+  k.xp += n;
+  while (k.level < MAX_KITH_LEVEL && k.xp >= kithXpNext(k.level)) {
+    k.xp -= kithXpNext(k.level); const before = kithName(k); k.level++;
+    const sp = KITH[k.species];
+    if (sp.evo && k.level === sp.evo) {
+      G.ui.toast(`${before} evolved into ${sp.evoName}!`, 'gold', 4); audio.sfx('bound');
+      if (k === activeKith() && G.comp) { summonActive(true); fx.column(G.comp.pos, EL[sp.el].color, 6, 50); }
+    } else G.ui.toast(`${kithName(k)} grew to Lv ${k.level}`, '', 1.6);
   }
 }
 
@@ -174,6 +176,7 @@ export function castArt() {
 
 // ---------------------------------------------------------------- Bond Rite
 export function tryBind() {
+  if (!WILD_KITH) return false;   // switched off: Kith come from eggs (eggs.js)
   const p = G.player; let best = null, bd = 11, near = null;
   for (const e of G.enemies) { if (!e.wild || e.dead) continue; const d = dist2(e.pos, p.pos); if (d < 11) near = near || e; if (d < bd && e.bindable) { bd = d; best = e; } }
   if (G.lock && G.lock.bindable && dist2(G.lock.pos, p.pos) < 13) best = G.lock;

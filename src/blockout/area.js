@@ -12,7 +12,7 @@ import { audio } from '../audio.js';
 import { spawnEnemy, spawnWild } from '../enemies.js';
 import { makeNpcModel, animate } from '../models.js';
 import { CS, K, WALKABLE, build, cellAt, heightAt as gridHeight } from './grid.js';
-import { makePen, openPen, penLabel, restockMarket } from '../eggs.js';
+import { makePen, openPen, penLabel, restockMarket, refillForage, addNest, addForage } from '../eggs.js';
 
 const INTERIOR = { g1: 0x6c6a7c, g2: 0x78768a, rock: 0x4c495e, fog: 0x0e0c16, sun: 0xfff0dc, amb: 0.8, grass: 0x5a5a6a, el: 'none', mood: 'shrine' };
 const ROAD = { meadow: 0xcaa874, ember: 0x6e5046, tide: 0xe2d8b6, storm: 0xa6acb6, gloam: 0x5e5278, interior: 0x8e887c };
@@ -280,7 +280,7 @@ export function makeArea(m, st, ctl) {
       label('Waystone' + (o.name ? ': ' + o.name : ''), o.x, o.h + 6, o.z, { near: 14, far: 20 });
       interact(o.x, o.h, o.z, 3.3, 'Rest at Waystone', () => {
         const p = G.player; st['rest_' + o.id] = 1; A.checkpoint = { x: o.x + 2.6, z: o.z + 2.6 }; p.fullRestore(); G.artCd = {};
-        restockMarket(); audio.sfx('heal'); fx.column(p.pos, 0x6ff0c8, 5, 40); G.ui.toast('Rested. You will wake here if you fall.', 'gold');
+        restockMarket(); refillForage(); audio.sfx('heal'); fx.column(p.pos, 0x6ff0c8, 5, 40); G.ui.toast('Rested. You will wake here if you fall.', 'gold');
       });
     },
     camp(o) {
@@ -482,8 +482,12 @@ export function makeArea(m, st, ctl) {
       for (let i = 0; i < 10; i++) { const a = i / 10 * 6.28; mk(GEO.box, wood, 0.16, 0.9, 0.16, Math.cos(a) * 3, 0, Math.sin(a) * 3, c); const b = mk(GEO.box, wood, 1.9, 0.12, 0.1, Math.cos(a + 0.314) * 2.9, 0.6, Math.sin(a + 0.314) * 2.9, c, false); b.rotation.y = -(a + 0.314) + Math.PI / 2; }
       makePen('blockout', c, o.x, o.z, () => 0);
       label('Kith pen', o.x, o.h + 2.4, o.z, { color: '#ffe6a8', near: 12, far: 18 });
-      interact(o.x, o.h, o.z, 3.6, penLabel, () => openPen());
+      interact(o.x, o.h, o.z, 3.6, penLabel, () => openPen({ x: o.x, y: o.h, z: o.z }));
     },
+    // a Kith egg nest (eggs.js): its egg is from this spot's region unless the map says otherwise; found once per save
+    nest(o) { addNest(A, group, `bo:${m.id}:${o.id}`, o, A.biomeAt(o.x, o.z), o.x, o.h, o.z, m.name); },
+    // a food bush: its region's food, refilled when you rest
+    forage(o) { addForage(A, group, `bo:${m.id}:${o.id}`, o.from || A.biomeAt(o.x, o.z), o.x, o.h, o.z); },
     label(o) { label(o.text, o.x, o.h + (o.y || 2.5), o.z, { color: o.color }); },
   };
   A.sigFns = [];

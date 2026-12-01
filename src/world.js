@@ -4,8 +4,8 @@
 import * as THREE from 'three';
 import { G } from './state.js';
 import { clamp, lerp, smooth, noise, rng, rand, weighted } from './util.js';
-import { BIOME, PASS, WAYSTONES, SHRINES, CAMPS, KZONES, KTABLE, RIFTS, NPCS, EL, VEIL_REQ, EXTRA_ZONES, SPRINGS, VOLCANO } from './data.js';
-import { makePen, openPen, penLabel } from './eggs.js';
+import { BIOME, PASS, WAYSTONES, SHRINES, CAMPS, KZONES, KTABLE, RIFTS, NPCS, EL, VEIL_REQ, EXTRA_ZONES, SPRINGS, VOLCANO, WILD_KITH } from './data.js';
+import { makePen, openPen, penLabel, addNest, addForage, refreshViews, VAEL_NESTS, VAEL_FORAGE } from './eggs.js';
 import { makeNpcModel, animate } from './models.js';
 import { spawnEnemy, spawnWild } from './enemies.js';
 import { fx } from './fx.js';
@@ -410,7 +410,7 @@ class Region {
     const pen = at(-9, 19); for (let i = 0; i < 10; i++) { const a = i / 10 * 6.28; mesh(PG.box, lit(0x8a6a3a), 0.16, 0.9, 0.16, Math.cos(a) * 3, 0, Math.sin(a) * 3, pen); const b = mesh(PG.box, lit(0x8a6a3a), 1.9, 0.12, 0.1, Math.cos(a + 0.314) * 2.9, 0.6, Math.sin(a + 0.314) * 2.9, pen, false); b.rotation.y = -(a + 0.314) + Math.PI / 2; }
     // the pen keeps Kith eggs until they hatch (eggs.js): nests in the straw, and the eggs you settled
     makePen('village', pen, -9, 19, (x, z) => heightAt(x, z) - pen.position.y);
-    this.interactables.push({ pos: new THREE.Vector3(-9, pen.position.y, 19), r: 3.6, label: penLabel, use: () => openPen() });
+    this.interactables.push({ pos: new THREE.Vector3(-9, pen.position.y, 19), r: 3.6, label: penLabel, use: () => openPen(pen.position) });
     const well = at(-16, 12); mesh(PG.cyl, lit(0x8b9088), 2.6, 1, 2.6, 0, 0, 0, well); mesh(PG.cyl, new THREE.MeshBasicMaterial({ color: 0x08060f }), 1.9, 0.1, 1.9, 0, 0.98, 0, well, false);
     for (const sx of [-1, 1]) mesh(PG.cyl, lit(0x6b4a2b), 0.2, 2.6, 0.2, sx * 1.1, 0.9, 0, well); mesh(PG.cone, lit(0x5a3f78), 3.2, 1.2, 3.2, 0, 3.4, 0, well); addCircle(-16, 12, 1.5);
     this.interactables.push({ pos: new THREE.Vector3(-16, well.position.y, 12), r: 3.4, label: () => (G.save.relics.cinders ? 'Descend into the Abyss' : 'Examine the well'), use: () => G.game.useWell() });
@@ -461,7 +461,7 @@ class Region {
       mesh(PG.box, lit(0x7a4a2a), 1.3, 0.7, 0.9, 0, 0, 0, ch); mesh(PG.box, lit(0xffd24a), 1.36, 0.12, 0.96, 0, 0.3, 0, ch, false);
       const lid = new THREE.Group(); lid.position.set(0, 0.7, -0.45); ch.add(lid); mesh(PG.box, lit(0x8a5a34), 1.3, 0.3, 0.9, 0, 0, 0.45, lid);
       addCircle(cx, cz, 0.8);
-      const chest = { id, lid, opened: false, reward: { motes: 40 + c.lvl * 12, threads: i % 3 === 0 ? 3 : 0, sigil: i % 5 === 2 ? 1 : 0 } };
+      const chest = { id, lid, opened: false, reward: { motes: 40 + c.lvl * 12, sigil: i % 5 === 2 ? 1 : 0, ...(WILD_KITH ? { threads: i % 3 === 0 ? 3 : 0 } : { hearth: i % 4 === 1 ? 1 : 0 }) } };
       this.chests.push(chest);
       this.interactables.push({ pos: new THREE.Vector3(cx, cy, cz), r: 2.6, label: 'Open chest', cond: () => !G.save.chests[id], use: () => { G.game.openChest(chest); } });
     });
@@ -469,9 +469,12 @@ class Region {
       if (!this.mine(kz.x, kz.z)) continue;
       const y = heightAt(kz.x, kz.z), grp = new THREE.Group(); grp.position.set(kz.x, y, kz.z); g.add(grp);
       for (let k = 0; k < 7; k++) { const a = k / 7 * 6.28; mesh(PG.rock, lit(0xcfd6d8), 0.9, 1.4 + (k % 3) * 0.5, 0.9, Math.cos(a) * 11, 0, Math.sin(a) * 11, grp); }
-      this.zones.push({ kind: 'kith', x: kz.x, z: kz.z, r: 9, biome: this.id, spawned: false, alive: [], respawnAt: 0 });
+      if (WILD_KITH) this.zones.push({ kind: 'kith', x: kz.x, z: kz.z, r: 9, biome: this.id, spawned: false, alive: [], respawnAt: 0 });
     }
-    for (const ez of EXTRA_ZONES) if (this.mine(ez.x, ez.z)) this.zones.push({ ...ez, biome: this.id, spawned: false, alive: [], respawnAt: 0 });
+    for (const ez of EXTRA_ZONES) if (this.mine(ez.x, ez.z) && (WILD_KITH || ez.kind !== 'kith')) this.zones.push({ ...ez, biome: this.id, spawned: false, alive: [], respawnAt: 0 });
+    // Kith egg nests (one per grove, plus the story's warm nests) and food bushes (eggs.js)
+    for (const n of VAEL_NESTS) if (this.mine(n.x, n.z)) addNest(this, g, n.id, n, this.id, n.x, heightAt(n.x, n.z), n.z);
+    for (const f of VAEL_FORAGE) if (this.mine(f.x, f.z)) addForage(this, g, f.id, this.id, f.x, heightAt(f.x, f.z), f.z);
     if (this.mine(SPRINGS.x, SPRINGS.z)) { // the Emberridge hot springs: three steaming pools in a ring of pale rocks
       const y = heightAt(SPRINGS.x, SPRINGS.z), grp = new THREE.Group(); grp.position.set(SPRINGS.x, y, SPRINGS.z); g.add(grp);
       const pool = new THREE.CylinderGeometry(1, 1, 0.2, 18), water = new THREE.MeshLambertMaterial({ color: 0x5fd0d8, emissive: 0x1f6a70, transparent: true, opacity: 0.88 }), rim = lit(0x8a7a6a);
@@ -546,6 +549,7 @@ class Region {
     const target = {}; for (const b of REGION_NAMES) target[b] = s.shrines[HUSH_SHRINE[b]] ? 0 : HUSH_MAX[b];
     if (!this.hush || this.hushSave !== s) { this.hush = target; this.hushSave = s; this.hushTarget = null; this.applyHush(); } else this.hushTarget = target;
     audio.setSong(Object.keys(s.shrines).length);
+    refreshViews();   // nests that open with the chapter, picked bushes, the pen
   }
   resetZones() { for (const z of this.zones) { z.spawned = false; z.alive = []; } }
   respawnAll() { for (const z of this.zones) { for (const e of z.alive) if (!e.dead) e.remove(); z.alive = []; z.spawned = false; z.respawnAt = 0; } }

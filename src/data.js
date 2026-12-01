@@ -153,6 +153,10 @@ export const KZONES = [
   { x: 169, z: -44 }, { x: 245, z: 70 }, { x: 62, z: 192 }, { x: -38, z: 248 },
   { x: -62, z: -192 }, { x: 38, z: -248 }, { x: -188, z: 62 }, { x: -252, z: -38 },
 ];
+// Kith come from eggs (eggs.js): found in nests, left by defeated foes, sold by Pip, hatched in Oona's
+// pen. Wild Kith and the Bond Rite are switched off, not removed: the ring-timing rite may come back
+// somewhere else. KTABLE is still each region's Kith, now the table its eggs hatch from.
+export const WILD_KITH = false;
 export const KTABLE = {
   meadow: [['mossling', 50], ['voltkit', 22], ['thornback', 20], ['bloomstag', 8]],
   ember: [['cinderpup', 48], ['magmole', 34], ['thornback', 8], ['pyrewing', 10]],
@@ -234,7 +238,7 @@ export const TALK = {
   elder1: [
     ['Elder Maren', 'There. You hear nothing, I know. But it does. Kith hear the song that you cannot.'],
     ['Elder Maren', 'Your blade takes on the element of the Kith beside you. Ember burns Verdant, Verdant grounds Storm, Storm shocks Tide, and Tide douses Ember.'],
-    ['Elder Maren', 'Wild Kith roam the meadow. Weaken one, then offer it a Bond Thread, and it may choose to join you. Pip sells the threads.'],
+    ['Elder Maren', 'And Kith are hatching again. Eggs turn up in quiet nests, and the Hush drops them when it loses a fight. Bring them to Oona\'s pen and keep them warm.'],
     ['Elder Maren', 'The Shrine of Roots lies northwest, past the old stones. Its keeper is Ghorn. He tended this very Tree, once. Be gentle with him, if you can.'],
     ['Elder Maren', 'Before you go, find Brannoc at his forge and Oona in her grove. They can teach you what I cannot.'],
     ['Elder Maren', 'Rest at Waystones when you are weary. Go well, Wren.'],
@@ -410,7 +414,7 @@ export const TRAIN_TALK = {
   shield: [['Brannoc', 'That one carries a shield. Light strikes just bounce off it. Hold a heavy strike and drive it straight through.']],
   dodge: [['Brannoc', 'Now me. I swing, you dodge. Through the blow, not away from it. Three times.']],
   husk: [['Brannoc', 'Not bad. Not bad at all. Now...'], ['', 'A low moan drifts in from the edge of the village. Something grey is shambling between the huts.'], ['Brannoc', 'A Husk. The Hush is creeping closer. Let your Kith help you with this one: that is what they are for.']],
-  yardDone: [['Brannoc', 'There. You will do.'], ['Brannoc', 'Here, a few Motes for your first hone. Spend them on that blade, not on Pip\'s threads.']],
+  yardDone: [['Brannoc', 'There. You will do.'], ['Brannoc', 'Here, a few Motes for your first hone. Spend them on that blade, not on Pip\'s snacks.']],
   groveStart: [['Keeper Oona', 'This little one has been napping in my grove all week. Let us see if it will walk with you.'], ['Keeper Oona', 'Tire it out first. Gently! A Kith only hears a Bond Rite once it is below half its strength.']],
   groveBind: [['Keeper Oona', 'Now. Begin the Bond Rite, and match its song: press as each ring meets the circle.']],
   groveDone: [['Keeper Oona', 'There. Can you feel it? That is a bond.'], ['Keeper Oona', 'Look after each other, and you will both grow strong.']],
@@ -422,7 +426,7 @@ export const TRAIN_TALK = {
 export function objectiveFor(s) {
   const q = QUESTS[s.quest];
   if (s.quest === 1 && !s.tips.trialyard) return { text: 'Train with Brannoc in the practice yard by his forge, before you set out.', at: [-15, -5] };
-  if (s.quest === 1 && !s.tips.trialgrove) return { text: 'Learn the Bond Rite from Keeper Oona in her grove.', at: [-6, 15] };
+  if (WILD_KITH && s.quest === 1 && !s.tips.trialgrove) return { text: 'Learn the Bond Rite from Keeper Oona in her grove.', at: [-6, 15] };
   return q;
 }
 
@@ -456,7 +460,7 @@ export const RIVAL = [
       ['Sable', 'But I do not want to forget them. I think I just wanted it to stop hurting.'],
       ['Sable', 'Go. Wake him. If anyone can, it is you. Here: you will need these more than I will.'],
       ['', 'Sable steps back into the dusk with Wisp on one shoulder. For the first time, Sable is smiling.']],
-    reward: { threads: 5 } },
+    reward: WILD_KITH ? { threads: 5 } : { hearth: 2 } },
 ];
 
 // What the villagers say, chapter by chapter (indexed like G.save.quest). `first` is said once per
@@ -481,7 +485,7 @@ export const CHAT = {
   ],
   smith: [
     null,
-    ch([bran('Maren\'s foundling. Wren, is it? That blade of yours is thirsty.'), bran('Light strikes chain together. Hold a heavy strike to drive the point home: it breaks a guard. And dodge through a blow, never back away from it.'), ['Brannoc', 'And there is a stray Cinderpup that keeps falling asleep in my coal. If you want a fire Kith, it is yours. If it will have you.', 'nopup'], bran('Bring me Motes and I will put an edge on that blade you can hear.')]),
+    ch([bran('Maren\'s foundling. Wren, is it? That blade of yours is thirsty.'), bran('Light strikes chain together. Hold a heavy strike to drive the point home: it breaks a guard. And dodge through a blow, never back away from it.'), bran('Bring me Motes and I will put an edge on that blade you can hear.')]),
     ch([bran('Emberridge. Of course it is Emberridge next.'), bran('I was keeper of the Shrine of Cinders, once. Kiln was my Kith. Best forge partner a smith ever had.'), bran('When the Hush came, I ran. Kiln stayed, and waited at the forge for me. I hear it is something else now.'), bran('The beasts up there hit too hard to trade blows with. Tap your guard just as a blow lands and you will turn it aside. Then make them pay.'), ['Brannoc', 'And tide douses ember. Bring your water Kith.', 'tide'], ['Brannoc', 'And tide douses ember. If you have no water Kith, ask Pip where to find one. He hears everything.', 'notide']]),
     ch([bran('You brought Kiln home. It remembered me, at the end. It remembered.'), bran('I will not forget that. Not ever.'), bran('Mirrormere next. The shield-bearers there block anything from the front. Hit them hard enough to break the guard, or get behind them.')]),
     ch([bran('Skarn. I sparred with him when we were young. He fights the way the wind changes: you only see it after.'), bran('If you have the Sigils, learn Flash Step. Dodge at the very last instant and the world slows down for you.'), bran('Some fighters parry and punish. Some dance. Some let their Kith carry the fight. Find out which one you are.')]),
@@ -490,19 +494,19 @@ export const CHAT = {
   ],
   merchant: [
     null,
-    ch([pip('Threads for binding, friend! Spun fresh this morning. Mostly fresh.'), pip('A Bond Thread is how you ask a Kith to stay. Tire it out first, mind. Nobody listens to an offer while they are winning.')]),
-    ch([pip('Emberridge, is it? Hot, rocky, everything on fire. Terrible for business. Take extra Threads.'), pip('Word is the big brutes up there swing slow and hit like falling houses. Old Brannoc could tell you more, if he felt like talking. He never does.'), pip('And a tip, free of charge: there are hot springs a short walk south of the Emberridge Gate Waystone. Puddlefins and Shellgars soak in them. Water Kith, friend. Tide douses ember.')]),
-    ch([pip('Mirrormere! I used to sell there. Turns out nobody buys from a merchant with no reflection.'), pip('Storm Kith crackle across water like nobody\'s business. Voltkits run all over the meadow, if you can catch one.')]),
-    ch([pip('Stormreach. Hold on to your hat. Hold on to my Threads, too: no refunds.'), pip('The wind spirits up there blink right past you. Keep your eyes on them or lose them. Meadow folk swear by roots against wind.')]),
-    ch([pip('Gloamwood? Nobody comes back from Gloamwood with Threads left. Which is to say: buy lots.'), pip('Some say there is a black fox in there that is not a Kith at all, but a memory. Some say a lot of things. I say: buy Threads.')]),
-    ch([pip('Business is booming! Everyone wants Threads now the Kith are singing. The rarest ones live deepest, mind.')]),
+    ch([pip('Eggs, friend! Kith eggs, from every road I can still walk. Mostly fresh.'), pip('An egg wants walking, feeding and a warm nest. Oona has the nest. I have the snacks.')]),
+    ch([pip('Emberridge, is it? Hot, rocky, everything on fire. Terrible for business. Take extra snacks.'), pip('Word is the big brutes up there swing slow and hit like falling houses. Old Brannoc could tell you more, if he felt like talking. He never does.'), pip('And a tip, free of charge: there are hot springs a short walk south of the Emberridge Gate Waystone. Water Kith nest in the steam, and their eggs come out warm. Tide douses ember, friend.')]),
+    ch([pip('Mirrormere! I used to sell there. Turns out nobody buys from a merchant with no reflection.'), pip('Storm Kith crackle across water like nobody\'s business. They say a Voltkit has nested in the grove south of the village. Warm eggs, too.')]),
+    ch([pip('Stormreach. Hold on to your hat. Hold on to my eggs, too: no refunds.'), pip('The wind spirits up there blink right past you. Keep your eyes on them or lose them. Meadow folk swear by roots against wind.')]),
+    ch([pip('Gloamwood? Nobody comes back from Gloamwood with snacks left. Which is to say: buy lots.'), pip('Some say there is a black fox in there that is not a Kith at all, but a memory. Some say a lot of things. I say: buy eggs.')]),
+    ch([pip('Business is booming! Everyone wants eggs now the Kith are singing. The rarest ones nest deepest, mind.')]),
   ],
   keeper: [
     null,
-    ch([oona('Your Kith are welcome in my grove. Any you bond with but cannot carry will wait here, safe.'), oona('A wild Kith will only hear a Bond Rite once it is tired, below half its strength. The weaker it is, the easier the song is to match. Mind your timing on the ring.'), ['Keeper Oona', 'And Ghorn\'s roots fear fire, little one. Your Cinderpup will know what to do.', 'pup'], ['Keeper Oona', 'And Ghorn\'s roots fear fire, little one. If none of your Kith can burn, look by Brannoc\'s forge: a stray Cinderpup has been napping in his coal.', 'nopup']]),
+    ch([oona('Your Kith are welcome in my grove. Any that hatch but cannot walk with you will wait here, safe.'), oona('Bring me every egg you find. Each one wants something before it hatches: a long walk, a little food from its home, sometimes more. I will tell you what.'), ['Keeper Oona', 'And Ghorn\'s roots fear fire, little one. Your Cinderpup will know what to do.', 'pup'], ['Keeper Oona', 'And Ghorn\'s roots fear fire, little one. If none of your Kith can burn, ask Brannoc about the egg in his coal.', 'nopup']]),
     ch([oona('Three may walk with you now. Choose them like a song: one to hit hard, one to keep you standing, and one for whatever lies ahead.'), oona('Kith grow into new shapes when they are ready. Mosslings, Cinderpups, Puddlefins and Voltkits around level ten. Others take longer.')]),
-    ch([oona('Water is patient, but lightning is not. A storm Kith will serve you at the mere.')]),
-    ch([oona('Your meadow friends will have grown by now. Roots hold fast against the wind, and Skarn\'s storms will break on them.')]),
+    ch([oona('Water is patient, but lightning is not. A storm Kith will serve you at the mere. Pip says a Voltkit has nested in the grove south of the village.')]),
+    ch([oona('Your meadow friends will have grown by now. Roots hold fast against the wind, and Skarn\'s storms will break on them. A Thornback has nested in the grove north of the village, if you need one.')]),
     ch([oona('In Gloamwood nothing has a weakness, and nothing is safe. Take the three you trust most. That is all a bond really is.')]),
     ch([oona('The Kith are singing in every corner of Vael. Even the shy ones. Even the one in Gloamwood that only shows itself when it wants to.')]),
   ],
@@ -513,7 +517,7 @@ export const TIPS = {
   fight: 'Light attack chains into a four-hit combo. Hold Heavy to charge a thrust.',
   dodge: 'Dodge through attacks. Guard just before a blow lands to parry it.',
   lock: 'Lock on to a foe to circle it. Your blade shares your Kith\'s element.',
-  kith: 'Wild Kith! Weaken it below half health, then begin a Bond Rite.',
+  kith: 'A Kith egg! Bring it to Oona\'s pen in Lanternrest to hatch it.',
   art: 'Your Kith\'s Bond Art is ready. Unleash it in battle.',
   way: 'Waystones heal you, refill Dewdrops, and let you travel between them.',
 };

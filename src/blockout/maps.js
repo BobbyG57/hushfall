@@ -57,7 +57,7 @@ export const MAPS = {
       p.obj('npc', 7, 15, { name: 'Brannoc', look: 'smith', lines: ['Dummies are for swinging at. Try one with a Kith beside you: the blade takes its colour, and so does whatever you hit.'] });
       p.obj('npc', 38, 17, { name: 'Pip', look: 'merchant', menu: 'market', lines: ['Rumour says the east road is on fire, the south road is under water, and the north road goes straight up. Lovely.', 'Eggs! Fresh Kith eggs, from every road I can still walk. I restock whenever you rest.'] });
       p.obj('npc', 8, 30, { name: 'Keeper Oona', look: 'keeper', menu: 'keeper', lines: ['A Kith is a friend first, child. But out there it is also a key. The roost will lend you one of each, while you learn the roads.', 'Bring me any eggs you find. The pen keeps them warm.'] });
-      p.obj('pen', 5, 30);
+      p.obj('pen', 5, 30); p.obj('forage', 10, 25, { id: 'f1' });
       p.obj('dummy', 9, 12); p.obj('dummy', 11, 15); p.obj('dummy', 9, 17); p.obj('dummy', 13, 16, { shield: true });
       p.obj('way', 33, 16); p.obj('well', 15, 23);
       p.obj('roost', 5, 34, { el: 'ember' }); p.obj('roost', 7, 34, { el: 'tide' }); p.obj('roost', 9, 34, { el: 'storm' }); p.obj('roost', 11, 34, { el: 'verdant' });
@@ -76,9 +76,9 @@ export const MAPS = {
         'Small buildings open in place. Walk through the door and the roof lifts away, so the camera never cuts and nothing loads.',
         'Bigger places (the kiln in Cinderwalk, every shrine, caves) are their own small interior maps behind a door.'] });
       p.obj(NOTE, 10, 32, { title: 'Kith eggs', lines: [
-        'Beaten monsters sometimes leave a Kith egg. The egg holds a Kith of the region it came from, with a little chance on top: elites and bosses lean toward rarer Kith, and bosses always leave one.',
-        'The shell tells you the region (its colours) and how rare the Kith is (plain, speckled or shimmering), but not which Kith it is.',
-        'Eggs ride in your satchel (six at most) until you bring them to this pen, which has twelve nests. Pip sells a few eggs too, and restocks when you rest. Hatching comes later.'] });
+        'Kith come from eggs. Every map has nests (some in the open, the rarer ones past a puzzle or up a ledge), beaten monsters sometimes leave one, and Pip sells a few.',
+        'The shell shows the region (its colours) and how rare the Kith is (plain, speckled, shimmering), not which Kith is inside. Carry up to six to this pen.',
+        'Each egg has a recipe: steps walked while it sits here, a little food from its home (bushes refill when you rest), and for shimmering eggs a Hearth Stone and its region\'s shrine restored. Warm eggs hatch at once. A Kith you already have gives its experience to yours instead.'] });
       p.obj(NOTE, 12, 29, { title: 'Kith roost (blockout tool)', lines: [
         'Element puzzles need the right Kith beside you. These four pedestals lend you one of each element, so every map can be tried from the start.',
         'In the real game this would be your party: chosen at a Waystone before you set out, which makes picking a party part of the puzzle.'] });
@@ -114,13 +114,15 @@ export const MAPS = {
         'Proposal: give every shrine one or two puzzle rooms between the fights, using the element its region taught. Here, roots that only burn for an Ember blade.'] });
       for (let k = 0; k < 8; k++) p.obj('post', 24 + Math.cos(k * PI / 4) * 4, 17 + Math.sin(k * PI / 4) * 4, { stone: true });
       p.obj('camp', 7, 17, { list: ['husk', 'husk', 'skitter', 'spitter'], lvl: 3 });
-      p.obj('wild', 8, 27, { table: [['mossling', 60], ['voltkit', 40]], n: 2, lvl: 3 });
+      p.obj('nest', 8, 27, { id: 'n1', tier: 1 }); p.obj('forage', 11, 30, { id: 'f1' });   // the grove's nest, in the open
+      p.obj('nest', 12, 5, { id: 'n2', tier: 2 });                                          // on the plateau, past the brambles
+      p.obj(NOTE, 12, 24, { title: 'Nests', lines: ['Kith hatch from eggs. The grove\'s nest sits in the open; a rarer one waits on the plateau, the short way past the brambles. Every map should have a nest you can see before you can reach it.'] });
       p.obj('shard', 35.5, 12.5, { label: 'Echo Shard: needs the double jump' });
       p.obj(NOTE, 31, 31, { title: 'The Old Stones', lines: [
         'Chapter 1\'s wild ground, between Lanternrest and the Shrine of Roots. One map, about a minute across.',
         'Three ideas live here: a landmark you see from the start (the stone ring), two ways to the same goal, and a reward you can see but cannot reach yet.'] });
       p.obj(NOTE, 18, 9, { title: 'Two ways up', lines: [
-        'The brambles hide the short way. Strike them with an Ember Kith beside you and they burn. That is the stray Cinderpup\'s job, and Oona\'s hint.',
+        'The brambles hide the short way. Strike them with an Ember Kith beside you and they burn. That is what Brannoc\'s warm Cinderpup egg is for, and Oona\'s hint.',
         'No Ember? The long way goes round past a Husk camp to the south ramp. Same goal: a fight instead of a key.'] });
       p.obj(NOTE, 33, 15, { title: 'Come back later', lines: ['A shard on a pillar three up. You can see it from the road but you cannot reach it until the Tidewalker Pearl in chapter 3. Every map should have one of these.'] });
       p.obj(NOTE, 14, 3, { title: 'One way down', lines: ['Drop off the east edge of the plateau and you are back on the road in a second. You cannot climb it, so it only works as a way home.'] });
@@ -158,17 +160,18 @@ export const MAPS = {
 
       p.obj('npc', 24, 10, { name: 'Tamsin, charcoal burner', look: { body: 0x5a4a3a, head: 0xd8b090, limb: 0x4a3a2a, accent: 0x2a2420, hood: 0x3a3028 }, lines: [
         'Road\'s on fire past the springs. Not real fire. Hush-fire. It does not burn wood, and wood does not stop it.',
-        'Only thing that ever put it out was water. The Puddlefins in the springs might lend a hand, if you ask nicely with a Bond Thread.'] });
+        'Only thing that ever put it out was water. Water Kith nest in the springs, and their eggs come out warm. Get one hatched at Oona\'s pen and bring it back.'] });
       p.obj('door', 28, 8, { to: 'kiln', spawn: 'fromEast', label: 'Enter the old kiln' });
       p.obj('chest', 43, 4, { label: 'Ledge chest', reward: 'an Echo Shard' });
-      p.obj('wild', 37, 22, { table: [['puddlefin', 70], ['shellgar', 30]], n: 2, lvl: 6 });
+      p.obj('nest', 37, 22, { id: 'n1', warm: true, table: [['puddlefin', 70], ['shellgar', 30]], from: 'tide' });   // the counter, warm
+      p.obj('forage', 40, 20, { id: 'f1' }); p.obj('nest', 40, 4, { id: 'n2', tier: 2 });                            // a rarer nest on the bramble ledge
       p.obj('camp', 42, 15, { list: ['brute'], lvl: 6 });
       p.obj('way', 52, 13, { name: 'Emberridge Gate' });
       p.obj(NOTE, 4, 12, { title: 'Cinderwalk', lines: [
         'A transition map: about thirty seconds of walking from the meadow to the mountain, with something to do on the way. Ground, trees and sky shift from meadow to ash as you go east.',
-        'It holds the first half of the chapter rhythm: arrive (Tamsin), learn (the first Brute, alone), prepare (Tide Kith at the springs). The real fights and the shrine come after the veil.'] });
+        'It holds the first half of the chapter rhythm: arrive (Tamsin), learn (the first Brute, alone), prepare (a warm Tide egg at the springs). The real fights and the shrine come after the veil.'] });
       p.obj(NOTE, 31, 9, { title: 'A door, not a hole', lines: ['The kiln is a building you enter. It loads as its own small map: three rooms with a crate, two braziers and a lever shortcut. A small dungeon with a real reward.'] });
-      p.obj(NOTE, 32, 18, { title: 'Prepare', lines: ['Tide beats Ember. The hot springs sit right before the only road on, so a player who needs a Tide Kith finds one here.'] });
+      p.obj(NOTE, 32, 18, { title: 'Prepare', lines: ['Tide beats Ember. A warm Tide egg waits in a nest at the springs, right before the only road on. Warm eggs hatch the moment they reach the pen, so the way on is: back to Lanternrest, hatch it, return.', 'If that trip feels like a chore, warm eggs could hatch on the spot instead.'] });
       p.obj(NOTE, 39, 12, { title: 'Learn', lines: ['The first Brute stands alone on the road. Its tip teaches parrying before Brutes come in packs.'] });
       p.obj(NOTE, 45, 12, { title: 'Hush-fire', lines: [
         'Hush-fire fills the narrows. Only a Tide blade puts it out: your Kith\'s element used on the world, not just on enemies.',
@@ -203,7 +206,7 @@ export const MAPS = {
       p.obj('block', 9, 29, { id: 'k1' }); p.obj('plate', 15, 26, { id: 'p1' });   // against the wall, so a crate pushed north always stops on it
       p.obj('brazier', 8, 14, { id: 'e1' }); p.obj('brazier', 17, 14, { id: 'e2' });
       p.obj('camp', 12, 17, { list: ['husk', 'husk', 'skitter'], lvl: 5 });
-      p.obj('chest', 3, 17, { label: 'Alcove chest', reward: '120 motes' });
+      p.obj('chest', 3, 17, { label: 'Alcove chest', reward: '120 motes' }); p.obj('nest', 2, 18, { id: 'n1', tier: 2 });   // behind the brambles
       p.obj('chest', 12.5, 3, { label: 'Kiln chest', reward: 'an Echo Shard' });
       p.obj('lever', 18, 5, { id: 'lever' });
       p.obj(NOTE, 7, 31, { title: 'Room 1: a crate', lines: ['Push the crate onto the plate. The plate only holds the gate while something sits on it, so standing on it yourself is not enough. If the crate gets stuck, step outside and come back.'] });
@@ -242,7 +245,8 @@ export const MAPS = {
       p.obj('lever', 13, 11, { id: 'lever' });
       p.obj('camp', 38, 22, { list: ['husk', 'husk', 'spitter'], lvl: 7 });
       p.obj('camp', 25, 7, { list: ['brute', 'skitter', 'skitter'], lvl: 8 });
-      p.obj('wild', 6, 31, { table: [['cinderpup', 55], ['magmole', 45]], n: 2, lvl: 7 });
+      p.obj('nest', 6, 31, { id: 'n1', tier: 1 }); p.obj('forage', 8, 35, { id: 'f1' });
+      p.obj('nest', 10, 4, { id: 'n2', tier: 3 });   // a shimmering egg at the top of the terraces
       p.obj('shard', 21.5, 11, { label: 'Echo Shard' }); p.obj('shard', 43, 27, { label: 'Echo Shard' });
       p.obj(NOTE, 4, 19, { title: 'Emberridge in three maps', lines: [
         'Each biome becomes three maps instead of one big region: Ashfoot (fights and exploring), The Flows (crossing the lava), the Crater (the shrine). A few minutes each, one idea each.',
@@ -279,6 +283,7 @@ export const MAPS = {
       p.obj('camp', 36, 24, { list: ['spitter', 'spitter', 'husk', 'husk'], lvl: 8 });
       p.obj('camp', 14, 5, { list: ['E:husk', 'skitter', 'skitter'], lvl: 9 });
       p.obj('way', 12, 26, { name: 'The Flows' });
+      p.obj('nest', 5, 11, { id: 'n1', tier: 2 }); p.obj('forage', 21, 30, { id: 'f1' });   // seen across the river, reached over the stones (or by cooling and walking round)
       p.obj(NOTE, 20, 24, { title: 'Two ways across', lines: [
         'The river is the whole map. Hop the stones in the west if you jump well, or walk straight over the middle by cooling the lava with a Tide blade, one stride at a time.',
         'Every region should let its counter element do something: Tide in Emberridge, Storm in Mirrormere, Verdant in Stormreach. Your counter Kith is a key as well as a weapon.'] });
@@ -345,16 +350,17 @@ export const MAPS = {
 
       p.obj('npc', 25, 21, { name: 'Fisher Ide', look: { body: 0x3a6a8a, head: 0xe0c0a0, limb: 0x2f5a74, accent: 0xffd24a, hood: 0x2a4a60 }, lines: [
         'Hit it hard, or get behind it! The shield thing on the boardwalk, I mean.',
-        'The drawbridge? Its winch crystal went dead with the Hush. Give it a jolt, if you have anything that crackles. Voltkits nest up by the stream.'] });
+        'The drawbridge? Its winch crystal went dead with the Hush. Give it a jolt, if you have anything that crackles. A Voltkit nested up by the stream; its egg is still warm.'] });
       p.obj('camp', 17.5, 27, { list: ['warder'], lvl: 11 });
       p.obj('conduit', 19.5, 31, { id: 'c1' });
       p.obj('block', 5, 26, { id: 'b1' }); p.obj('block', 7, 26, { id: 'b2' });
       p.obj('shard', 5, 33, { label: 'Echo Shard', via: 'two crates pushed into the water' });
-      p.obj('wild', 7, 6, { table: [['voltkit', 70], ['mossling', 30]], n: 2, lvl: 10 });
+      p.obj('nest', 7, 6, { id: 'n1', warm: true, sp: 'voltkit', from: 'storm' }); p.obj('forage', 15, 6, { id: 'f1' });   // the counter, warm
+      p.obj('nest', 14, 42, { id: 'n2', tier: 2, from: 'tide' });   // off the boardwalk, on the far side of the last island
       p.obj('way', 15, 49, { name: 'Mirrormere Shore' });
       p.obj(NOTE, 20, 4, { title: 'Reedmouth', lines: [
         'The south road turns to boardwalk. With the camera looking down, water makes great level design: the paths are drawn right on the surface.',
-        'Arrive, learn, prepare: the fisher\'s warning, the first Warder alone on a narrow walk, and Voltkits by the stream for the drawbridge.'] });
+        'Arrive, learn, prepare: the fisher\'s warning, the first Warder alone on a narrow walk, and a warm Voltkit egg by the stream for the drawbridge.'] });
       p.obj(NOTE, 8, 22, { title: 'Crates and water', lines: ['Push a crate into deep water and it becomes a stepping stone. Two crates make a path to the shard islet. If you get stuck, leave the map and come back: crates reset.'] });
       p.obj(NOTE, 20, 32, { title: 'The drawbridge', lines: ['A Storm jolt wakes the winch crystal and the bridge comes down. Storm beats Tide, so the shrine\'s counter is also the key that gets you there.'] });
       p.obj(NOTE, 20, 51, { title: 'Walking south', lines: ['This map runs toward the camera, so you see less of what is ahead. Maps that run south should stay narrow, or the camera could lean ahead in the direction you walk.'] });
@@ -384,13 +390,14 @@ export const MAPS = {
 
       p.obj('seed', 19, 34, { id: 's1' });
       p.obj('camp', 17, 24, { list: ['wraith'], lvl: 16 });
-      p.obj('wild', 28, 36, { table: [['mossling', 50], ['thornback', 50]], n: 2, lvl: 15 });
+      p.obj('nest', 28, 36, { id: 'n1', warm: true, sp: 'thornback', from: 'meadow' }); p.obj('forage', 34, 26, { id: 'f1' });   // the counter, warm
+      p.obj('nest', 36, 15, { id: 'n2', tier: 3 });   // a shimmering egg at the summit
       p.obj('way', 20, 12, { name: 'Stormreach Stair' });
       p.obj('shard', 2.5, 24.5, { label: 'Echo Shard: ride the updraft' });
       p.obj('chest', 35, 13, { label: 'Summit chest', reward: '300 motes' });
       p.obj(NOTE, 23, 50, { title: 'Windstair Foot', lines: [
         'The north road climbs. Each terrace is four up, too high for any jump, so the ramps set the route: east, west, east. Each turn shows you the next terrace above.',
-        'Arrive, learn, prepare: Verdant Kith graze on the first terrace, and the first Wraith waits alone on the second.'] });
+        'Arrive, learn, prepare: a warm Verdant egg waits on the first terrace, and the first Wraith waits alone on the second.'] });
       p.obj(NOTE, 22, 35, { title: 'Verdant vine', lines: ['Strike the seed pod with a Verdant blade and a vine climbs the cliff: a straight way up the middle instead of the long switchback west.'] });
       p.obj(NOTE, 7, 26, { title: 'Updraft', lines: ['A traversal toy for Stormreach: the wind throws you up to a ledge no jump reaches. Stormreach itself would build whole maps out of these.'] });
       p.spawn('fromHub', 19.5, 52, PI);
@@ -425,6 +432,7 @@ export const MAPS = {
       p.obj('camp', 46, 25, { list: ['wraith', 'husk', 'husk'], lvl: 21 });
       p.obj('camp', 34, 13, { list: ['E:husk', 'wraith'], lvl: 22 });
       p.obj('way', 20, 24, { name: 'Gloamwood Edge' });
+      p.obj('nest', 14, 28, { id: 'n1', tier: 2 }); p.obj('forage', 26, 22, { id: 'f1' });   // the nest waits past the fog
       p.obj(NOTE, 55, 14, { title: 'Duskhedge', lines: [
         'The last threshold. The meadow darkens into Gloamwood across one map, and the puzzles stop teaching: they ask for what you already know.',
         'A grey villager stands among the hedges: STORY.md\'s idea of Husks that remember, used here to hint at the puzzle.'] });

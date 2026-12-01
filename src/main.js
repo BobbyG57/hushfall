@@ -20,7 +20,7 @@ import { rival } from './rival.js';
 import { finale } from './finale.js';
 import { BLOCKOUT } from './blockout/flag.js';
 import { blockout } from './blockout/blockout.js';
-import { eggOnKill, restockMarket, refreshPens, rollEgg, EGG } from './eggs.js';
+import { eggOnKill, restockMarket, refreshPens, rollEgg, EGG, eggTick, refillForage, giftDue, giveGift, GIFTS, addItem } from './eggs.js';
 import { clamp, damp, lerp, smooth, angLerp, angDiff, rand, pick, weighted } from './util.js';
 
 // ---------------------------------------------------------------- renderer + scene
@@ -301,6 +301,9 @@ const game = {
     // Brannoc and Oona offer their training first while it is available (TRAINING in data.js)
     const trial = id === 'smith' ? ['forge', 'yard'].find((t) => trials.available(t)) : id === 'keeper' && trials.available('grove') ? 'grove' : null;
     if (trial && menu) { const shop = menu; menu = () => ui.trialMenu(trial, shop); }
+    // a story gift egg (GIFTS in eggs.js), handed over before the villager's usual menu
+    const gift = Object.keys(GIFTS).find((k) => GIFTS[k].npc === id && giftDue(k));
+    if (gift && menu) { const after = menu; menu = () => ui.say(GIFTS[gift].lines, () => { giveGift(gift); after(); }); }
     const first = c && c.first && c.first.filter((l) => !l[2] || LINE_COND[l[2]](s));
     if (first && first.length && !s.tips[heard]) { s.tips[heard] = 1; ui.say(first, () => { game.save(); if (menu) menu(); }); }
     else if (menu) menu();
@@ -312,7 +315,7 @@ const game = {
     ui.waystoneMenu(id);
   },
   rest(id) {
-    const p = G.player; G.save.respawn = id; clearEntities(); G.world.respawnAll(); p.fullRestore(); G.artCd = {}; restockMarket(); game.save();
+    const p = G.player; G.save.respawn = id; clearEntities(); G.world.respawnAll(); p.fullRestore(); G.artCd = {}; restockMarket(); refillForage(); game.save();
     audio.sfx('heal'); fx.column(p.pos, 0x6ff0c8, 5, 40); ui.toast('Rested. Your journey is saved.', 'gold');
   },
   // walking far enough into a pass loads the region on the other side (world.js)
@@ -325,7 +328,7 @@ const game = {
   openChest(ch) {
     const s = G.save, r = ch.reward; s.chests[ch.id] = 1; ch.opened = true; ch.lid.rotation.x = -1.9; audio.sfx('chest');
     const pos = ch.lid.parent.position; dropMotes(pos, r.motes, 0); fx.column(pos, 0xffd98a, 3, 30);
-    let msg = `Found ${r.motes} motes`; if (r.threads) { s.threads += r.threads; msg += `, ${r.threads} Bond Threads`; } if (r.sigil) { s.sigils += r.sigil; msg += ', a Skill Sigil'; }
+    let msg = `Found ${r.motes} motes`; if (r.threads) { s.threads += r.threads; msg += `, ${r.threads} Bond Threads`; } if (r.sigil) { s.sigils += r.sigil; msg += ', a Skill Sigil'; } if (r.hearth) { addItem('hearth', r.hearth); msg += ', a Hearth Stone'; }
     ui.toast(msg + '.', 'gold', 3.5); game.save();
   },
   takeShard(sh) {
@@ -402,8 +405,8 @@ const game = {
     transition(() => {
       game.returnPos = { x: p.pos.x, z: p.pos.z }; clearEntities(); G.world.resetZones();
       const A = buildShrine(def, { mode: 'rift', exitLabel: 'Leave the rift', onClear: (room, area) => {
-        const first = !s.rifts[id], m = (first ? 120 : 40) + lvl * (first ? 20 : 6); game.addMotes(m); if (first) { s.rifts[id] = true; s.sigils++; }
-        ui.toast(first ? `Hush Rift sealed. +${m} motes, +1 Skill Sigil` : `Rift quelled. +${m} motes`, 'gold', 4); area.addPortal(0, room.cz, 'Leave the rift', () => game.leaveArea()); game.save();
+        const first = !s.rifts[id], m = (first ? 120 : 40) + lvl * (first ? 20 : 6); game.addMotes(m); if (first) { s.rifts[id] = true; s.sigils++; addItem('hearth'); }
+        ui.toast(first ? `Hush Rift sealed. +${m} motes, +1 Skill Sigil, a Hearth Stone` : `Rift quelled. +${m} motes`, 'gold', 4); area.addPortal(0, room.cz, 'Leave the rift', () => game.leaveArea()); game.save();
       } });
       enterArea(A, A.start.x, A.start.z, Math.PI); ui.banner('Hush Rift', 'Three waves. Recommended level ' + lvl); game.setMood('shrine'); audio.sfx('portal');
     });
@@ -449,7 +452,7 @@ function frame(now) {
           p.update(pdt); if (G.comp) G.comp.update(pdt);
           for (const e of G.enemies) e.update(dt);
           for (let i = G.enemies.length - 1; i >= 0; i--) if (G.enemies[i].gone) G.enemies.splice(i, 1);
-          updateCombat(dt); G.area.update(dt, G.time); updateLock(raw); trials.update(); rival.update(); finale.update(dt);
+          updateCombat(dt); G.area.update(dt, G.time); updateLock(raw); trials.update(); rival.update(); finale.update(dt); eggTick(dt, G.time);
           for (const id in G.artCd) if (G.artCd[id] > 0) G.artCd[id] -= pdt;
           if (G.combatT > 0) { G.combatT -= raw; game.tip('fight'); if (G.comp && s.tips.fight && s.playtime > 30) game.tip('art'); }
           if (G.lastHitT > 0) { G.lastHitT -= raw; if (G.lastHitT <= 0) G.lastHit = null; }
@@ -496,6 +499,7 @@ window.dbg = {
   open: () => { for (const id of SHRINE_ORDER) { G.save.shrines[id] = true; G.save.relics[id] = true; } G.save.quest = 6; G.world.refresh(); G.player.recalc(); },
   kith: (sp, l = 5) => { K.addKith(sp, l); if (!G.comp) K.summonActive(); },
   map: (id, spawn) => blockout.go(id, spawn),   // blockout only: jump to a map
-  egg: (n = 1, from = 'meadow') => { const b = G.save.eggs.bag; for (let i = 0; i < n && b.length < EGG.carry; i++) b.push({ id: G.save.eggs.next++, ...rollEgg(from, 1), how: 'found', at: 0 }); },   // put eggs in the satchel
+  egg: (n = 1, from = 'meadow') => { const b = G.save.eggs.bag; for (let i = 0; i < n && b.length < EGG.carry; i++) b.push({ id: G.save.eggs.next++, ...rollEgg(from, 1), how: 'found', at: 0, fed: 0, set: false }); },   // put eggs in the satchel
+  food: (n = 10) => { for (const b in BIOME) G.save.eggs.food[b] = n; G.save.eggs.items.hearth = 3; }, walk: (n = 1000) => { G.save.eggs.walk += n; },   // egg helpers
 };
 requestAnimationFrame(frame);

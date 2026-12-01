@@ -1,7 +1,7 @@
 # Hushfall: Blade of the Kith
 
 An original 3D action-adventure that runs in your browser. Fast lock-on sword
-combat with dodges and parries, elemental creatures (Kith) you tame and fight
+combat with dodges and parries, elemental creatures (Kith) you hatch and fight
 beside, an open valley with five biomes, five shrines with bosses, and an
 endless Abyss for when the story is done.
 
@@ -46,7 +46,7 @@ explore. Add `?slot=name` to the address for a second save file.
 | Guard, tap to parry | LB | Q |
 | Kith Bond Art | RB | E |
 | Lock on (flick right stick to switch) | LT | Tab or C |
-| Bond Rite / Unison Burst | RT | R |
+| Unison Burst (later in the story) | RT | R |
 | Drink a Dewdrop | D-pad up | F |
 | Swap Kith | D-pad left / right | Z / X |
 | Menu / map | Menu / View | Esc or P / M |
@@ -65,12 +65,15 @@ in Blender; add `?art=none` to the address to see the original blocky hero.
 - Your blade takes on the element of the Kith beside you. Ember burns Verdant,
   Verdant grounds Storm, Storm shocks Tide, Tide douses Ember. Gloam cuts, and
   is cut by, everything.
-- To tame a wild Kith: get it below half health, then press RT and land the
-  ring timing. The weaker it is, the bigger the target. It costs a Bond Thread.
-- Beaten monsters sometimes leave a Kith egg (bosses always do), and Pip sells
-  a few. An egg holds a Kith of the region it came from. Carry eggs (six at
-  most) to Keeper Oona's pen in Lanternrest, where they wait to hatch. Hatching
-  is not built yet. The odds and prices are at the top of `src/eggs.js`.
+- New Kith hatch from eggs. Look for nests in the Kith groves and out-of-the-way
+  places; a beaten monster sometimes leaves one (bosses always do), and Pip
+  sells a few. Carry eggs (six at most) to Keeper Oona's pen in Lanternrest.
+  Each egg has its own recipe before it hatches: steps walked while it is in the
+  pen, a little food from its home region (from bushes, or Pip), and for
+  shimmering eggs a Hearth Stone and that region's shrine restored. Hatching a
+  Kith you already have gives your one experience instead. All the numbers are
+  at the top of `src/eggs.js`. (Wild Kith and the Bond Rite are switched off by
+  `WILD_KITH` in `src/data.js`.)
 - Dodging through an attack at the last instant, or tapping guard just before
   it lands, opens enemies up. Shielded Warders need a heavy attack or a flank.
 - Spend Skill Sigils (from levels, Echo Shards and Hush Rifts) in the menu to

@@ -6,7 +6,7 @@ import { G } from './state.js';
 import { input } from './input.js';
 import { audio } from './audio.js';
 import { fx } from './fx.js';
-import { TRAINING, TRAIN_TALK, KITH } from './data.js';
+import { TRAINING, TRAIN_TALK, KITH, WILD_KITH } from './data.js';
 import { spawnEnemy, spawnWild } from './enemies.js';
 import { rand } from './util.js';
 
@@ -78,7 +78,7 @@ function groveTick(c) {
 export const trials = {
   cur: null, hidden: null,
   // can this trial be offered right now?
-  available(id) { const s = G.save, t = TRAINING[id]; return !!s && !!t && s.quest >= t.from && !s.tips['trial' + id] && (id !== 'grove' || LESSON_KITH.some((sp) => !owns(sp))); },
+  available(id) { const s = G.save, t = TRAINING[id]; return !!s && !!t && s.quest >= t.from && !s.tips['trial' + id] && (id !== 'grove' || (WILD_KITH && LESSON_KITH.some((sp) => !owns(sp)))); },
   start(id) {
     if (this.cur) this.stop();
     this.cur = { id, t: TRAINING[id], i: -1, n: 0, ents: [] };

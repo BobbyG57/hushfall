@@ -3,12 +3,12 @@ import { G } from './state.js';
 import { input } from './input.js';
 import { audio } from './audio.js';
 import { fx } from './fx.js';
-import { MEMORIES, LULLABY, objectiveFor, EL, KITH, ARTS, SKILLS, RARITY, QUESTS, WAYSTONES, SHRINES, KTABLE, BIOME, VEIL_REQ, PASS, kithName, isEvolved, xpNext, kithXpNext, bladeCost, vitCost, flaskCost, MAX_BLADE, MAX_VIT, MAX_FLASK, STARTERS } from './data.js';
+import { MEMORIES, LULLABY, objectiveFor, EL, KITH, ARTS, SKILLS, RARITY, QUESTS, WAYSTONES, SHRINES, KTABLE, BIOME, VEIL_REQ, PASS, kithName, isEvolved, xpNext, kithXpNext, bladeCost, vitCost, flaskCost, MAX_BLADE, MAX_VIT, MAX_FLASK, STARTERS, WILD_KITH } from './data.js';
 import { partyList, activeKith, partyMax, artCooldown, kithPower, summonActive } from './kith.js';
 import { MAP, memoriesFound } from './world.js';
 import { storeOpts, loadSave, storeSave, exportCode, importCode, transferLink } from './save.js';
 import { BLOCKOUT } from './blockout/flag.js';
-import { EGG, HINT, eggName, regionName, regionGlyph, marketStock, buyEgg, releaseEgg } from './eggs.js';
+import { EGG, HINT, FOOD, ITEMS, eggName, regionName, regionGlyph, marketStock, buyEgg, buyFood, buyHearth, openRegions, releaseEgg, needsOf, isReady, canFeed, canSet, feedEgg, setStone, tendAll, hatchReady, nestProgress } from './eggs.js';
 import { FELT } from './felt.js';
 import { clamp } from './util.js';
 
@@ -141,7 +141,7 @@ export const ui = {
     }, 'Load it');
   },
   controlsHtml() {
-    const rows = [['Move', 'Left stick', 'WASD'], ['Zoom (Classic view)', 'Right stick up / down', 'Up / Down arrows'], ['Look around (Free camera view)', 'Right stick', 'Mouse or Arrows'], ['Jump, interact', 'A', 'Space'], ['Dodge', 'B', 'Shift'], ['Light attack', 'X', 'J or Left click'], ['Heavy attack (hold to charge)', 'Y', 'K or Right click'], ['Guard, tap to parry', 'LB', 'Q'], ['Kith Bond Art', 'RB', 'E'], ['Lock on', 'LT', 'Tab or C'], ['Bond Rite / Unison Burst', 'RT', 'R'], ['Drink Dewdrop', 'D-pad Up', 'F'], ['Swap Kith', 'D-pad Left / Right', 'Z / X'], ['Menu', 'Menu button', 'Esc or P'], ['Map', 'View button', 'M']];
+    const rows = [['Move', 'Left stick', 'WASD'], ['Zoom (Classic view)', 'Right stick up / down', 'Up / Down arrows'], ['Look around (Free camera view)', 'Right stick', 'Mouse or Arrows'], ['Jump, interact', 'A', 'Space'], ['Dodge', 'B', 'Shift'], ['Light attack', 'X', 'J or Left click'], ['Heavy attack (hold to charge)', 'Y', 'K or Right click'], ['Guard, tap to parry', 'LB', 'Q'], ['Kith Bond Art', 'RB', 'E'], ['Lock on', 'LT', 'Tab or C'], [WILD_KITH ? 'Bond Rite / Unison Burst' : 'Unison Burst (later in the story)', 'RT', 'R'], ['Drink Dewdrop', 'D-pad Up', 'F'], ['Swap Kith', 'D-pad Left / Right', 'Z / X'], ['Menu', 'Menu button', 'Esc or P'], ['Map', 'View button', 'M']];
     return `<table><tr><td></td><td><b>Xbox controller</b></td><td><b>Keyboard</b></td></tr>${rows.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table><p style="margin-top:10px">Combos: Light x4. Light, Light, Heavy for Cleave. Light x3, Heavy for Skybreaker. Dodge then Light for Dash Slash. Heavy in the air to Plunge. Unlock these under Skills.</p>`;
   },
   kithSide(k) {
@@ -164,39 +164,79 @@ export const ui = {
   // ---------------------------------------------------------------- Kith eggs (eggs.js)
   eggSide(e, extra = '') {
     if (!e) return ''; const r = BIOME[e.from];
-    const t = e.penAt != null && since(e.penAt), how = t ? (t === 'just now' ? 'Settled in the pen just now.' : `In the pen for ${t}.`) : e.how === 'bought' ? 'Bought from Pip.' : e.how === 'found' ? 'Left behind by a defeated foe.' : '';
-    return `<h3>${eggName(e)}</h3><p>${pill(r.el)} &nbsp;From ${r.name}</p><p>${HINT[e.tier]}</p>${how ? `<p>${how}</p>` : ''}${extra}`;
+    const t = e.penAt != null && since(e.penAt), how = t ? (t === 'just now' ? 'Settled in the pen just now.' : `In the pen for ${t}.`) : { bought: 'Bought from Pip.', found: 'Left behind by a defeated foe.', nest: 'Found in a nest.', gift: 'A gift.' }[e.how] || '';
+    return `<h3>${eggName(e)}</h3><p>${pill(r.el)} &nbsp;From ${r.name}</p><p>${HINT[e.tier]}</p>${how ? `<p>${how}</p>` : ''}${e.id ? this.recipeHtml(e) : ''}${extra}`;
   },
-  eggEmpty: '<p style="color:var(--dim)">Defeated monsters sometimes leave a Kith egg, and Pip sells them from his crates. An egg holds a Kith of the region it came from. Carry eggs to Keeper Oona\'s pen in Lanternrest, where they are kept until they hatch.</p>',
-  hatchNote: '<p style="color:var(--dim)">It has not stirred yet. (Hatching is not built yet: for now, eggs wait in the pen.)</p>',
-  // every egg you have, in the pause menu
+  // what an egg still needs before it hatches, as a checklist
+  recipeHtml(e) {
+    const rows = needsOf(e).map((n) => `<tr><td style="color:${n.done ? '#8af0a0' : 'var(--dim)'};width:18px">${n.done ? '✓' : '○'}</td><td>${n.label}${n.note ? `<br><span style="color:var(--dim)">${n.note}</span>` : ''}</td></tr>`).join('');
+    return `<p style="margin-top:8px"><b>${isReady(e) ? 'Ready to hatch!' : 'Before it hatches'}</b></p><table>${rows}</table>`;
+  },
+  // the first thing an egg is still waiting for, in a few words
+  eggStatus(e) {
+    if (isReady(e)) return '<span style="color:#8af0a0">Ready!</span>';
+    const n = needsOf(e).find((x) => !x.done); return n ? (n.note && /\d+ \/ \d+$/.test(n.note) && n.label.startsWith('Walk') ? n.note + ' steps' : n.label.replace(/ restored$/, '').replace(/^A /, '')) : '';
+  },
+  eggEmpty: '<p style="color:var(--dim)">Kith hatch from eggs. Look for nests in the groves and in out-of-the-way places, and sometimes a defeated foe leaves one. Pip sells a few too. Carry eggs to Keeper Oona\'s pen in Lanternrest: each one wants some walking, a little food from its home, and sometimes more, before it hatches.</p>',
+  // every egg you have, what you carry for them, and the nests you have found, in the pause menu
   eggTab() {
     const ev = G.save.eggs;
     return { name: 'Eggs', get title() { return `Kith eggs: satchel ${ev.bag.length} / ${EGG.carry}, pen ${ev.pen.length} / ${EGG.nests}`; },
-      items: () => [...ev.bag.map((e) => ({ e, label: eggName(e), right: `${regionGlyph(e.from)} satchel` })), ...ev.pen.map((e) => ({ e, label: eggName(e), right: `${regionGlyph(e.from)} pen` }))],
-      side: (it) => (it ? this.eggSide(it.e, it.e.penAt != null ? this.hatchNote : '<p style="color:var(--dim)">Bring it to the Kith pen in Lanternrest.</p>') : '<p>No eggs yet.</p>' + this.eggEmpty) };
+      items: () => [
+        ...ev.bag.map((e) => ({ e, label: eggName(e), right: `${regionGlyph(e.from)} satchel` })),
+        ...ev.pen.map((e) => ({ e, label: eggName(e), right: `${regionGlyph(e.from)} ${this.eggStatus(e)}` })),
+        ...Object.keys(FOOD).filter((b) => ev.food[b]).map((b) => ({ food: b, label: FOOD[b].name, right: `${ev.food[b]}` })),
+        ...(ev.items.hearth ? [{ item: 'hearth', label: ITEMS.hearth.name, right: `${ev.items.hearth}` }] : []),
+        { nests: true, label: 'Nests found', right: (() => { const p = nestProgress(); return `${p.reduce((a, x) => a + x.found, 0)} / ${p.reduce((a, x) => a + x.total, 0)}`; })() },
+      ],
+      side: (it) => {
+        if (!it) return '<p>No eggs yet.</p>' + this.eggEmpty;
+        if (it.e) return this.eggSide(it.e, it.e.penAt == null ? '<p style="color:var(--dim)">Bring it to the Kith pen in Lanternrest.</p>' : '');
+        if (it.food) return `<h3>${FOOD[it.food].name}</h3><p>${FOOD[it.food].desc}</p><p>You carry ${ev.food[it.food]} (at most ${EGG.pantry}).</p><p style="color:var(--dim)">Gather it from bushes in its region (they refill when you rest at a Waystone), or buy it from Pip.</p>`;
+        if (it.item) return `<h3>${ITEMS[it.item].name}</h3><p>${ITEMS[it.item].desc}</p><p>You carry ${ev.items[it.item]}.</p>`;
+        return `<h3>Nests found</h3><table>${nestProgress().map((x) => `<tr><td>${x.name}</td><td>${x.found} / ${x.total}</td></tr>`).join('')}</table><p style="color:var(--dim)">Counted for the places you have been. Some nests sit in the open; the rarer ones are harder to reach.</p>`;
+      } };
   },
   // the Kith pen in Lanternrest (and in Oona's menu)
   penTab() {
     const ev = G.save.eggs;
     return { name: 'Pen', get title() { return `The Kith pen (${ev.pen.length} / ${EGG.nests} nests)`; },
-      items: () => ev.pen.map((e) => ({ e, label: eggName(e), right: `${regionGlyph(e.from)} ${since(e.penAt)}`, act: () => this.eggActions(e) })),
-      side: (it) => (it ? this.eggSide(it.e, this.hatchNote) : '<p>The straw is empty.</p>' + this.eggEmpty) };
+      items: () => [
+        ...(ev.pen.some(isReady) ? [{ label: 'Help them hatch', desc: 'Every ready egg hatches now.', act: () => { this.closeMenu(true); hatchReady(null, () => this.penMenu()); } }] : []),
+        ...(ev.pen.some((e) => canFeed(e) || canSet(e)) ? [{ label: 'Tend the nests', desc: 'Feed every egg what it still wants, and set Hearth Stones, from what you carry.', act: () => { const n = tendAll(); audio.sfx('pickup'); this.toast(n ? `You tend the nests (${n}).` : 'Nothing more to give.', 'gold'); } }] : []),
+        ...ev.pen.map((e) => ({ e, label: eggName(e), right: `${regionGlyph(e.from)} ${this.eggStatus(e)}`, act: () => this.eggActions(e) })),
+      ],
+      side: (it) => (it && it.e ? this.eggSide(it.e) : it ? `<p>${it.desc}</p>` : '<p>The straw is empty.</p>' + this.eggEmpty) };
   },
   penMenu() { this.openMenu(this.penTab()); },
   eggActions(e) {
-    this.openMenu({ title: eggName(e), side: () => this.eggSide(e, this.hatchNote), items: () => [
+    const f = FOOD[e.from];
+    this.openMenu({ title: eggName(e), side: () => this.eggSide(e), items: () => [
+      ...(isReady(e) ? [{ label: 'Help it hatch', act: () => { this.closeMenu(true); hatchReady(null, () => this.penMenu()); } }] : []),
+      ...(canFeed(e) ? [{ label: `Feed it a ${f.one}`, right: `${G.save.eggs.food[e.from]}`, act: () => { feedEgg(e); audio.sfx('pickup'); } }] : []),
+      ...(canSet(e) ? [{ label: 'Set a Hearth Stone in its nest', right: `${G.save.eggs.items.hearth}`, act: () => { setStone(e); audio.sfx('chest'); } }] : []),
       { label: 'Leave it in the straw', act: () => this.closeMenu() },
       { label: 'Return it to the wild', desc: 'Frees its nest. The egg goes back to where it came from.', act: () => this.confirm('Return this egg to the wild? It will not come back.', () => { releaseEgg(e.id); this.closeMenu(); }, 'Return it') },
     ] });
   },
-  // Pip's egg crates: a few eggs from the regions you have reached, restocked whenever you rest
+  // Pip's crates: eggs from the regions you have reached, food for them, and now and then a Hearth Stone
   marketTab() {
-    const s = G.save;
-    return { name: 'Eggs', title: 'Pip\'s egg crates', items: () => { const full = s.eggs.bag.length >= EGG.carry; return marketStock().map((o, i) => ({ o, full,
-      label: o.sold ? `<s>${eggName(o)}</s>` : eggName(o), right: o.sold ? 'Sold' : `${regionGlyph(o.from)} ${o.price} motes`, disabled: o.sold || full || s.motes < o.price,
-      act: () => { if (buyEgg(i)) { audio.sfx('pickup'); this.toast(`Bought a ${eggName(o).toLowerCase()} from ${regionName(o.from)}. It rides in your satchel.`, 'gold', 3.5); } } })); },
-      side: (it) => (it ? this.eggSide(it.o, `<p>${it.o.sold ? 'Sold.' : `Price: <b>${it.o.price}</b> motes`}</p>${it.full && !it.o.sold ? '<p style="color:#ff9a8a">Your satchel is full. Settle your eggs in the Kith pen first.</p>' : ''}<p style="color:var(--dim)">Pip restocks his crates whenever you rest at a Waystone. Eggs from further regions cost more.</p>`) : '') };
+    const s = G.save, ev = s.eggs;
+    return { name: 'Eggs and food', title: 'Pip\'s crates', items: () => {
+      const st = marketStock(), full = ev.bag.length >= EGG.carry, fp = 3 * EGG.foodPrice;
+      return [
+        ...st.eggs.map((o, i) => ({ o, full, label: o.sold ? `<s>${eggName(o)}</s>` : eggName(o), right: o.sold ? 'Sold' : `${regionGlyph(o.from)} ${o.price} motes`, disabled: o.sold || full || s.motes < o.price,
+          act: () => { if (buyEgg(i)) { audio.sfx('pickup'); this.toast(`Bought a ${eggName(o).toLowerCase()} from ${regionName(o.from)}. It rides in your satchel.`, 'gold', 3.5); } } })),
+        ...openRegions().map((b) => ({ food: b, label: `3 ${FOOD[b].name}`, right: `${fp} motes`, disabled: s.motes < fp || (ev.food[b] || 0) >= EGG.pantry, act: () => { if (buyFood(b)) audio.sfx('pickup'); } })),
+        { item: 'hearth', label: ITEMS.hearth.name, right: st.hearth ? `${EGG.hearthPrice} motes` : 'Sold', disabled: !st.hearth || s.motes < EGG.hearthPrice, act: () => { if (buyHearth()) audio.sfx('chest'); } },
+      ];
+    },
+    side: (it) => {
+      if (!it) return '';
+      if (it.o) return this.eggSide(it.o, `<p>${it.o.sold ? 'Sold.' : `Price: <b>${it.o.price}</b> motes`}</p>${it.full && !it.o.sold ? '<p style="color:#ff9a8a">Your satchel is full. Settle your eggs in the Kith pen first.</p>' : ''}<p style="color:var(--dim)">Pip restocks his crates whenever you rest at a Waystone. Eggs from further regions cost more.</p>`);
+      if (it.food) return `<h3>${FOOD[it.food].name}</h3><p>${FOOD[it.food].desc}</p><p>You carry ${ev.food[it.food] || 0} (at most ${EGG.pantry}).</p>`;
+      return `<h3>${ITEMS.hearth.name}</h3><p>${ITEMS.hearth.desc}</p><p>You carry ${ev.items.hearth || 0}.</p>`;
+    } };
   },
   // Echo Shard memories found so far, to read again (see MEMORIES in data.js)
   memoryTab() {
@@ -214,7 +254,7 @@ export const ui = {
   dexTab() {
     const where = (id) => Object.keys(KTABLE).filter((b) => KTABLE[b].some((e) => e[0] === id)).map((b) => BIOME[b].name).join(', ');
     return { name: 'Kithdex', title: 'Kithdex', items: () => Object.keys(KITH).map((id) => { const st = G.save.dex[id] || 0, sp = KITH[id]; return { id, st, label: st ? sp.name : '? ? ?', right: st === 2 ? 'Bonded' : st === 1 ? 'Seen' : '' }; }),
-      side: (it) => { if (!it || !it.st) return '<p>You have not met this Kith yet.</p>'; const sp = KITH[it.id], A = ARTS[sp.art]; return `<h3>${sp.name}</h3><p>${pill(sp.el)} &nbsp;${RARITY[sp.rar]}</p><p>${sp.desc}</p><table><tr><td>Found in</td><td>${where(it.id)}</td></tr><tr><td>Bond Art</td><td><b>${A.name}</b><br>${A.desc}</td></tr>${sp.evo ? `<tr><td>Evolves</td><td>Lv ${sp.evo}: ${sp.evoName}</td></tr>` : ''}</table>`; },
+      side: (it) => { if (!it || !it.st) return '<p>You have not met this Kith yet.</p>'; const sp = KITH[it.id], A = ARTS[sp.art]; return `<h3>${sp.name}</h3><p>${pill(sp.el)} &nbsp;${RARITY[sp.rar]}</p><p>${sp.desc}</p><table><tr><td>Eggs from</td><td>${where(it.id)}</td></tr><tr><td>Bond Art</td><td><b>${A.name}</b><br>${A.desc}</td></tr>${sp.evo ? `<tr><td>Evolves</td><td>Lv ${sp.evo}: ${sp.evoName}</td></tr>` : ''}</table>`; },
       foot: () => '' };
   },
   pauseMenu(tab = 0) {
@@ -231,7 +271,7 @@ export const ui = {
         { label: 'Graphics: ' + (G.opts.quality ? 'High' : 'Fast'), act: () => { G.opts.quality = G.opts.quality ? 0 : 1; storeOpts(G.opts); G.game.applyQuality(); } },
         { label: 'Toggle fullscreen', act: () => { if (document.fullscreenElement) document.exitFullscreen(); else { const r = document.documentElement.requestFullscreen(); if (r && r.catch) r.catch(() => this.toast('Click this option with the mouse, or press Ctrl+Cmd+F, to go fullscreen.')); } } },
         { label: 'Quit to title', act: () => this.confirm('Save and return to the title screen?', () => { this.closeMenu(true); G.game.quit(); }) },
-      ], side: () => `<h3>Level ${s.level}</h3><table><tr><td>Health</td><td>${Math.ceil(p.hp)} / ${p.maxHp}</td></tr><tr><td>Sword power</td><td>${p.atkPow.toFixed(1)} (blade +${s.blade})</td></tr><tr><td>Experience</td><td>${Math.floor(s.xp)} / ${xpNext(s.level)}</td></tr><tr><td>Bond Threads</td><td>${s.threads}</td></tr><tr><td>Shrines restored</td><td>${Object.keys(s.shrines).length} / 5</td></tr><tr><td>Kith bonded</td><td>${Object.values(s.dex).filter((v) => v === 2).length} / ${Object.keys(KITH).length}</td></tr><tr><td>Echo Shards</td><td>${Object.keys(s.shards).length} / 16</td></tr><tr><td>Hush Rifts sealed</td><td>${Object.keys(s.rifts).length} / 5</td></tr><tr><td>Abyss record</td><td>${s.abyssBest ? 'Floor ' + s.abyssBest : 'None'}</td></tr><tr><td>Time played</td><td>${fmtTime(s.playtime)}</td></tr></table><p style="margin-top:10px"><b>Objective:</b> ${objectiveFor(s).text}</p>` },
+      ], side: () => `<h3>Level ${s.level}</h3><table><tr><td>Health</td><td>${Math.ceil(p.hp)} / ${p.maxHp}</td></tr><tr><td>Sword power</td><td>${p.atkPow.toFixed(1)} (blade +${s.blade})</td></tr><tr><td>Experience</td><td>${Math.floor(s.xp)} / ${xpNext(s.level)}</td></tr>${WILD_KITH ? `<tr><td>Bond Threads</td><td>${s.threads}</td></tr>` : `<tr><td>Kith eggs</td><td>${s.eggs.bag.length} carried, ${s.eggs.pen.length} in the pen</td></tr>`}<tr><td>Shrines restored</td><td>${Object.keys(s.shrines).length} / 5</td></tr><tr><td>Kith bonded</td><td>${Object.values(s.dex).filter((v) => v === 2).length} / ${Object.keys(KITH).length}</td></tr><tr><td>Echo Shards</td><td>${Object.keys(s.shards).length} / 16</td></tr><tr><td>Hush Rifts sealed</td><td>${Object.keys(s.rifts).length} / 5</td></tr><tr><td>Abyss record</td><td>${s.abyssBest ? 'Floor ' + s.abyssBest : 'None'}</td></tr><tr><td>Time played</td><td>${fmtTime(s.playtime)}</td></tr></table><p style="margin-top:10px"><b>Objective:</b> ${objectiveFor(s).text}</p>` },
       { name: 'Skills', title: 'Blade Skills', items: () => SKILLS.map((k) => ({ label: k.name, right: s.skills[k.id] ? 'Learned' : `${k.cost} sigil${k.cost > 1 ? 's' : ''}`, disabled: !!s.skills[k.id] || s.sigils < k.cost, desc: k.desc, act: () => { s.sigils -= k.cost; s.skills[k.id] = 1; p.recalc(); audio.sfx('level'); this.toast(`Learned ${k.name}`, 'gold'); } })),
         side: (it) => `<h3>${it ? it.label : ''}</h3><p>${it ? it.desc : ''}</p><p>Skill Sigils: <b>${s.sigils}</b></p><p style="color:var(--dim)">Earn sigils by levelling up, finding Echo Shards, and sealing Hush Rifts.</p>` },
       { name: 'Kith', title: `Your Kith (party ${s.party.length} / ${partyMax()})`, items: () => this.kithItems(), side: (it) => this.kithSide(it && it.k) },
@@ -264,11 +304,11 @@ export const ui = {
   },
   merchantMenu() {
     const s = G.save; const buy = (cost, fn) => () => { s.motes -= cost; fn(); audio.sfx('pickup'); G.game.save(); };
-    this.openMenu({ foot: () => `Motes ${s.motes} &nbsp; Threads ${s.threads} &nbsp; Eggs ${s.eggs.bag.length} / ${EGG.carry}`, tabs: [{ name: 'Wares', title: 'Pip\'s Wares', items: () => {
+    this.openMenu({ tab: WILD_KITH ? 0 : 1, foot: () => `Motes ${s.motes} &nbsp; ${WILD_KITH ? `Threads ${s.threads} &nbsp; ` : ''}Eggs ${s.eggs.bag.length} / ${EGG.carry}`, tabs: [{ name: 'Wares', title: 'Pip\'s Wares', items: () => {
       const sc = 600 + 400 * (s.sigilBuys || 0);
       return [
-        { label: 'Bond Thread', right: '25 motes', disabled: s.motes < 25, desc: 'Needed to begin a Bond Rite with a weakened wild Kith.', act: buy(25, () => s.threads++) },
-        { label: 'Bundle of 5 Threads', right: '110 motes', disabled: s.motes < 110, desc: 'Five threads at a friendly price.', act: buy(110, () => { s.threads += 5; }) },
+        ...(WILD_KITH ? [{ label: 'Bond Thread', right: '25 motes', disabled: s.motes < 25, desc: 'Needed to begin a Bond Rite with a weakened wild Kith.', act: buy(25, () => s.threads++) },
+          { label: 'Bundle of 5 Threads', right: '110 motes', disabled: s.motes < 110, desc: 'Five threads at a friendly price.', act: buy(110, () => { s.threads += 5; }) }] : []),
         { label: 'Skill Sigil', right: sc + ' motes', disabled: s.motes < sc, desc: 'A sigil for learning Blade Skills. The price climbs each time.', act: buy(sc, () => { s.sigils++; s.sigilBuys = (s.sigilBuys || 0) + 1; }) },
       ];
     } }, this.marketTab()] });
@@ -289,7 +329,7 @@ export const ui = {
   keeperMenu() { this.openMenu({ tabs: [{ name: 'Kith', title: `Keeper Oona's Grove (party ${G.save.party.length} / ${partyMax()})`, items: () => this.kithItems(), side: (it) => this.kithSide(it && it.k) }, this.penTab(), this.dexTab()] }); },
   starterMenu(cb) {
     this.openMenu({ title: 'Choose your first Kith', noCancel: true, items: () => STARTERS.map((id) => ({ id, label: KITH[id].name, right: EL[KITH[id].el].glyph + ' ' + EL[KITH[id].el].name, act: () => { this.closeMenu(true); cb(id); } })),
-      side: (it) => { const sp = KITH[it.id], A = ARTS[sp.art]; return `<h3>${sp.name}</h3><p>${pill(sp.el)}</p><p>${sp.desc}</p><p><b>${A.name}:</b> ${A.desc}</p><p style="color:var(--dim)">Ember burns Verdant. Verdant grounds Storm. Storm shocks Tide. Tide douses Ember. You can bond with the others in the wild later.</p>`; } });
+      side: (it) => { const sp = KITH[it.id], A = ARTS[sp.art]; return `<h3>${sp.name}</h3><p>${pill(sp.el)}</p><p>${sp.desc}</p><p><b>${A.name}:</b> ${A.desc}</p><p style="color:var(--dim)">Ember burns Verdant. Verdant grounds Storm. Storm shocks Tide. Tide douses Ember. The others hatch from eggs out in the valley.</p>`; } });
   },
   boonMenu(boons, cb) { this.openMenu({ title: `Floor ${G.run.floor} cleared. Choose a boon`, noCancel: true, items: () => boons.map((b) => ({ label: b.name, desc: b.desc, act: () => { this.closeMenu(true); cb(b); } })) }); },
 
@@ -375,7 +415,7 @@ export const ui = {
     cls(e.bondbar, 'hidden', !s.relics.cinders); this.bondFill.style.width = p.gauge + '%'; cls(e.bondbar, 'full', p.gauge >= 100);
     this.xpFill.style.width = clamp(s.xp / xpNext(s.level) * 100, 0, 100) + '%';
     let fl = ''; for (let i = 0; i < p.maxPotions; i++) fl += `<b${i < p.potions ? '' : ' class="e"'}></b>`; set(e.flask, fl);
-    set(e.motes, `◆ ${s.motes} &nbsp; ⌇ ${s.threads}${s.sigils ? ` &nbsp; ✦ ${s.sigils}` : ''}`);
+    set(e.motes, `◆ ${s.motes}${WILD_KITH ? ` &nbsp; ⌇ ${s.threads}` : ''}${s.sigils ? ` &nbsp; ✦ ${s.sigils}` : ''}`);
     const tr = G.trials && G.trials.objective(), fin = G.finale && G.finale.objective();
     set(e.quest, G.run ? `<small>The Abyss</small>Floor ${G.run.floor}. Record: ${s.abyssBest || 'none'}` : fin ? `<small>The Hollow Crown</small>${fin}` : tr ? `<small>Training</small>${tr}` : `<small>Objective</small>${objectiveFor(s).text}`);
     // party chips
@@ -407,7 +447,7 @@ export const ui = {
     for (; n < this.ebars.length; n++) { this.ebars[n].b.style.display = 'none'; this.ebars[n].n.style.display = 'none'; }
     // control hints for the first stretch of the journey
     const tipSig = (s.playtime < 900 && !G.run) + '' + input.usingPad + !!s.relics.cinders;
-    if (tipSig !== this.tipSig) { this.tipSig = tipSig; const g = (a) => input.glyph(a); e.tips.innerHTML = s.playtime < 900 && !G.run ? `${g('light')} Light &nbsp;${g('heavy')} Heavy &nbsp;${g('dodge')} Dodge &nbsp;${g('jump')} Jump<br>${g('guard')} Guard / Parry &nbsp;${g('art')} Bond Art &nbsp;${g('lock')} Lock on<br>${g('bind')} Bond Rite &nbsp;${g('potion')} Dewdrop &nbsp;${g('pause')} Menu` : ''; }
+    if (tipSig !== this.tipSig) { this.tipSig = tipSig; const g = (a) => input.glyph(a); e.tips.innerHTML = s.playtime < 900 && !G.run ? `${g('light')} Light &nbsp;${g('heavy')} Heavy &nbsp;${g('dodge')} Dodge &nbsp;${g('jump')} Jump<br>${g('guard')} Guard / Parry &nbsp;${g('art')} Bond Art &nbsp;${g('lock')} Lock on<br>${WILD_KITH ? `${g('bind')} Bond Rite &nbsp;` : ''}${g('potion')} Dewdrop &nbsp;${g('pause')} Menu` : ''; }
     if (++this.frame % 2 === 0) this.drawMini();
   },
   update(dt) {

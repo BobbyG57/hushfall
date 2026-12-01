@@ -15,13 +15,17 @@ export function newSave() {
     skills: {}, relics: {}, kith: [], party: [], active: 0, nextId: 1, dex: {},
     shrines: {}, waystones: { village: true }, chests: {}, shards: {}, rifts: {}, tips: {}, quest: 0,
     abyssBest: 0, playtime: 0, kills: 0, respawn: 'village',
-    eggs: { bag: [], pen: [], next: 1, pity: 0, stock: null },   // Kith eggs (eggs.js): carried, in the pen, Pip's crates
+    // Kith eggs (eggs.js): carried, in the pen, Pip's crates, steps walked, food and special items carried,
+    // nests found, food bushes picked since the last rest, and story gifts given
+    eggs: { bag: [], pen: [], next: 1, pity: 0, stock: null, walk: 0, food: {}, items: {}, nests: {}, picked: {}, gifts: {} },
   };
 }
+// a stored save on top of a fresh one, so fields added since it was written get their defaults
+const fill = (s) => { const n = newSave(), out = { ...n, ...s }; out.eggs = { ...n.eggs, ...(s.eggs || {}) }; return out; };
 export function loadSave() {
-  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 1) return { ...newSave(), ...s }; } catch (e) { /* no save */ }
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 1) return fill(s); } catch (e) { /* no save */ }
   // the first time, the blockout borrows a copy of your real save (your hero and Kith); it only ever writes its own
-  if (BLOCKOUT_SLOT) { try { const s = JSON.parse(localStorage.getItem('hushfall_save_v1')); if (s && s.v === 1) return { ...newSave(), ...s }; } catch (e) { /* none */ } }
+  if (BLOCKOUT_SLOT) { try { const s = JSON.parse(localStorage.getItem('hushfall_save_v1')); if (s && s.v === 1) return fill(s); } catch (e) { /* none */ } }
   return null;
 }
 export function storeSave(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); return true; } catch (e) { return false; } }
@@ -87,9 +91,20 @@ function sanitize(o) {
   s.respawn = typeof o.respawn === 'string' && s.waystones[o.respawn] === true && wayIds.has(o.respawn) ? o.respawn : 'village';
   // Kith eggs: only real species and regions, at most EGG.carry carried and EGG.nests in the pen (eggs.js); Pip's crates simply restock
   const eo = o.eggs && typeof o.eggs === 'object' ? o.eggs : {}; let eid = 1;
-  const egg = (e) => (e && own(KITH, e.sp) && own(BIOME, e.from) ? { id: eid++, sp: e.sp, from: e.from, tier: KITH[e.sp].rar, how: e.how === 'bought' ? 'bought' : 'found', at: n(e.at, 0, 1e9, 0), ...(e.penAt != null ? { penAt: n(e.penAt, 0, 1e9, 0) } : {}) } : null);
+  const tag = (v) => typeof v === 'string' && /^[a-z0-9:_-]{1,40}$/.test(v), counts = (src, ok, max) => pick(src, ok, (v) => i(v, 0, max, 0));
+  const egg = (e) => {
+    if (!e || !own(BIOME, e.from) || (e.sp != null && !own(KITH, e.sp))) return null;
+    const tier = e.sp ? KITH[e.sp].rar : i(e.tier, 1, 3, 1), nd = e.need && typeof e.need === 'object' ? e.need : null;
+    const out = { id: eid++, sp: e.sp || undefined, from: e.from, tier, how: tag(e.how) ? e.how : 'found', at: n(e.at, 0, 1e9, 0), fed: i(e.fed, 0, 9, 0), set: !!e.set };
+    if (e.penAt != null) { out.penAt = n(e.penAt, 0, 1e9, 0); out.walk0 = n(e.walk0, 0, 1e9, 0); }
+    if (e.warm) out.warm = true; if (e.lv) out.lv = i(e.lv, 1, MAX_KITH_LEVEL, 1);
+    if (nd) out.need = { steps: i(nd.steps, 0, 99999, 0), food: i(nd.food, 0, 9, 0), item: nd.item === 'hearth' ? 'hearth' : null, shrine: own(SHRINES, nd.shrine) ? nd.shrine : null };
+    return out;
+  };
   s.eggs.bag = (Array.isArray(eo.bag) ? eo.bag.slice(0, 6) : []).map(egg).filter(Boolean);
   s.eggs.pen = (Array.isArray(eo.pen) ? eo.pen.slice(0, 12) : []).map(egg).filter(Boolean);
-  s.eggs.next = eid; s.eggs.pity = i(eo.pity, 0, 999, 0);
+  s.eggs.next = eid; s.eggs.pity = i(eo.pity, 0, 999, 0); s.eggs.walk = n(eo.walk, 0, 1e9, 0);
+  s.eggs.food = counts(eo.food, (k) => own(BIOME, k), 99); s.eggs.items = counts(eo.items, (k) => k === 'hearth', 99);
+  s.eggs.nests = pick(eo.nests, tag, () => 1); s.eggs.picked = pick(eo.picked, tag, () => 1); s.eggs.gifts = pick(eo.gifts, tag, () => 1);
   return s;
 }

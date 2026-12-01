@@ -43,8 +43,8 @@ wake five sleeping shrines and face the grieving king who made the world quiet.
 **Theme: bonds are worth the pain of remembering.** The Hollow King silenced
 Vael because the song kept reminding him of the friend he lost. Wren wins by
 doing the opposite: making bonds, carrying memories, and fighting *with*
-others. That is why the game's power comes from Kith bonds (the Bond Rite,
-Bond Arts, Unison Burst). The mechanics are the theme.
+others. That is why the game's power comes from Kith bonds (hatching and raising
+Kith, Bond Arts, Unison Burst). The mechanics are the theme.
 
 **What "the Hush" is:** not just quiet. Where the Hush is thick, things forget
 who they were. People turn into Husks, keepers turn into monsters, colours
@@ -84,8 +84,8 @@ fade. Song is memory; silence is forgetting.
 | **Wren** | the player | to hear the song once | everything |
 | **Elder Maren** | mentor | to undo what her student did; she blames herself | the story, the goal, elements |
 | **Brannoc the Smith** | blacksmith | to free Kiln, the Kith partner he abandoned when the Hush came | sword basics, parry, upgrades |
-| **Keeper Oona** | Kith keeper | to keep the Kith safe; she trusts Kith more than people | the Bond Rite, party building, evolution |
-| **Pip** | merchant, comic relief | profit, and secretly to see the world again | Bond Threads, money, rumours and hints |
+| **Keeper Oona** | Kith keeper | to keep the Kith safe; she trusts Kith more than people | the Kith pen and hatching, party building, evolution |
+| **Pip** | merchant, comic relief | profit, and secretly to see the world again | eggs and food for them, money, rumours and hints |
 | **Sable** | rival | proof that the Hush is kinder than grief; lost a mother and a little brother on the Long Note | skill checks between chapters [built] |
 | **Ghorn, the Rootwarden** | keeper 1 | protects the Lantern Tree's roots; the Hush made him protect them from everyone | Shrine of Roots boss [built] |
 | **Cindermaw** (once **Kiln**) | keeper 2 | Brannoc's Kith; waited at the forge for him until the Hush turned it wild | Shrine of Cinders boss [built] |
@@ -102,7 +102,7 @@ Every chapter follows the same rhythm, so players always know where they are:
 
 1. **Arrive**: a new place, a new problem, someone who needs help.
 2. **Learn**: one new skill, taught by a person or a safe situation.
-3. **Practise**: camps and wild Kith that need the new skill.
+3. **Practise**: camps, and nests to find, that need the new skill.
 4. **Prepare**: hints point to the right Kith and upgrades for the boss.
 5. **Test**: the shrine's rooms, then the boss, which examines that skill.
 6. **Reward**: a relic that gives a new ability and opens new places.
@@ -123,7 +123,7 @@ to the tree, which has not happened in sixteen years.
 | Light combo, lock-on, dodge | **Brannoc's practice yard**: three straw dummies, then Brannoc swings a stave you must dodge | [built] |
 | Heavy attack | Brannoc: "That dummy has a shield. Hit it hard." | [built] |
 | Bond Art | first real fight: a lone Husk wanders into the village at the end of the yard | [built] |
-| The Bond Rite | **Oona's grove**: a sleepy Kith (a Mossling, or a Voltkit or other common if you have one) to weaken and bond, with Oona talking you through the ring | [built] |
+| The Bond Rite | **Oona's grove**: a sleepy Kith (a Mossling, or a Voltkit or other common if you have one) to weaken and bond, with Oona talking you through the ring | [built, switched off 30 Nov: Kith come from eggs; the ring timing may return elsewhere] |
 | Waystones and Dewdrops | the Waystone by the village; Pip gives you your first Threads | [built] mostly |
 
 **Turn.** Maren tells Wren about the five shrines. The first is just past the
@@ -138,8 +138,9 @@ tended the Lantern Tree's roots, has walled himself inside his shrine.
   your first look at **elements**.
 - **How it is taught:** the shrine door reads "*Ember wakes what roots
   forget.*" Oona adds: "Roots fear fire, child." If your starter was not
-  Cinderpup, a stray Cinderpup sleeps by Brannoc's forge and can be bonded;
-  Brannoc and Oona mention it only if you have no Cinderpup. [built]
+  Cinderpup, Brannoc hands you a warm Cinderpup egg from his coal (it hatches
+  as soon as it is settled in Oona's pen); Oona mentions it only if you have no
+  Cinderpup. [built]
 - **The test:** Ghorn's huge, slow sweeps and slams are a dodging exam. At half
   health he calls Skitters, which tests crowd control. [built]
 - **Reward:** the Heart of Root, a third Kith slot. [built] Oona explains party
@@ -227,7 +228,7 @@ appearing at the edge of the screen.
   your bonds: Kith Arts and Unison Burst.
 - **Sable's last duel** happens at the Court gate (the doors stay shut until
   it is won). Sable loses, finally admits missing the people the Long Note
-  took, gives Wren 5 Bond Threads, and steps back into the dusk. [built]
+  took, gives Wren two Hearth Stones, and steps back into the dusk. [built]
 - **The Hollow King, three phases:** [built]
   1. **Swordsman:** Aurel fights with a moveset like Wren's. A parry exam.
   2. **Crown:** Gloam storms and summons. A dodging exam.
@@ -283,7 +284,7 @@ appearing at the edge of the screen.
 | Light combo, lock-on, dodge | Brannoc's yard | meadow camps | Ghorn |
 | Heavy attack | Brannoc's yard | shielded dummies | Warders |
 | Kith partner and Bond Art | Maren, first Husk | every fight | |
-| Bond Rite (taming) | Oona's grove | wild Kith in every region | |
+| Bond Rite (taming) | switched off: Kith come from eggs | | |
 | Elements and counters | the Roots door, Oona | choosing your party | every boss |
 | Party of three, swapping | Heart of Root | Emberridge | Cindermaw onward |
 | Parry | Brannoc's forge trial | Brutes | Cindermaw, the King |
@@ -294,7 +295,7 @@ appearing at the edge of the screen.
 | Skill Sigils | first level up: Maren points to the menu | | |
 | Smith upgrades | Brannoc after the first camp | | |
 | Evolution | Oona, when a Kith nears its level | | |
-| Kith eggs | the first egg a foe leaves; Pip's crates | Oona's pen | hatching not built yet |
+| Kith eggs and hatching | Brannoc's warm egg; Maren and Oona | nests in every region, Pip's crates, foes | recipes: steps, food, Hearth Stones, shrines |
 
 ---
 
@@ -317,10 +318,10 @@ region before it should offer a Kith of that element, with a hint.
 
 | Shrine | Its element | Bring | Where to find it before |
 | --- | --- | --- | --- |
-| Roots | Verdant | Ember | starter, or the stray Cinderpup at the forge [built] |
-| Cinders | Ember | Tide | starter, or the Emberridge hot springs [built] |
-| Tides | Tide | Storm | Voltkit in the meadow [built] |
-| Gales | Storm | Verdant | Mossling or Thornback, likely evolved by now [built] |
+| Roots | Verdant | Ember | starter, or Brannoc's warm Cinderpup egg [built] |
+| Cinders | Ember | Tide | starter, or the warm nest at the Emberridge hot springs [built] |
+| Tides | Tide | Storm | a warm Voltkit nest in the grove south of the village, from chapter 3 [built] |
+| Gales | Storm | Verdant | a warm Thornback nest in the grove north of the village, from chapter 4 [built] |
 | Hollow Court | Gloam | your strongest | Gloam hits and is hit harder by everything [built] |
 
 **Party roles.** Oona frames the third slot as: a hitter (Ember, Storm), a
@@ -335,7 +336,7 @@ them so players see the choice: [words]
 - **Bonded** (Oona): Kith Tempo, Bond Fury, Elemental Edge. Let the Kith carry.
 
 **Economy.** Motes buy blade, vitality and Dewdrop upgrades from Brannoc;
-Threads (from Pip) buy new bonds; Sigils buy skills. [built] Pip's rumours make
+eggs and food (from Pip, as well as nests) bring new Kith; Sigils buy skills. [built] Pip's rumours make
 the money point somewhere.
 
 ---
