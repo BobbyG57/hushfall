@@ -164,7 +164,7 @@ export const ui = {
   // ---------------------------------------------------------------- Kith eggs (eggs.js)
   eggSide(e, extra = '') {
     if (!e) return ''; const r = BIOME[e.from];
-    const t = e.penAt != null && since(e.penAt), how = t ? (t === 'just now' ? 'Settled in the pen just now.' : `In the pen for ${t}.`) : { bought: 'Bought from Pip.', found: 'Left behind by a defeated foe.', nest: 'Found in a nest.', gift: 'A gift.' }[e.how] || '';
+    const t = e.penAt != null && since(e.penAt), from = { bought: 'Bought from Pip.', found: 'Left behind by a defeated foe.', nest: 'Found in a nest.', gift: 'A gift.' }[e.how] || '', how = `${from}${t ? (t === 'just now' ? ' Home in the pen just now.' : ` In the pen for ${t}.`) : ''}`.trim();
     return `<h3>${eggName(e)}</h3><p>${pill(r.el)} &nbsp;From ${r.name}</p><p>${HINT[e.tier]}</p>${how ? `<p>${how}</p>` : ''}${e.id ? this.recipeHtml(e) : ''}${extra}`;
   },
   // what an egg still needs before it hatches, as a checklist
@@ -177,13 +177,12 @@ export const ui = {
     if (isReady(e)) return '<span style="color:#8af0a0">Ready!</span>';
     const n = needsOf(e).find((x) => !x.done); return n ? (n.note && /\d+ \/ \d+$/.test(n.note) && n.label.startsWith('Walk') ? n.note + ' steps' : n.label.replace(/ restored$/, '').replace(/^A /, '')) : '';
   },
-  eggEmpty: '<p style="color:var(--dim)">Kith hatch from eggs. Look for nests in the groves and in out-of-the-way places, and sometimes a defeated foe leaves one. Pip sells a few too. Carry eggs to Keeper Oona\'s pen in Lanternrest: each one wants some walking, a little food from its home, and sometimes more, before it hatches.</p>',
+  eggEmpty: '<p style="color:var(--dim)">Kith hatch from eggs. Look for nests in the groves and in out-of-the-way places, and sometimes a defeated foe leaves one. Pip sells a few too. Every egg goes straight to Keeper Oona\'s pen in Lanternrest. Each one wants some walking, a little food from its home, and sometimes more; when it is ready, it hatches the next time you rest at a Waystone.</p>',
   // every egg you have, what you carry for them, and the nests you have found, in the pause menu
   eggTab() {
     const ev = G.save.eggs;
-    return { name: 'Eggs', get title() { return `Kith eggs: satchel ${ev.bag.length} / ${EGG.carry}, pen ${ev.pen.length} / ${EGG.nests}`; },
+    return { name: 'Eggs', get title() { return `Kith eggs: ${ev.pen.length} in the pen`; },
       items: () => [
-        ...ev.bag.map((e) => ({ e, label: eggName(e), right: `${regionGlyph(e.from)} satchel` })),
         ...ev.pen.map((e) => ({ e, label: eggName(e), right: `${regionGlyph(e.from)} ${this.eggStatus(e)}` })),
         ...Object.keys(FOOD).filter((b) => ev.food[b]).map((b) => ({ food: b, label: FOOD[b].name, right: `${ev.food[b]}` })),
         ...(ev.items.hearth ? [{ item: 'hearth', label: ITEMS.hearth.name, right: `${ev.items.hearth}` }] : []),
@@ -191,7 +190,7 @@ export const ui = {
       ],
       side: (it) => {
         if (!it) return '<p>No eggs yet.</p>' + this.eggEmpty;
-        if (it.e) return this.eggSide(it.e, it.e.penAt == null ? '<p style="color:var(--dim)">Bring it to the Kith pen in Lanternrest.</p>' : '');
+        if (it.e) return this.eggSide(it.e);
         if (it.food) return `<h3>${FOOD[it.food].name}</h3><p>${FOOD[it.food].desc}</p><p>You carry ${ev.food[it.food]} (at most ${EGG.pantry}).</p><p style="color:var(--dim)">Gather it from bushes in its region (they refill when you rest at a Waystone), or buy it from Pip.</p>`;
         if (it.item) return `<h3>${ITEMS[it.item].name}</h3><p>${ITEMS[it.item].desc}</p><p>You carry ${ev.items[it.item]}.</p>`;
         return `<h3>Nests found</h3><table>${nestProgress().map((x) => `<tr><td>${x.name}</td><td>${x.found} / ${x.total}</td></tr>`).join('')}</table><p style="color:var(--dim)">Counted for the places you have been. Some nests sit in the open; the rarer ones are harder to reach.</p>`;
@@ -202,7 +201,7 @@ export const ui = {
     const ev = G.save.eggs;
     return { name: 'Pen', get title() { return `The Kith pen (${ev.pen.length} / ${EGG.nests} nests)`; },
       items: () => [
-        ...(ev.pen.some(isReady) ? [{ label: 'Help them hatch', desc: 'Every ready egg hatches now.', act: () => { this.closeMenu(true); hatchReady(null, () => this.penMenu()); } }] : []),
+        ...(ev.pen.some(isReady) ? [{ label: 'Help them hatch', desc: 'Every ready egg hatches now.', act: () => { this.closeMenu(true); hatchReady(() => this.penMenu()); } }] : []),
         ...(ev.pen.some((e) => canFeed(e) || canSet(e)) ? [{ label: 'Tend the nests', desc: 'Feed every egg what it still wants, and set Hearth Stones, from what you carry.', act: () => { const n = tendAll(); audio.sfx('pickup'); this.toast(n ? `You tend the nests (${n}).` : 'Nothing more to give.', 'gold'); } }] : []),
         ...ev.pen.map((e) => ({ e, label: eggName(e), right: `${regionGlyph(e.from)} ${this.eggStatus(e)}`, act: () => this.eggActions(e) })),
       ],
@@ -212,7 +211,7 @@ export const ui = {
   eggActions(e) {
     const f = FOOD[e.from];
     this.openMenu({ title: eggName(e), side: () => this.eggSide(e), items: () => [
-      ...(isReady(e) ? [{ label: 'Help it hatch', act: () => { this.closeMenu(true); hatchReady(null, () => this.penMenu()); } }] : []),
+      ...(isReady(e) ? [{ label: 'Help it hatch', act: () => { this.closeMenu(true); hatchReady(() => this.penMenu()); } }] : []),
       ...(canFeed(e) ? [{ label: `Feed it a ${f.one}`, right: `${G.save.eggs.food[e.from]}`, act: () => { feedEgg(e); audio.sfx('pickup'); } }] : []),
       ...(canSet(e) ? [{ label: 'Set a Hearth Stone in its nest', right: `${G.save.eggs.items.hearth}`, act: () => { setStone(e); audio.sfx('chest'); } }] : []),
       { label: 'Leave it in the straw', act: () => this.closeMenu() },
@@ -223,17 +222,17 @@ export const ui = {
   marketTab() {
     const s = G.save, ev = s.eggs;
     return { name: 'Eggs and food', title: 'Pip\'s crates', items: () => {
-      const st = marketStock(), full = ev.bag.length >= EGG.carry, fp = 3 * EGG.foodPrice;
+      const st = marketStock(), fp = 3 * EGG.foodPrice;
       return [
-        ...st.eggs.map((o, i) => ({ o, full, label: o.sold ? `<s>${eggName(o)}</s>` : eggName(o), right: o.sold ? 'Sold' : `${regionGlyph(o.from)} ${o.price} motes`, disabled: o.sold || full || s.motes < o.price,
-          act: () => { if (buyEgg(i)) { audio.sfx('pickup'); this.toast(`Bought a ${eggName(o).toLowerCase()} from ${regionName(o.from)}. It rides in your satchel.`, 'gold', 3.5); } } })),
+        ...st.eggs.map((o, i) => ({ o, label: o.sold ? `<s>${eggName(o)}</s>` : eggName(o), right: o.sold ? 'Sold' : `${regionGlyph(o.from)} ${o.price} motes`, disabled: o.sold || s.motes < o.price,
+          act: () => { if (buyEgg(i)) { audio.sfx('pickup'); this.toast(`Bought a ${eggName(o).toLowerCase()} from ${regionName(o.from)}. It goes straight to Oona\'s pen.`, 'gold', 3.5); } } })),
         ...openRegions().map((b) => ({ food: b, label: `3 ${FOOD[b].name}`, right: `${fp} motes`, disabled: s.motes < fp || (ev.food[b] || 0) >= EGG.pantry, act: () => { if (buyFood(b)) audio.sfx('pickup'); } })),
         { item: 'hearth', label: ITEMS.hearth.name, right: st.hearth ? `${EGG.hearthPrice} motes` : 'Sold', disabled: !st.hearth || s.motes < EGG.hearthPrice, act: () => { if (buyHearth()) audio.sfx('chest'); } },
       ];
     },
     side: (it) => {
       if (!it) return '';
-      if (it.o) return this.eggSide(it.o, `<p>${it.o.sold ? 'Sold.' : `Price: <b>${it.o.price}</b> motes`}</p>${it.full && !it.o.sold ? '<p style="color:#ff9a8a">Your satchel is full. Settle your eggs in the Kith pen first.</p>' : ''}<p style="color:var(--dim)">Pip restocks his crates whenever you rest at a Waystone. Eggs from further regions cost more.</p>`);
+      if (it.o) return this.eggSide(it.o, `<p>${it.o.sold ? 'Sold.' : `Price: <b>${it.o.price}</b> motes`}</p><p style="color:var(--dim)">Pip restocks his crates whenever you rest at a Waystone. Eggs from further regions cost more.</p>`);
       if (it.food) return `<h3>${FOOD[it.food].name}</h3><p>${FOOD[it.food].desc}</p><p>You carry ${ev.food[it.food] || 0} (at most ${EGG.pantry}).</p>`;
       return `<h3>${ITEMS.hearth.name}</h3><p>${ITEMS.hearth.desc}</p><p>You carry ${ev.items.hearth || 0}.</p>`;
     } };
@@ -259,7 +258,7 @@ export const ui = {
   },
   pauseMenu(tab = 0) {
     const s = G.save, p = G.player;
-    this.openMenu({ pause: true, tab, foot: () => `Motes ${s.motes} &nbsp; Skill Sigils ${s.sigils} &nbsp; Eggs ${s.eggs.bag.length} / ${EGG.carry}`, tabs: [
+    this.openMenu({ pause: true, tab, foot: () => `Motes ${s.motes} &nbsp; Skill Sigils ${s.sigils} &nbsp; Eggs in the pen ${s.eggs.pen.length}`, tabs: [
       { name: 'Status', title: 'Wren, Blade of the Kith', items: () => [
         { label: 'Resume', act: () => this.closeMenu(true) },
         { label: 'Save game', act: () => { G.game.save(); this.toast('Game saved.'); } },
@@ -271,7 +270,7 @@ export const ui = {
         { label: 'Graphics: ' + (G.opts.quality ? 'High' : 'Fast'), act: () => { G.opts.quality = G.opts.quality ? 0 : 1; storeOpts(G.opts); G.game.applyQuality(); } },
         { label: 'Toggle fullscreen', act: () => { if (document.fullscreenElement) document.exitFullscreen(); else { const r = document.documentElement.requestFullscreen(); if (r && r.catch) r.catch(() => this.toast('Click this option with the mouse, or press Ctrl+Cmd+F, to go fullscreen.')); } } },
         { label: 'Quit to title', act: () => this.confirm('Save and return to the title screen?', () => { this.closeMenu(true); G.game.quit(); }) },
-      ], side: () => `<h3>Level ${s.level}</h3><table><tr><td>Health</td><td>${Math.ceil(p.hp)} / ${p.maxHp}</td></tr><tr><td>Sword power</td><td>${p.atkPow.toFixed(1)} (blade +${s.blade})</td></tr><tr><td>Experience</td><td>${Math.floor(s.xp)} / ${xpNext(s.level)}</td></tr>${WILD_KITH ? `<tr><td>Bond Threads</td><td>${s.threads}</td></tr>` : `<tr><td>Kith eggs</td><td>${s.eggs.bag.length} carried, ${s.eggs.pen.length} in the pen</td></tr>`}<tr><td>Shrines restored</td><td>${Object.keys(s.shrines).length} / 5</td></tr><tr><td>Kith bonded</td><td>${Object.values(s.dex).filter((v) => v === 2).length} / ${Object.keys(KITH).length}</td></tr><tr><td>Echo Shards</td><td>${Object.keys(s.shards).length} / 16</td></tr><tr><td>Hush Rifts sealed</td><td>${Object.keys(s.rifts).length} / 5</td></tr><tr><td>Abyss record</td><td>${s.abyssBest ? 'Floor ' + s.abyssBest : 'None'}</td></tr><tr><td>Time played</td><td>${fmtTime(s.playtime)}</td></tr></table><p style="margin-top:10px"><b>Objective:</b> ${objectiveFor(s).text}</p>` },
+      ], side: () => `<h3>Level ${s.level}</h3><table><tr><td>Health</td><td>${Math.ceil(p.hp)} / ${p.maxHp}</td></tr><tr><td>Sword power</td><td>${p.atkPow.toFixed(1)} (blade +${s.blade})</td></tr><tr><td>Experience</td><td>${Math.floor(s.xp)} / ${xpNext(s.level)}</td></tr>${WILD_KITH ? `<tr><td>Bond Threads</td><td>${s.threads}</td></tr>` : `<tr><td>Kith eggs</td><td>${s.eggs.pen.length} in the pen</td></tr>`}<tr><td>Shrines restored</td><td>${Object.keys(s.shrines).length} / 5</td></tr><tr><td>Kith bonded</td><td>${Object.values(s.dex).filter((v) => v === 2).length} / ${Object.keys(KITH).length}</td></tr><tr><td>Echo Shards</td><td>${Object.keys(s.shards).length} / 16</td></tr><tr><td>Hush Rifts sealed</td><td>${Object.keys(s.rifts).length} / 5</td></tr><tr><td>Abyss record</td><td>${s.abyssBest ? 'Floor ' + s.abyssBest : 'None'}</td></tr><tr><td>Time played</td><td>${fmtTime(s.playtime)}</td></tr></table><p style="margin-top:10px"><b>Objective:</b> ${objectiveFor(s).text}</p>` },
       { name: 'Skills', title: 'Blade Skills', items: () => SKILLS.map((k) => ({ label: k.name, right: s.skills[k.id] ? 'Learned' : `${k.cost} sigil${k.cost > 1 ? 's' : ''}`, disabled: !!s.skills[k.id] || s.sigils < k.cost, desc: k.desc, act: () => { s.sigils -= k.cost; s.skills[k.id] = 1; p.recalc(); audio.sfx('level'); this.toast(`Learned ${k.name}`, 'gold'); } })),
         side: (it) => `<h3>${it ? it.label : ''}</h3><p>${it ? it.desc : ''}</p><p>Skill Sigils: <b>${s.sigils}</b></p><p style="color:var(--dim)">Earn sigils by levelling up, finding Echo Shards, and sealing Hush Rifts.</p>` },
       { name: 'Kith', title: `Your Kith (party ${s.party.length} / ${partyMax()})`, items: () => this.kithItems(), side: (it) => this.kithSide(it && it.k) },
@@ -304,7 +303,7 @@ export const ui = {
   },
   merchantMenu() {
     const s = G.save; const buy = (cost, fn) => () => { s.motes -= cost; fn(); audio.sfx('pickup'); G.game.save(); };
-    this.openMenu({ tab: WILD_KITH ? 0 : 1, foot: () => `Motes ${s.motes} &nbsp; ${WILD_KITH ? `Threads ${s.threads} &nbsp; ` : ''}Eggs ${s.eggs.bag.length} / ${EGG.carry}`, tabs: [{ name: 'Wares', title: 'Pip\'s Wares', items: () => {
+    this.openMenu({ tab: WILD_KITH ? 0 : 1, foot: () => `Motes ${s.motes} &nbsp; ${WILD_KITH ? `Threads ${s.threads} &nbsp; ` : ''}Eggs in the pen ${s.eggs.pen.length}`, tabs: [{ name: 'Wares', title: 'Pip\'s Wares', items: () => {
       const sc = 600 + 400 * (s.sigilBuys || 0);
       return [
         ...(WILD_KITH ? [{ label: 'Bond Thread', right: '25 motes', disabled: s.motes < 25, desc: 'Needed to begin a Bond Rite with a weakened wild Kith.', act: buy(25, () => s.threads++) },

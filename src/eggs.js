@@ -5,14 +5,16 @@
 // shows its region (colours) and rarity (plain, speckled, shimmering), not which Kith is inside; the
 // Kith comes from its region's table (KTABLE), so eggs are local, with chance on top.
 //
-// Hatching: eggs ride in Wren's satchel (EGG.carry) to the Kith pen in Lanternrest (EGG.nests). Each
-// egg has its own recipe, drawn from its pattern (EGG.hatch): steps walked while it sits in the pen,
-// food from its own region (gathered from bushes or bought from Pip), and for shimmering eggs a Hearth
-// Stone in its nest and its region's shrine restored. Warm eggs (story gifts and warm nests) hatch as
-// soon as they are settled. Visiting the pen hatches every ready egg. A Kith you already have does not
-// hatch twice: your own one gains experience instead (EGG.dupXp).
+// Hatching: a found egg goes straight to the Kith pen in Lanternrest (the Lantern charm carries it home;
+// past EGG.nests the rest wait in Oona's basket). Each egg has its own recipe, drawn from its pattern
+// (EGG.hatch): steps walked since it was found, food from its own region (gathered from bushes or bought
+// from Pip, given at the pen), and for shimmering eggs a Hearth Stone in its nest and its region's shrine
+// restored. Warm eggs (story gifts and warm nests) are ready at once. Ready eggs hatch, each in a short
+// scene, the next time you rest at any Waystone or visit the pen. A Kith you already have does not hatch
+// twice: your own one gains experience instead (EGG.dupXp).
 //
-// Save data: G.save.eggs = { bag, pen, next, pity, stock, walk, food, items, nests, picked, gifts }.
+// Save data: G.save.eggs = { pen, next, pity, stock, walk, food, items, nests, picked, gifts } (bag is
+// left from when eggs were carried; save.js moves old carried eggs into the pen).
 import * as THREE from 'three';
 import { G } from './state.js';
 import { KITH, KTABLE, KZONES, SPRINGS, BIOME, ORDER, VEIL_REQ, EL, MAX_KITH_LEVEL, kithName, kithXpNext } from './data.js';
@@ -21,11 +23,12 @@ import { fx } from './fx.js';
 import { weighted, clamp } from './util.js';
 import { spawnPickupObj } from './combat.js';
 import { addKith, summonActive, giveKithXp } from './kith.js';
+import { makeKithModel, animate } from './models.js';
+import { cut, nearHero, besideHero } from './cutscene.js';
 import { BLOCKOUT } from './blockout/flag.js';
 
 export const EGG = {
-  carry: 6,      // eggs Wren can carry at once
-  nests: 12,     // nests in the Kith pen
+  nests: 12,     // nests in the Kith pen (more eggs wait in Oona's basket)
   // chance that a defeated foe leaves an egg, by type (training dummies and Brannoc never do)
   drop: { husk: 0.03, skitter: 0.02, spitter: 0.03, brute: 0.08, warder: 0.06, wraith: 0.06 },
   elite: 3,      // elites are this many times likelier
@@ -74,7 +77,7 @@ const EL_REGION = { verdant: 'meadow', ember: 'ember', tide: 'tide', storm: 'sto
 export const GIFTS = {
   brannoc: { npc: 'smith', sp: 'cinderpup', from: 'ember', lv: 2, when: (s) => s.quest >= 1 && !s.kith.some((k) => k.species === 'cinderpup'),
     lines: [['Brannoc', 'One more thing. A Cinderpup laid an egg in my coal and wandered off. It has been warm in there all week.'],
-      ['Brannoc', 'Take it to Oona\'s pen. It is ready: it will hatch the moment it is settled. Ghorn\'s roots fear fire, and that little one will be all fire.']] },
+      ['Brannoc', 'I have sent it over to Oona\'s pen. It is ready: rest at a Waystone and it will hatch. Ghorn\'s roots fear fire, and that little one will be all fire.']] },
 };
 
 // Nests in Vael: one in every Kith grove (KZONES, same order), plus warm nests that hold the story's
@@ -139,8 +142,8 @@ export function isReady(e) {
 // the egg's recipe as a checklist, for the menus: { label, done, note }
 export function needsOf(e) {
   const n = need(e), ev = S(), list = [];
-  if (e.warm) { list.push({ label: 'Still warm: it hatches as soon as it is settled', done: e.penAt != null }); return list; }
-  list.push({ label: `Walk ${n.steps} steps while it is in the pen`, done: stepsDone(e) >= n.steps, note: e.penAt == null ? 'counts once it is settled' : `${stepsDone(e)} / ${n.steps}` });
+  if (e.warm) { list.push({ label: 'Still warm: it hatches the next time you rest', done: true }); return list; }
+  list.push({ label: `Walk ${n.steps} steps`, done: stepsDone(e) >= n.steps, note: `${stepsDone(e)} / ${n.steps}` });
   if (n.food) list.push({ label: `${n.food} ${n.food === 1 ? FOOD[e.from].one : FOOD[e.from].name}`, done: (e.fed || 0) >= n.food, note: `fed ${e.fed || 0} / ${n.food}, you carry ${ev.food[e.from] || 0}` });
   if (n.item) list.push({ label: `A ${ITEMS[n.item].name} in its nest`, done: !!e.set, note: e.set ? 'in place' : `you carry ${ev.items[n.item] || 0}` });
   if (n.shrine) list.push({ label: `${SHRINE_NAME[n.shrine][0].toUpperCase() + SHRINE_NAME[n.shrine].slice(1)} restored`, done: !!G.save.shrines[n.shrine] });
@@ -153,58 +156,77 @@ export function setStone(e) { if (!canSet(e)) return false; S().items[need(e).it
 // feed and set stones for every egg in the pen, as far as the pantry goes
 export function tendAll() { let n = 0; for (const e of S().pen) { while (feedEgg(e)) n++; if (setStone(e)) n++; } return n; }
 
-// hatch one egg: a new Kith, or experience for the one you already have. Returns dialogue lines.
+// hatch one egg: a new Kith, or experience for the one you already have. The change happens at once;
+// hatchScene shows it.
 export function hatch(e) {
   const s = G.save, ev = S(); ev.pen = ev.pen.filter((x) => x !== e);
   const sp = e.sp || rollTier(e.from, e.tier).sp, name = KITH[sp].name, have = s.kith.find((k) => k.species === sp);
-  const lines = [['', `The ${eggName(e).toLowerCase()} rocks in its nest, then cracks open.`]];
+  let r;
   if (have) {
     giveKithXp(have, kithXpNext(have.level) * EGG.dupXp[e.tier]);
-    lines.push(['', `A little ${name} tumbles out and bounds straight to your ${kithName(have)}. They play until both are worn out.`], ['', `Your ${kithName(have)} grows stronger (Lv ${have.level}).`]);
+    r = { sp, card: { title: `A little ${name}`, sub: `It bounds straight to your ${kithName(have)}, who grows stronger (Lv ${have.level}).` } };
   } else {
     const lv = clamp(e.lv || Math.max(2, s.level - 1), 1, MAX_KITH_LEVEL), { joined } = addKith(sp, lv);   // hatchlings join a little below your own level
-    if (joined && !G.comp) summonActive();
-    lines.push(['', `A ${name} tumbles out and blinks up at you.`], ['', joined ? `${name} will walk beside you. (Lv ${lv})` : `Your party is full, so ${name} stays in the grove with Oona until you call for it. (Lv ${lv})`]);
+    r = { sp, joined, card: { title: name, sub: joined ? `Lv ${lv}. It walks beside you now.` : `Lv ${lv}. Your party is full, so it waits in Oona's grove.` } };
   }
-  refreshViews(); save(); return lines;
+  refreshViews(); save(); return r;
+}
+// the hatch, shown: the egg appears in front of Wren, rocks, cracks, and the Kith hops out
+function hatchScene(e, r, then) {
+  const p = G.player; let egg = null, kith = null, base = null, t = 0;
+  cut.play([
+    { do: () => { base = nearHero(2.2); egg = eggMesh(e, 1.6); egg.position.copy(base); G.scene.add(egg); } },
+    { shot: { pos: besideHero(0.4, 6.2, 2.6), look: besideHero(1.4, 0, 0.8) }, t: 0.6 },   // side on: Wren and the egg both in frame
+    { for: 1.5, tick: (k, dt) => { t += dt; egg.rotation.z = Math.sin(t * (8 + 12 * k)) * (0.06 + 0.24 * k); } },
+    { do: () => {
+      const [shell, mark] = SHELL[e.from] || SHELL.meadow, at = { x: base.x, y: base.y + 0.6, z: base.z };
+      fx.burst(at, shell, 26, { speed: 5 }); fx.burst(at, mark, 14, { speed: 4 }); fx.ring(base, 0xfff2c0, 0.3, 2.4, 0.5, true); audio.sfx('bound');
+      G.scene.remove(egg); egg = null;
+      kith = makeKithModel(r.sp, false); kith.root.position.copy(base); kith.root.rotation.y = Math.atan2(p.pos.x - base.x, p.pos.z - base.z); G.scene.add(kith.root);
+    } },
+    { for: 0.9, tick: (k, dt) => { t += dt; kith.root.position.y = base.y + Math.abs(Math.sin(k * Math.PI * 2)) * 0.7 * (1 - k); animate(kith, { t, run: 0 }, dt); } },
+    { card: r.card, t: 2.6, tick: (k, dt) => { t += dt; animate(kith, { t, run: 0 }, dt); } },
+  ], () => {
+    if (egg) G.scene.remove(egg); if (kith) G.scene.remove(kith.root);
+    if (r.joined && !G.comp) summonActive();
+    if (then) then();
+  });
 }
 
 // ---------------------------------------------------------------- eggs from defeated foes
-let fullT = -1e9;
-const satchelFull = () => { if (G.time - fullT > 60) { fullT = G.time; G.ui.toast(`Your satchel is full (${EGG.carry} eggs). Bring your eggs to the Kith pen in Lanternrest.`, '', 5); } };
 export function eggOnKill(e) {
   const ev = S(); if (!ev) return;
   const chance = e.boss ? 1 : (EGG.drop[e.type] || 0) * (e.elite ? EGG.elite : 1);
   if (!chance) return;
   if (!(e.boss || Math.random() < chance || ev.pity + 1 >= EGG.pity)) { ev.pity++; return; }
-  if (ev.bag.length >= EGG.carry) { satchelFull(); return; }   // the pity count stays put, so the next kill with room gets one
   ev.pity = 0;
   const from = regionHere(e.pos.x, e.pos.z), lean = e.boss ? EGG.lean.boss : e.elite ? EGG.lean.elite : EGG.lean.foe;
   const egg = newEgg(rollEgg(from, lean, e.boss ? 2 : 1), 'found');
   fx.burst({ x: e.pos.x, y: e.pos.y + 1, z: e.pos.z }, SHELL[from][1], 14, { speed: 4 });
   spawnPickupObj(e.pos, eggMesh(egg, 1.25), (quiet) => gainEgg(egg, quiet));
 }
+// every egg goes straight home to the pen, and its steps count from now
+function home(egg) { const ev = S(); egg.penAt = Math.floor(G.save.playtime); egg.walk0 = ev.walk; ev.pen.push(egg); refreshViews(); }
 function gainEgg(egg, quiet, extra = '') {
-  const ev = S(); if (ev.bag.length >= EGG.carry) return false;
-  ev.bag.push(egg);
-  if (!quiet) { audio.sfx('chest'); G.ui.toast(`Found a ${eggName(egg).toLowerCase()} from ${regionName(egg.from)}. (${ev.bag.length} / ${EGG.carry} in your satchel)${extra}`, 'gold', 4); G.game.tip('egg'); }
+  home(egg);
+  if (!quiet) { audio.sfx('chest'); G.ui.toast(`A ${eggName(egg).toLowerCase()} from ${regionName(egg.from)}! It goes straight to Oona's pen.${extra}`, 'gold', 4); G.game.tip('egg'); }
   save(); return true;
 }
+// a few eggs for testing (window.dbg.egg)
+export function debugEgg(n = 1, from = 'meadow', tier) { for (let i = 0; i < n; i++) home(newEgg(tier ? rollTier(from, tier) : rollEgg(from, 1), 'found')); save(); }
 
 // ---------------------------------------------------------------- gifts, nests and food bushes
 export const giftDue = (key) => { const g = GIFTS[key], s = G.save; return !!g && !!s && !s.eggs.gifts[key] && g.when(s); };
 export function giveGift(key) {
   const g = GIFTS[key], ev = S();
-  if (ev.bag.length >= EGG.carry) { G.ui.toast('Your satchel is full. Make room for an egg first.', '', 4); return false; }
-  ev.gifts[key] = 1; gainEgg(newEgg({ sp: g.sp, from: g.from, tier: KITH[g.sp].rar, warm: true, lv: g.lv }, 'gift'), false, ' It is warm.'); return true;
+  ev.gifts[key] = 1; gainEgg(newEgg({ sp: g.sp, from: g.from, tier: KITH[g.sp].rar, warm: true, lv: g.lv }, 'gift'), false, ' It is warm: rest at a Waystone and it hatches.'); return true;
 }
 function takeNest(key, def, from) {
   const ev = S(); if (ev.nests[key]) return;
-  if (ev.bag.length >= EGG.carry) { fullT = -1e9; satchelFull(); audio.sfx('deny'); return; }
   const f = def.from || from, sp = def.sp || (def.table && weighted(def.table));
   const r = sp ? { sp, from: f, tier: KITH[sp].rar } : rollTier(f, def.tier || 1);
   ev.nests[key] = 1;
-  gainEgg(newEgg({ ...r, warm: !!def.warm, lv: def.lv }, 'nest'), false, def.warm ? ' It is still warm: it will hatch as soon as it is in the pen.' : '');
+  gainEgg(newEgg({ ...r, warm: !!def.warm, lv: def.lv }, 'nest'), false, def.warm ? ' It is still warm: rest at a Waystone and it hatches.' : '');
   refreshViews();
 }
 function gather(key, from) {
@@ -248,29 +270,18 @@ export function addForage(A, parent, key, from, x, y, z) {
 }
 
 // ---------------------------------------------------------------- the Kith pen
-export function settleEggs() {
-  const ev = S(), n = Math.min(EGG.nests - ev.pen.length, ev.bag.length);
-  if (n <= 0) return 0;
-  for (const e of ev.bag.splice(0, n)) { e.penAt = Math.floor(G.save.playtime); e.walk0 = ev.walk; ev.pen.push(e); }
-  refreshViews(); save(); return n;
-}
 export function releaseEgg(id) {
   const ev = S(), i = ev.pen.findIndex((e) => e.id === id); if (i < 0) return;
   ev.pen.splice(i, 1); refreshViews(); save();
 }
-export const penLabel = () => { const n = S().bag.length, room = EGG.nests - S().pen.length, k = Math.min(n, room); return k ? `Settle ${k === 1 ? 'an egg' : k + ' eggs'} in the Kith pen` : S().pen.some(isReady) ? 'Hatch the eggs in the Kith pen' : 'Look in the Kith pen'; };
-// walking up to the pen: settle what you carry, hatch whatever is ready, then show the nests
-export function openPen(at) {
-  const n = settleEggs();
-  if (n) { audio.sfx('pickup'); G.ui.toast(`You settle ${n === 1 ? 'an egg' : n + ' eggs'} into the warm straw.`, 'gold', 3); }
-  if (S().bag.length) G.ui.toast(`Every nest is taken. ${S().bag.length === 1 ? 'An egg stays' : S().bag.length + ' eggs stay'} in your satchel.`, '', 4);
-  hatchReady(at, () => G.ui.penMenu());
-}
-export function hatchReady(at, then) {
-  const ready = S().pen.filter(isReady); if (!ready.length) { if (then) then(); return; }
-  const lines = []; for (const e of ready) lines.push(...hatch(e));
-  if (at) { fx.column(at, 0xffe6a8, 5, 50); fx.burst({ x: at.x, y: at.y + 1, z: at.z }, 0xfff2c0, 30, { speed: 5 }); }
-  audio.sfx('bound'); G.ui.say(lines, then);
+export const penLabel = () => (S().pen.some(isReady) ? 'Hatch the eggs in the Kith pen' : 'Look in the Kith pen');
+// visiting the pen: hatch whatever is ready, then show the nests
+export function openPen() { if (!hatchReady(() => G.ui.penMenu())) G.ui.penMenu(); }
+// every ready egg hatches, one scene each (resting at a Waystone, visiting the pen); returns how many
+export function hatchReady(then) {
+  const ready = S().pen.filter(isReady);
+  ready.forEach((e, i) => hatchScene(e, hatch(e), i === ready.length - 1 ? then : null));
+  return ready.length;
 }
 
 // ---------------------------------------------------------------- Pip's crates
@@ -286,8 +297,8 @@ export function marketStock() {
   return ev.stock;
 }
 export function buyEgg(i) {
-  const s = G.save, o = marketStock().eggs[i]; if (!o || o.sold || s.motes < o.price || s.eggs.bag.length >= EGG.carry) return false;
-  s.motes -= o.price; o.sold = true; s.eggs.bag.push(newEgg(o, 'bought')); save(); return true;
+  const s = G.save, o = marketStock().eggs[i]; if (!o || o.sold || s.motes < o.price) return false;
+  s.motes -= o.price; o.sold = true; home(newEgg(o, 'bought')); save(); return true;
 }
 export function buyFood(from, n = 3) {
   const s = G.save, have = s.eggs.food[from] || 0, k = Math.min(n, EGG.pantry - have), cost = k * EGG.foodPrice;

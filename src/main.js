@@ -20,7 +20,8 @@ import { rival } from './rival.js';
 import { finale } from './finale.js';
 import { BLOCKOUT } from './blockout/flag.js';
 import { blockout } from './blockout/blockout.js';
-import { eggOnKill, restockMarket, refreshPens, rollEgg, EGG, eggTick, refillForage, giftDue, giveGift, GIFTS, addItem } from './eggs.js';
+import { eggOnKill, restockMarket, refreshPens, eggTick, refillForage, giftDue, giveGift, GIFTS, addItem, hatchReady, debugEgg } from './eggs.js';
+import { cut, rewardScene } from './cutscene.js';
 import { clamp, damp, lerp, smooth, angLerp, angDiff, rand, pick, weighted } from './util.js';
 
 // ---------------------------------------------------------------- renderer + scene
@@ -98,6 +99,7 @@ function setFov(f) { if (camera.fov !== f) { camera.fov = f; camera.updateProjec
 function updateCamera(dt) {
   const c = G.cam;
   if (G.atTitle || !G.player) { setFov(60); titleT += dt; const a = titleT * 0.05, y = groundAt(0, 0); camera.position.set(Math.sin(a) * 62, y + 24, Math.cos(a) * 62); camera.lookAt(0, y + 9, 0); return; }
+  if (G.shot) { camera.position.copy(G.shot.pos); camera.lookAt(G.shot.look); return; }   // a short scene owns the camera (cutscene.js)
   const p = G.player, L = G.lock && !G.lock.dead ? G.lock : null, classic = isClassic();
   setFov(classic ? CLASSIC.fov : 60);
   if (classic) {
@@ -216,7 +218,7 @@ const game = {
   start(isNew) {
     audio.resume();
     if (isNew) { wipeSave(); G.save = newSave(); } else G.save = loadSave() || newSave();
-    refreshPens();   // the Kith pen shows this save's eggs
+    refreshPens(); cut.clear();   // the Kith pen shows this save's eggs; no scene left over
     G.run = null; G.artCd = {}; ui.stack.length = 0; ui.el.tmenu.innerHTML = ''; ui.el.menu.classList.add('hidden'); ui.el.menu._chidden = true;
     if (!G.player) G.player = new Player(); else G.player.reset();
     const p = G.player; p.model.root.visible = true; p.fullRestore(); p.gauge = 0;
@@ -228,7 +230,7 @@ const game = {
     if (!audio.running) setTimeout(() => { if (!audio.running) ui.toast('Click the game once to switch the sound on.', 'tip', 6); }, 2500);
   },
   quit() {
-    game.save(); clearEntities(); G.run = null; if (G.comp) { G.comp.dispose(); G.comp = null; }
+    cut.clear(); game.save(); clearEntities(); G.run = null; if (G.comp) { G.comp.dispose(); G.comp = null; }
     const home = getRegion('meadow'); if (G.area !== home) enterArea(home, 9, -9); home.resetZones();
     G.player.model.root.visible = false; ui.showHud(false); document.getElementById('title').classList.remove('hidden'); G.atTitle = true; G.mode = 'title'; game.setMood('title'); ui.titleMenu(true);
   },
@@ -249,7 +251,7 @@ const game = {
       brute: `Brutes hit too hard to trade blows with. Tap ${g('guard')} just before a blow lands to parry, then strike back.`,
       warder: `Warders block anything from the front. Hold ${g('heavy')} for a guard-breaking thrust, or get behind them.`,
       wraith: `Wraiths blink around you. Stay locked on with ${g('lock')}, and dodge at the very last instant.`,
-      egg: `A Kith egg! It rides in your satchel (up to ${EGG.carry}). Bring eggs to Keeper Oona's pen in Lanternrest, where they are kept until they hatch.`,
+      egg: 'A Kith egg! It goes straight to Keeper Oona\'s pen in Lanternrest. When it is ready, it hatches the next time you rest at a Waystone.',
     };
     if (!T[id]) return;
     s.tips[id] = 1; ui.toast(T[id], 'tip', 7.5);
@@ -317,6 +319,7 @@ const game = {
   rest(id) {
     const p = G.player; G.save.respawn = id; clearEntities(); G.world.respawnAll(); p.fullRestore(); G.artCd = {}; restockMarket(); refillForage(); game.save();
     audio.sfx('heal'); fx.column(p.pos, 0x6ff0c8, 5, 40); ui.toast('Rested. Your journey is saved.', 'gold');
+    hatchReady();   // ready eggs hatch while you rest (eggs.js)
   },
   // walking far enough into a pass loads the region on the other side (world.js)
   changeRegion(id) {
@@ -329,7 +332,8 @@ const game = {
     const s = G.save, r = ch.reward; s.chests[ch.id] = 1; ch.opened = true; ch.lid.rotation.x = -1.9; audio.sfx('chest');
     const pos = ch.lid.parent.position; dropMotes(pos, r.motes, 0); fx.column(pos, 0xffd98a, 3, 30);
     let msg = `Found ${r.motes} motes`; if (r.threads) { s.threads += r.threads; msg += `, ${r.threads} Bond Threads`; } if (r.sigil) { s.sigils += r.sigil; msg += ', a Skill Sigil'; } if (r.hearth) { addItem('hearth', r.hearth); msg += ', a Hearth Stone'; }
-    ui.toast(msg + '.', 'gold', 3.5); game.save();
+    const best = r.hearth ? 'A Hearth Stone' : r.sigil ? 'A Skill Sigil' : `${r.motes} Motes`;
+    rewardScene(best, msg.replace(/^Found /, '') + '.', r.hearth ? 0xffa050 : r.sigil ? 0x9adfff : 0xffd98a); game.save();
   },
   takeShard(sh) {
     const s = G.save; s.shards[sh.id] = 1; s.sigils++; audio.sfx('chest'); fx.column({ x: sh.x, y: sh.y, z: sh.z }, 0x9adfff, 8, 60);
@@ -467,7 +471,7 @@ function frame(now) {
         }
       }
     }
-    updateCamera(raw); updateEnv(raw); fx.update(dt, raw); ui.update(raw); audio.update(raw, G.combatT > 0 && G.mode === 'play');
+    cut.update(raw); updateCamera(raw); updateEnv(raw); fx.update(dt, raw); ui.update(raw); audio.update(raw, G.combatT > 0 && G.mode === 'play');
     if (FELT.on) { feltFrame(raw); feltRender(renderer, scene, camera); } else renderer.render(scene, camera);
   } catch (e) { showError(e); }
 }
@@ -499,7 +503,7 @@ window.dbg = {
   open: () => { for (const id of SHRINE_ORDER) { G.save.shrines[id] = true; G.save.relics[id] = true; } G.save.quest = 6; G.world.refresh(); G.player.recalc(); },
   kith: (sp, l = 5) => { K.addKith(sp, l); if (!G.comp) K.summonActive(); },
   map: (id, spawn) => blockout.go(id, spawn),   // blockout only: jump to a map
-  egg: (n = 1, from = 'meadow') => { const b = G.save.eggs.bag; for (let i = 0; i < n && b.length < EGG.carry; i++) b.push({ id: G.save.eggs.next++, ...rollEgg(from, 1), how: 'found', at: 0, fed: 0, set: false }); },   // put eggs in the satchel
+  egg: (n = 1, from = 'meadow', tier) => debugEgg(n, from, tier),   // eggs straight into the pen
   food: (n = 10) => { for (const b in BIOME) G.save.eggs.food[b] = n; G.save.eggs.items.hearth = 3; }, walk: (n = 1000) => { G.save.eggs.walk += n; },   // egg helpers
 };
 requestAnimationFrame(frame);

@@ -21,7 +21,12 @@ export function newSave() {
   };
 }
 // a stored save on top of a fresh one, so fields added since it was written get their defaults
-const fill = (s) => { const n = newSave(), out = { ...n, ...s }; out.eggs = { ...n.eggs, ...(s.eggs || {}) }; return out; };
+const fill = (s) => {
+  const n = newSave(), out = { ...n, ...s }; out.eggs = { ...n.eggs, ...(s.eggs || {}) };
+  // eggs used to be carried in a satchel; they now go straight to the pen, counting steps from here
+  if (out.eggs.bag && out.eggs.bag.length) { for (const e of out.eggs.bag) { e.penAt = out.playtime || 0; e.walk0 = out.eggs.walk || 0; } out.eggs.pen = [...(out.eggs.pen || []), ...out.eggs.bag]; out.eggs.bag = []; }
+  return out;
+};
 export function loadSave() {
   try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 1) return fill(s); } catch (e) { /* no save */ }
   // the first time, the blockout borrows a copy of your real save (your hero and Kith); it only ever writes its own
@@ -89,7 +94,7 @@ function sanitize(o) {
   if (!s.party.length && s.kith.length) s.party.push(s.kith[0].id);
   s.active = i(o.active, 0, Math.max(0, s.party.length - 1), 0); s.nextId = Math.max(0, ...ids) + 1;
   s.respawn = typeof o.respawn === 'string' && s.waystones[o.respawn] === true && wayIds.has(o.respawn) ? o.respawn : 'village';
-  // Kith eggs: only real species and regions, at most EGG.carry carried and EGG.nests in the pen (eggs.js); Pip's crates simply restock
+  // Kith eggs: only real species and regions, at most 60 in the pen (eggs.js); Pip's crates simply restock
   const eo = o.eggs && typeof o.eggs === 'object' ? o.eggs : {}; let eid = 1;
   const tag = (v) => typeof v === 'string' && /^[a-z0-9:_-]{1,40}$/.test(v), counts = (src, ok, max) => pick(src, ok, (v) => i(v, 0, max, 0));
   const egg = (e) => {
@@ -101,8 +106,8 @@ function sanitize(o) {
     if (nd) out.need = { steps: i(nd.steps, 0, 99999, 0), food: i(nd.food, 0, 9, 0), item: nd.item === 'hearth' ? 'hearth' : null, shrine: own(SHRINES, nd.shrine) ? nd.shrine : null };
     return out;
   };
-  s.eggs.bag = (Array.isArray(eo.bag) ? eo.bag.slice(0, 6) : []).map(egg).filter(Boolean);
-  s.eggs.pen = (Array.isArray(eo.pen) ? eo.pen.slice(0, 12) : []).map(egg).filter(Boolean);
+  s.eggs.pen = [...(Array.isArray(eo.pen) ? eo.pen : []), ...(Array.isArray(eo.bag) ? eo.bag : [])].slice(0, 60).map(egg).filter(Boolean);   // carried eggs (older saves) join the pen
+  for (const e of s.eggs.pen) if (e.penAt == null) { e.penAt = s.playtime; e.walk0 = n(eo.walk, 0, 1e9, 0); }
   s.eggs.next = eid; s.eggs.pity = i(eo.pity, 0, 999, 0); s.eggs.walk = n(eo.walk, 0, 1e9, 0);
   s.eggs.food = counts(eo.food, (k) => own(BIOME, k), 99); s.eggs.items = counts(eo.items, (k) => k === 'hearth', 99);
   s.eggs.nests = pick(eo.nests, tag, () => 1); s.eggs.picked = pick(eo.picked, tag, () => 1); s.eggs.gifts = pick(eo.gifts, tag, () => 1);

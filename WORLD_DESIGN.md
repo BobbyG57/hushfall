@@ -59,7 +59,7 @@ which is the first half of the chapter rhythm in STORY.md:
 2. **Arrive.** Someone who lives at the edge (Tamsin the charcoal burner, Fisher
    Ide, a grey villager).
 3. **Learn.** The chapter's new enemy, alone (the first Brute, Warder, Wraith).
-4. **Prepare.** A warm egg of the counter element in a nest, right before you need it. It hatches as soon as it reaches the pen in Lanternrest (wild Kith are switched off; Kith come from eggs, see `src/eggs.js`).
+4. **Prepare.** A warm egg of the counter element in a nest, right before you need it, with a Waystone beside it: the egg goes straight to the pen, and resting at that Waystone hatches it (wild Kith are switched off; Kith come from eggs, see `src/eggs.js`).
 5. **Use the counter as a key.** One small element puzzle on the main road.
 6. **Threshold.** A Waystone, a vista of the biome, then the Hush veil.
 

@@ -1,6 +1,8 @@
 // Plays the blockout of the crafted map: builds a map when you walk into it, keeps what you solved
 // while the page is open (reloading resets every puzzle), and lends Kith for the element puzzles.
+import * as THREE from 'three';
 import { G } from '../state.js';
+import { cut } from '../cutscene.js';
 import { KITH, EL, kithName } from '../data.js';
 import { addKith, partyMax, summonActive } from '../kith.js';
 import { audio } from '../audio.js';
@@ -18,12 +20,24 @@ function create(id, spawn) {
   return { A, x, z, yaw: s.yaw };
 }
 
+// The first time you arrive in a map, the camera leaves you, swings over to the map's focus (its goal, or
+// the lock you will need a key for) with a line about it, then comes back. A map sets it with
+// focus: { x, z, h, text } in cells (maps.js). Seen once per save.
+function arrival(A, id) {
+  const f = A.m.focus, s = G.save; if (!f || s.tips['look' + id]) return; s.tips['look' + id] = 1;
+  const p = G.player, fx = (f.x + 0.5) * CS, fz = (f.z + 0.5) * CS, target = new THREE.Vector3(fx, A.heightAt(fx, fz) + (f.h || 1.5), fz);
+  const dx = fx - p.pos.x, dz = fz - p.pos.z, d = Math.hypot(dx, dz) || 1, ux = dx / d, uz = dz / d, reach = Math.min(d * 0.35, 16);
+  const behind = new THREE.Vector3(p.pos.x - ux * 6, p.pos.y + 4.5, p.pos.z - uz * 6), hero = new THREE.Vector3(p.pos.x, p.pos.y + 1.4, p.pos.z);
+  const over = new THREE.Vector3(p.pos.x + ux * reach - uz * 4, p.pos.y + 7 + d * 0.05, p.pos.z + uz * reach + ux * 4);
+  cut.play([{ shot: { pos: behind, look: hero }, t: 0 }, { shot: { pos: over, look: target }, t: 1.8 }, { card: { sub: f.text }, t: 2.6 }]);
+}
+
 export const blockout = {
   maps: MAPS,
   // the first map, straight from the title screen
   begin(id) {
     const { A, x, z, yaw } = create(MAPS[id] ? id : 'hub', 'start');
-    G.game.enterArea(A, x, z, yaw); this.banner(A);
+    G.game.enterArea(A, x, z, yaw); this.banner(A); arrival(A, MAPS[id] ? id : 'hub');
   },
   // said once per blockout save, after the title screen has gone
   intro() {
@@ -35,7 +49,7 @@ export const blockout = {
   },
   go(id, spawn) {
     if (!MAPS[id]) return;
-    G.game.travelTo(() => { const { A, x, z, yaw } = create(id, spawn); G.game.enterArea(A, x, z, yaw); this.banner(A); audio.sfx('gate', 0.6); });
+    G.game.travelTo(() => { const { A, x, z, yaw } = create(id, spawn); G.game.enterArea(A, x, z, yaw); this.banner(A); audio.sfx('gate', 0.6); arrival(A, id); });
   },
   banner(A) { G.ui.banner(A.m.name, A.m.sub, 3.8); },
   // a designer's tool: put a Kith of this element beside you, joining the party if needed

@@ -12,7 +12,8 @@ import { audio } from '../audio.js';
 import { spawnEnemy, spawnWild } from '../enemies.js';
 import { makeNpcModel, animate } from '../models.js';
 import { CS, K, WALKABLE, build, cellAt, heightAt as gridHeight } from './grid.js';
-import { makePen, openPen, penLabel, restockMarket, refillForage, addNest, addForage } from '../eggs.js';
+import { makePen, openPen, penLabel, restockMarket, refillForage, addNest, addForage, hatchReady } from '../eggs.js';
+import { rewardScene } from '../cutscene.js';
 
 const INTERIOR = { g1: 0x6c6a7c, g2: 0x78768a, rock: 0x4c495e, fog: 0x0e0c16, sun: 0xfff0dc, amb: 0.8, grass: 0x5a5a6a, el: 'none', mood: 'shrine' };
 const ROAD = { meadow: 0xcaa874, ember: 0x6e5046, tide: 0xe2d8b6, storm: 0xa6acb6, gloam: 0x5e5278, interior: 0x8e887c };
@@ -281,6 +282,7 @@ export function makeArea(m, st, ctl) {
       interact(o.x, o.h, o.z, 3.3, 'Rest at Waystone', () => {
         const p = G.player; st['rest_' + o.id] = 1; A.checkpoint = { x: o.x + 2.6, z: o.z + 2.6 }; p.fullRestore(); G.artCd = {};
         restockMarket(); refillForage(); audio.sfx('heal'); fx.column(p.pos, 0x6ff0c8, 5, 40); G.ui.toast('Rested. You will wake here if you fall.', 'gold');
+        hatchReady();   // ready eggs hatch while you rest
       });
     },
     camp(o) {
@@ -297,7 +299,7 @@ export function makeArea(m, st, ctl) {
       const lid = new THREE.Group(); lid.position.set(0, 0.7, -0.45); c.add(lid); mk(GEO.box, lit(0x8a5a34), 1.3, 0.3, 0.9, 0, 0, 0.45, lid);
       A.circles.push({ x: o.x, z: o.z, r: 0.8 }); A.anims.push(() => { lid.rotation.x += ((st[o.id] ? -1.9 : 0) - lid.rotation.x) * 0.2; });
       label(o.label || 'Chest', o.x, o.h + 2, o.z, { near: 10, far: 15 });
-      interact(o.x, o.h, o.z, 2.6, 'Open chest', () => { st[o.id] = 1; audio.sfx('chest'); fx.column({ x: o.x, y: o.h, z: o.z }, 0xffd98a, 3, 30); G.ui.toast(`Found ${o.reward || 'something'}. (A stand-in: the blockout gives nothing real.)`, 'gold', 4); }, () => !st[o.id]);
+      interact(o.x, o.h, o.z, 2.6, 'Open chest', () => { st[o.id] = 1; audio.sfx('chest'); fx.column({ x: o.x, y: o.h, z: o.z }, 0xffd98a, 3, 30); const r = o.reward || 'something'; rewardScene(r[0].toUpperCase() + r.slice(1), 'A stand-in: the blockout gives nothing real.'); }, () => !st[o.id]);
     },
     shard(o) {
       const c = at(o.x, o.h, o.z), gem = mk(GEO.oct, glow(0xd8f6ff), 0.7, 1.1, 0.7, 0, 0.9, 0, c, false);

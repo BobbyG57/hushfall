@@ -77,8 +77,8 @@ export const MAPS = {
         'Bigger places (the kiln in Cinderwalk, every shrine, caves) are their own small interior maps behind a door.'] });
       p.obj(NOTE, 10, 32, { title: 'Kith eggs', lines: [
         'Kith come from eggs. Every map has nests (some in the open, the rarer ones past a puzzle or up a ledge), beaten monsters sometimes leave one, and Pip sells a few.',
-        'The shell shows the region (its colours) and how rare the Kith is (plain, speckled, shimmering), not which Kith is inside. Carry up to six to this pen.',
-        'Each egg has a recipe: steps walked while it sits here, a little food from its home (bushes refill when you rest), and for shimmering eggs a Hearth Stone and its region\'s shrine restored. Warm eggs hatch at once. A Kith you already have gives its experience to yours instead.'] });
+        'The shell shows the region (its colours) and how rare the Kith is (plain, speckled, shimmering), not which Kith is inside. A found egg goes straight to this pen.',
+        'Each egg has a recipe: steps walked since you found it, a little food from its home (given here; bushes refill when you rest), and for shimmering eggs a Hearth Stone and its region\'s shrine restored. Warm eggs are ready at once. Ready eggs hatch, in a short scene, the next time you rest at a Waystone. A Kith you already have gives its experience to yours instead.'] });
       p.obj(NOTE, 12, 29, { title: 'Kith roost (blockout tool)', lines: [
         'Element puzzles need the right Kith beside you. These four pedestals lend you one of each element, so every map can be tried from the start.',
         'In the real game this would be your party: chosen at a Waystone before you set out, which makes picking a party part of the puzzle.'] });
@@ -89,6 +89,7 @@ export const MAPS = {
   // ---------------------------------------------------------------- chapter 1: the meadow wilds
   stones: {
     name: 'The Old Stones', sub: 'Chapter 1: the meadow wilds and the Shrine of Roots', size: [40, 36], palette: 'meadow', seed: 23, lvl: 3,
+    focus: { x: 7, z: 4, text: 'The Shrine of Roots waits on the plateau, three up. The short way is behind brambles.' },
     keys: {
       h: { type: 'exit', to: 'hub', spawn: 'fromStones', label: 'Lanternrest' },
       b: { type: 'bramble' },
@@ -134,6 +135,7 @@ export const MAPS = {
   // ---------------------------------------------------------------- east: the transition to Emberridge
   east: {
     name: 'Cinderwalk', sub: 'Transition: the meadow dries into ash', size: [64, 30], palette: 'meadow', blend: { to: 'ember', axis: 'x', a: 0.15, b: 0.85 }, el: 'ember', seed: 31, lvl: 6,
+    focus: { x: 48, z: 14, text: 'Hush-fire fills the narrows, the only road on. Wood does not stop it.' },
     keys: {
       h: { type: 'exit', to: 'hub', spawn: 'fromEast', label: 'Lanternrest' },
       x: { type: 'exit', to: 'ember1', spawn: 'fromEast', label: 'Emberridge: Ashfoot' },
@@ -164,14 +166,15 @@ export const MAPS = {
       p.obj('door', 28, 8, { to: 'kiln', spawn: 'fromEast', label: 'Enter the old kiln' });
       p.obj('chest', 43, 4, { label: 'Ledge chest', reward: 'an Echo Shard' });
       p.obj('nest', 37, 22, { id: 'n1', warm: true, table: [['puddlefin', 70], ['shellgar', 30]], from: 'tide' });   // the counter, warm
-      p.obj('forage', 40, 20, { id: 'f1' }); p.obj('nest', 40, 4, { id: 'n2', tier: 2 });                            // a rarer nest on the bramble ledge
+      p.obj('forage', 40, 20, { id: 'f1' }); p.obj('nest', 40, 4, { id: 'n2', tier: 2 });
+      p.obj('way', 33, 13, { id: 'w0', name: 'Hot Springs' });   // rest here and the warm egg hatches, before the narrows                            // a rarer nest on the bramble ledge
       p.obj('camp', 42, 15, { list: ['brute'], lvl: 6 });
       p.obj('way', 52, 13, { name: 'Emberridge Gate' });
       p.obj(NOTE, 4, 12, { title: 'Cinderwalk', lines: [
         'A transition map: about thirty seconds of walking from the meadow to the mountain, with something to do on the way. Ground, trees and sky shift from meadow to ash as you go east.',
         'It holds the first half of the chapter rhythm: arrive (Tamsin), learn (the first Brute, alone), prepare (a warm Tide egg at the springs). The real fights and the shrine come after the veil.'] });
       p.obj(NOTE, 31, 9, { title: 'A door, not a hole', lines: ['The kiln is a building you enter. It loads as its own small map: three rooms with a crate, two braziers and a lever shortcut. A small dungeon with a real reward.'] });
-      p.obj(NOTE, 32, 18, { title: 'Prepare', lines: ['Tide beats Ember. A warm Tide egg waits in a nest at the springs, right before the only road on. Warm eggs hatch the moment they reach the pen, so the way on is: back to Lanternrest, hatch it, return.', 'If that trip feels like a chore, warm eggs could hatch on the spot instead.'] });
+      p.obj(NOTE, 32, 18, { title: 'Prepare', lines: ['Tide beats Ember. A warm Tide egg waits in a nest at the springs, right before the only road on. It goes straight to Oona\'s pen, and resting at the Hot Springs Waystone hatches it. No trip home.'] });
       p.obj(NOTE, 39, 12, { title: 'Learn', lines: ['The first Brute stands alone on the road. Its tip teaches parrying before Brutes come in packs.'] });
       p.obj(NOTE, 45, 12, { title: 'Hush-fire', lines: [
         'Hush-fire fills the narrows. Only a Tide blade puts it out: your Kith\'s element used on the world, not just on enemies.',
@@ -219,6 +222,7 @@ export const MAPS = {
   // ---------------------------------------------------------------- Emberridge, in three maps
   ember1: {
     name: 'Ashfoot', sub: 'Emberridge, map 1 of 3: the lower slopes', size: [52, 40], palette: 'ember', el: 'ember', seed: 41, lvl: 7,
+    focus: { x: 21.5, z: 2, h: 2, text: 'The road to The Flows climbs three terraces.' },
     keys: {
       w: { type: 'exit', to: 'east', spawn: 'fromEmber', label: 'Cinderwalk' },
       n: { type: 'exit', to: 'ember2', spawn: 'fromAsh', label: 'The Flows' },
@@ -261,6 +265,7 @@ export const MAPS = {
 
   ember2: {
     name: 'The Flows', sub: 'Emberridge, map 2 of 3: a river of lava', size: [48, 36], palette: 'ember', el: 'ember', seed: 53, lvl: 8,
+    focus: { x: 24, z: 16, text: 'A river of lava. Hop the stones in the west, or cool a path.' },
     keys: {
       s: { type: 'exit', to: 'ember1', spawn: 'fromFlows', label: 'Ashfoot' },
       n: { type: 'exit', to: 'ember3', spawn: 'fromFlows', label: 'The Crater' },
@@ -293,6 +298,7 @@ export const MAPS = {
 
   ember3: {
     name: 'The Crater', sub: 'Emberridge, map 3 of 3: the Shrine of Cinders', size: [44, 44], palette: 'ember', el: 'ember', seed: 67, lvl: 9,
+    focus: { x: 21.5, z: 17, h: 3, text: 'The Shrine of Cinders, on its island in the lava lake.' },
     keys: {
       s: { type: 'exit', to: 'ember2', spawn: 'fromCrater', label: 'The Flows' },
       c: { type: 'cool' },
@@ -321,6 +327,7 @@ export const MAPS = {
   // ---------------------------------------------------------------- south: the transition to Mirrormere
   south: {
     name: 'Reedmouth', sub: 'Transition: reeds, boardwalks and slow water', size: [36, 60], palette: 'meadow', blend: { to: 'tide', axis: 'z', a: 0.12, b: 0.7 }, el: 'tide', seed: 71, lvl: 11,
+    focus: { x: 18, z: 33, text: 'The drawbridge is up, and its winch crystal has gone dead.' },
     keys: {
       h: { type: 'exit', to: 'hub', spawn: 'fromSouth', label: 'Lanternrest' },
       x: { type: 'exit', to: null, label: 'Mirrormere', plan: 'Mirrormere would be three maps like Emberridge: the Shore, the Drowned Village, and the Mere Heart with the Shrine of Tides.' },
@@ -356,6 +363,7 @@ export const MAPS = {
       p.obj('block', 5, 26, { id: 'b1' }); p.obj('block', 7, 26, { id: 'b2' });
       p.obj('shard', 5, 33, { label: 'Echo Shard', via: 'two crates pushed into the water' });
       p.obj('nest', 7, 6, { id: 'n1', warm: true, sp: 'voltkit', from: 'storm' }); p.obj('forage', 15, 6, { id: 'f1' });   // the counter, warm
+      p.obj('way', 21, 13, { id: 'w0', name: 'Reedmouth Stream' });
       p.obj('nest', 14, 42, { id: 'n2', tier: 2, from: 'tide' });   // off the boardwalk, on the far side of the last island
       p.obj('way', 15, 49, { name: 'Mirrormere Shore' });
       p.obj(NOTE, 20, 4, { title: 'Reedmouth', lines: [
@@ -371,6 +379,7 @@ export const MAPS = {
   // ---------------------------------------------------------------- north: the transition to Stormreach
   north: {
     name: 'Windstair Foot', sub: 'Transition: switchbacks up to the storm', size: [40, 56], palette: 'meadow', blend: { to: 'storm', axis: '-z', a: 0.2, b: 0.75 }, el: 'storm', seed: 83, lvl: 16, levels: { C: 12 },
+    focus: { x: 19, z: 31, h: 3, text: 'A bare cliff, and a seed pod at its foot.' },
     keys: {
       h: { type: 'exit', to: 'hub', spawn: 'fromNorth', label: 'Lanternrest' },
       x: { type: 'exit', to: null, label: 'Stormreach', plan: 'Stormreach would be three maps: the Stair, the Spires (updrafts between rock towers), and the Summit with the Shrine of Gales.' },
@@ -391,6 +400,7 @@ export const MAPS = {
       p.obj('seed', 19, 34, { id: 's1' });
       p.obj('camp', 17, 24, { list: ['wraith'], lvl: 16 });
       p.obj('nest', 28, 36, { id: 'n1', warm: true, sp: 'thornback', from: 'meadow' }); p.obj('forage', 34, 26, { id: 'f1' });   // the counter, warm
+      p.obj('way', 33, 38, { id: 'w0', name: 'First Terrace' });
       p.obj('nest', 36, 15, { id: 'n2', tier: 3 });   // a shimmering egg at the summit
       p.obj('way', 20, 12, { name: 'Stormreach Stair' });
       p.obj('shard', 2.5, 24.5, { label: 'Echo Shard: ride the updraft' });
@@ -407,6 +417,7 @@ export const MAPS = {
   // ---------------------------------------------------------------- west: the transition to Gloamwood
   west: {
     name: 'Duskhedge', sub: 'Transition: the light fails at the edge of Gloamwood', size: [60, 34], palette: 'meadow', blend: { to: 'gloam', axis: '-x', a: 0.15, b: 0.8 }, el: 'gloam', seed: 97, lvl: 21,
+    focus: { x: 23, z: 17, h: 2, text: 'Hush fog seals the road west.' },
     keys: {
       h: { type: 'exit', to: 'hub', spawn: 'fromWest', label: 'Lanternrest' },
       x: { type: 'exit', to: null, label: 'Gloamwood', plan: 'Gloamwood would be three maps: the Hedge Paths, the Sunken Choir (a ruined village under the fog), and the Court with the Hollow King.' },

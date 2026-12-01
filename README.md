@@ -67,11 +67,12 @@ in Blender; add `?art=none` to the address to see the original blocky hero.
   is cut by, everything.
 - New Kith hatch from eggs. Look for nests in the Kith groves and out-of-the-way
   places; a beaten monster sometimes leaves one (bosses always do), and Pip
-  sells a few. Carry eggs (six at most) to Keeper Oona's pen in Lanternrest.
-  Each egg has its own recipe before it hatches: steps walked while it is in the
-  pen, a little food from its home region (from bushes, or Pip), and for
-  shimmering eggs a Hearth Stone and that region's shrine restored. Hatching a
-  Kith you already have gives your one experience instead. All the numbers are
+  sells a few. A found egg goes straight to Keeper Oona's pen in Lanternrest.
+  Each egg has its own recipe before it hatches: steps walked since you found
+  it, a little food from its home region (from bushes, or Pip, given at the
+  pen), and for shimmering eggs a Hearth Stone and that region's shrine
+  restored. Ready eggs hatch, in a short scene, the next time you rest at any
+  Waystone. Hatching a Kith you already have gives your one experience instead. All the numbers are
   at the top of `src/eggs.js`. (Wild Kith and the Bond Rite are switched off by
   `WILD_KITH` in `src/data.js`.)
 - Dodging through an attack at the last instant, or tapping guard just before
