@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hushfall: one whisker (the Cinderpup, done slowly)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- A standalone study, separate from the game: one Kith made as well as it can be.
+     Nothing here is used by index.html. See docs/whisker/journal.md. -->
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+<style>
+  html, body { margin: 0; height: 100%; background: #0d0b0c; overflow: hidden; color: #efe3cc; font: 14px/1.4 Georgia, serif; }
+  canvas#c { display: block; width: 100vw; height: 100vh; outline: none; touch-action: none; }
+  #status { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); font-style: italic; opacity: 0.8; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="status"></div>
+<script type="module" src="./src/whisker/main.js"></script>
+</body>
+</html>
