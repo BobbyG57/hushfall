@@ -1,0 +1,15 @@
+{
+  "name": "pillar_tide_a",
+  "kind": "PILLAR",
+  "preset": "Tide Pillar",
+  "seed": 2,
+  "overrides": {},
+  "category": "pillars",
+  "tags": [
+    "pillar",
+    "puzzle",
+    "kith",
+    "tide",
+    "dormant"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "pillar_ember_a",
+  "kind": "PILLAR",
+  "preset": "Ember Pillar",
+  "seed": 2,
+  "overrides": {},
+  "category": "pillars",
+  "tags": [
+    "pillar",
+    "puzzle",
+    "kith",
+    "ember",
+    "dormant"
+  ]
+}

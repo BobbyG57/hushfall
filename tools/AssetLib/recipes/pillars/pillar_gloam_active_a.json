@@ -1,0 +1,15 @@
+{
+  "name": "pillar_gloam_active_a",
+  "kind": "PILLAR",
+  "preset": "Gloam Pillar (Active)",
+  "seed": 2,
+  "overrides": {},
+  "category": "pillars",
+  "tags": [
+    "pillar",
+    "puzzle",
+    "kith",
+    "gloam",
+    "active"
+  ]
+}

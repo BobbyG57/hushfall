@@ -49,6 +49,7 @@ a4ad83ce-811f-5a5e-8e7e-267075353b6e:foliage/water:foliage-water
 df2115b2-b1eb-5710-8895-a115ee6e4a19:mushrooms/giant:mushrooms-giant
 66b9847b-864b-5dca-a680-330ba7048aca:mushrooms/glow:mushrooms-glow
 b95d216a-b09a-5878-aa83-c2e908793939:mushrooms/toadstools:mushrooms-toadstools
+922dabac-b482-5ef5-8627-64f6712cab79:pillars:pillars
 94409c57-e19e-5ffe-b9d6-d75d9c9d0fa7:props:props
 546a2433-17b5-5b36-9236-373bb7019009:props/shore:props-shore
 ab870b8a-d973-53b9-8e75-7265fd888473:rocks:rocks

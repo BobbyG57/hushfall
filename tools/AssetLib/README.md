@@ -248,6 +248,28 @@ Pieces land in a `StairRun_<curve>` collection.
 - Foliage: Frost Grass, Frost Moss, Storm Bush and Storm Rope Vines.
 - Crystals: Storm Crystal.
 
+## Kith pillars (puzzles)
+
+Element puzzle pillars, each holding a crystal (generator kind `PILLAR`, recipes in `recipes/pillars/`).
+Every element comes as a **dormant** and an **active** pillar with the same silhouette, so the game can
+swap one for the other when the right Kith wakes it.
+
+| Element | Dormant | Active adds |
+|---|---|---|
+| Ember | stacked hexagonal felt columns on a ring of felt balls, a crater cup with a red crystal | glowing lava seams between the columns, sparks |
+| Verdant | twisted felt trunk on splayed roots, two branching hands cupping a green crystal, fallen leaves | vines winding up with felt leaves and white flowers, leaves on the hands, sparkles |
+| Storm | stepped felt tower with a tall back fin, two horns holding the crystal | glowing yarn lightning wrapping the tower, sparks |
+| Tide | S-shaped felt wave curling over a teal crystal, cattails and shells at its foot | a glowing channel down the wave, resin droplets |
+| Gloam | two felt strands twisted together, legs apart, opening into crescent horns | lavender wool wisps swirling, felt moths |
+
+When active, the crystal and the effects carry the glow mask (`COLOR_1`).
+In the FX data (`COLOR_2`), G runs 0 to 1 from the ground up, for a fill-up animation as the pillar
+wakes, and R marks the loose sparks, droplets and moths.
+
+Slots: `PG_PillarFelt`, `PG_PillarCrystal` (flat shaded), `PG_PillarDetail`, `PG_PillarGlow`,
+`PG_FXDebris`. Each pillar is about 2 to 2.6 m tall (Scale 1), with the origin at the centre of the
+base. 0.6k to 7k tris.
+
 ## Effects (Bond Arts)
 
 Effect meshes for the Kith Bond Arts and projectiles, made like stop-motion effects: teased wool, felt,

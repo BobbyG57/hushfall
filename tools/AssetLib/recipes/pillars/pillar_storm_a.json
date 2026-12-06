@@ -1,0 +1,15 @@
+{
+  "name": "pillar_storm_a",
+  "kind": "PILLAR",
+  "preset": "Storm Pillar",
+  "seed": 2,
+  "overrides": {},
+  "category": "pillars",
+  "tags": [
+    "pillar",
+    "puzzle",
+    "kith",
+    "storm",
+    "dormant"
+  ]
+}

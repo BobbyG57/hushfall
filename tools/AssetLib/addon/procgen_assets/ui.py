@@ -61,6 +61,10 @@ class PROCGEN_PT_main(bpy.types.Panel):
         row.prop(sc, "pg_add_fx_preset", text="")
         op = row.operator("procgen.add", text="Add Effect", icon="FORCE_LENNARDJONES")
         op.kind, op.preset = "FX", sc.pg_add_fx_preset
+        row = col.row(align=True)
+        row.prop(sc, "pg_add_pillar_preset", text="")
+        op = row.operator("procgen.add", text="Add Kith Pillar", icon="LIGHTPROBE_VOLUME")
+        op.kind, op.preset = "PILLAR", sc.pg_add_pillar_preset
 
         obj = context.active_object
         if obj is not None and obj.type == "CURVE":
@@ -151,6 +155,8 @@ def _add_menu(self, context):
     op.kind = "BUILD"
     op = self.layout.operator("procgen.add", text="Generated Effect", icon="FORCE_LENNARDJONES")
     op.kind = "FX"
+    op = self.layout.operator("procgen.add", text="Generated Kith Pillar", icon="LIGHTPROBE_VOLUME")
+    op.kind = "PILLAR"
 
 
 classes = (PROCGEN_PT_main,)

@@ -313,6 +313,10 @@ MATERIAL_LOOKS = {
     "PG_Leaves": (0.75, 0.35, 0.15),
     "PG_Bead": (0.25, 0.6, 0.0),
     "PG_Card": (0.85, 0.2, 0.0),
+    "PG_PillarFelt": (0.95, 0.25, 0.15),
+    "PG_PillarCrystal": (0.15, 0.6, 0.1),
+    "PG_PillarDetail": (0.85, 0.3, 0.1),
+    "PG_PillarGlow": (0.85, 0.3, 0.2),
     "PG_FXFelt": (0.95, 0.25, 0.2),
     "PG_FXThread": (0.9, 0.25, 0.1),
     "PG_FXGlow": (0.8, 0.3, 0.2),
@@ -355,7 +359,7 @@ MATERIAL_LOOKS = {
 EMISSIVE = {"PG_RockGroove": 3.0, "PG_Rock": 3.0, "PG_MushGill": 5.0, "PG_MushSpot": 5.0,
             "PG_Crystal": 4.0, "PG_GeodeBead": 3.0, "PG_Paper": 3.0,
             "PG_Lava": 1.6, "PG_FXFelt": 1.1, "PG_FXThread": 1.4, "PG_FXGlow": 2.2, "PG_FXBead": 1.0,
-            "PG_FXDebris": 1.4, "PG_FXGround": 1.0}   # driven by the "Glow" attribute (zero unless set)
+            "PG_FXDebris": 1.4, "PG_FXGround": 1.0, "PG_PillarCrystal": 3.0, "PG_PillarGlow": 2.0}   # driven by the "Glow" attribute (zero unless set)
 
 
 def ensure_material(name):

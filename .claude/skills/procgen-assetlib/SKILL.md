@@ -30,7 +30,7 @@ Vael is a handmade miniature; geometry must show the material (textures are a se
 (a fresh clone), run the headless build below with no `--only` before using them.
 
 Read `catalog.json`. Each entry in `assets` has:
-`name, kind (TREE|ROCK|CLIFF|FOLIAGE|RUG|MUSHROOM|CRYSTAL|GEODE|BUILD|FX), category, tags, preset, seed, overrides, recipe, glb, preview, blend,
+`name, kind (TREE|ROCK|CLIFF|FOLIAGE|RUG|MUSHROOM|CRYSTAL|GEODE|BUILD|FX|PILLAR), category, tags, preset, seed, overrides, recipe, glb, preview, blend,
 tris, verts, size_m {width_x, depth_y, height_z} (Blender Z-up metres), materials, sockets`.
 
 Filter by `category` (e.g. `trees/lantern`, `trees/storm`, `rocks/magma`, `rocks/runes`, `rocks/steps`, `rocks/storm`, `cliffs/storm`, `cliffs/walls`, `cliffs/tall`, `cliffs/corners`, `foliage/ferns`, `foliage/hanging`, `ground/mats`, `mushrooms/glow`, `crystals/gloam`). Biome tags:
@@ -75,7 +75,7 @@ Never edit files in `glb/`, `previews/`, `library.blend`, `catalog.json` or `gal
 
 ## Make a new asset or variant
 
-1. Add `recipes/<trees|rocks|cliffs|foliage|ground|mushrooms|crystals|geodes|builds|effects>/<name>.json` with `name, kind, preset, seed, overrides, category, tags`.
+1. Add `recipes/<trees|rocks|cliffs|foliage|ground|mushrooms|crystals|geodes|builds|effects|pillars>/<name>.json` with `name, kind, preset, seed, overrides, category, tags`.
    Names must be unique. Valid `overrides` keys are the `P("key", ...)` parameters in
    `addon/procgen_assets/tree.py`, `rock.py`, `cliff.py`, `foliage.py`, `rug.py` (kind RUG), `mushroom.py`
    `crystal.py` or `geode.py`; presets are the `PRESETS`
@@ -84,7 +84,9 @@ Never edit files in `glb/`, `previews/`, `library.blend`, `catalog.json` or `gal
    LAVA_CRUST, GATE, ROPE_BRIDGE, MINE, HOT_SPRING).
    Effects: kind FX (`fx.py`), picked with `fx`: VINES, FLAME, FIREBALL, BOLT, WAVE, DOME, BUBBLES, RING, BATS
    (presets named after the Bond Arts). COLOR_1 = glow; COLOR_2 = FX data (R loose bits, G 0..1 along the effect,
-   B random per piece). Streams travel toward +X. Ember extras: rock `groove_fuzz`, tree `tip_glow`, pods
+   B random per piece). Streams travel toward +X.
+   Kith puzzle pillars: kind PILLAR (`pillar.py`), `element` EMBER/VERDANT/STORM/TIDE/GLOAM and `state`
+   DORMANT/ACTIVE (same silhouette; presets "<Element> Pillar" and "<Element> Pillar (Active)"). Ember extras: rock `groove_fuzz`, tree `tip_glow`, pods
    `pod_tops`, spirals `spiral_beads`, build `foil_cap`, `lava`.
    Trees also: `two_tone` + `bark_color_b`, `tuft_flowers`, `tuft_leaves`, foliage LEAVES, `stump`, `lanterns` /
    `lit_lanterns`. Foliage also HARPS, PIPES, TIERED, CLOVER, `bell_head` (BELL/TRUMPET/POD), rosette `tulips` /

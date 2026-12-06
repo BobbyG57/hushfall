@@ -405,6 +405,10 @@ def main():
                 "PG_FXBead": "effects: clear resin beads and bubbles",
                 "PG_FXDebris": "effects: loose paper and felt confetti (flat shaded)",
                 "PG_FXGround": "effects: soil mounds and scorch marks",
+                "PG_PillarFelt": "Kith pillars: the felt body",
+                "PG_PillarCrystal": "Kith pillars: the crystal (glows when active), flat shaded",
+                "PG_PillarDetail": "Kith pillars: leaves, flowers, cattails, shells",
+                "PG_PillarGlow": "Kith pillars: active effects (lava seams, vines, lightning, channel, wisps)",
             },
             "cliffs": "origin at the centre of the flat back plane at ground level; the face looks "
                       "toward +Z in the GLB (-Y in Blender). Stand pieces at multiples of their "
@@ -420,6 +424,9 @@ def main():
                       "-Y in Blender (+Z in the GLB); stilts reach below 0 into water. Jetties start at the "
                       "origin (shore end) and run toward +Y with the deck at deck_height. Boats float with "
                       "the waterline at z = 0, bow toward +X",
+            "pillars": "Kith puzzle pillars, one per element in a dormant and an active version with the same "
+                       "silhouette (swap them when the right Kith wakes it). Origin at the centre of the base; COLOR_1 "
+                       "glow, COLOR_2 FX data with G 0..1 from the ground up for a fill-up animation",
             "effects": "one mesh per Bond Art effect. Streams and projectiles start at the origin and travel toward "
                        "+X; ground effects are centred on the origin. COLOR_1 = glow mask; COLOR_2 (FX) = R 1 on loose "
                        "bits (confetti, clods, sparks, beads, bats), G 0..1 along the effect or up from the ground "
